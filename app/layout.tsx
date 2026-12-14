@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
@@ -20,6 +20,10 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Pack & Ship Courier Inc — POS & Admin Portal",
   description: "Pack & Ship Courier Inc POS, Master Data, Reports & Transactions Portal",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0C0B26",
 };
 
 export default function RootLayout({
