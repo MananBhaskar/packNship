@@ -260,8 +260,145 @@ export default function SalesPage() {
           </div>
         </div>
 
-        {/* Line Items Grid */}
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-[#DFE2EC]">
+        {/* Mobile Line Items Cards (< md) */}
+        <div className="mt-6 space-y-3 md:hidden">
+          {rows.map((row, idx) => {
+            const net = row.quantity * row.rate * (1 - row.discountPct / 100);
+            return (
+              <div
+                key={row.id}
+                className="space-y-3 rounded-2xl border border-[#DFE2EC] bg-[#F2F3F8]/50 p-4 text-xs"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-sm font-bold text-[#312E7D]">
+                    Item #{idx + 1}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setRows((prev) =>
+                        prev.length > 1 ? prev.filter((_, i) => i !== idx) : prev
+                      )
+                    }
+                    className="rounded-lg p-1 text-red-500 hover:bg-red-50"
+                    title="Delete Row"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block font-semibold text-[#5A5D76]">Item Name</label>
+                    <select
+                      value={row.itemName}
+                      onChange={(e) => updateRow(idx, { itemName: e.target.value })}
+                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
+                      required
+                    >
+                      <option value="">Select item...</option>
+                      {items.map((it) => (
+                        <option key={it.id} value={it.name}>
+                          {it.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[#5A5D76]">Company</label>
+                    <select
+                      value={row.company}
+                      onChange={(e) => updateRow(idx, { company: e.target.value })}
+                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
+                    >
+                      {companies.map((c) => (
+                        <option key={c.id} value={c.name}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="mb-1 block font-semibold text-[#5A5D76]">Tracking No.</label>
+                    <input
+                      type="text"
+                      value={row.trackingNumber}
+                      onChange={(e) => updateRow(idx, { trackingNumber: e.target.value })}
+                      placeholder="Tracking #"
+                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[#5A5D76]">Tag</label>
+                    <input
+                      type="text"
+                      value={row.tag}
+                      onChange={(e) => updateRow(idx, { tag: e.target.value })}
+                      placeholder="Tag"
+                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-4 gap-2">
+                  <div>
+                    <label className="mb-1 block font-semibold text-[#5A5D76]">Qty</label>
+                    <input
+                      type="number"
+                      min={1}
+                      value={row.quantity}
+                      onChange={(e) => updateRow(idx, { quantity: Number(e.target.value) })}
+                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[#5A5D76]">Rate</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min={0}
+                      value={row.rate}
+                      onChange={(e) => updateRow(idx, { rate: Number(e.target.value) })}
+                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[#5A5D76]">Dis.%</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={row.discountPct}
+                      onChange={(e) => updateRow(idx, { discountPct: Number(e.target.value) })}
+                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[#5A5D76]">GST %</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={row.gstPct}
+                      onChange={(e) => updateRow(idx, { gstPct: Number(e.target.value) })}
+                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex justify-end border-t border-[#DFE2EC] pt-2 text-sm font-bold text-[#14132E]">
+                  Amount: ${net.toFixed(2)}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Line Items Grid (>= md) */}
+        <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-[#DFE2EC] md:block">
           <table className="w-full min-w-[900px] text-left text-xs">
             <thead className="bg-[#16153F] text-white">
               <tr>
@@ -579,7 +716,7 @@ export default function SalesPage() {
       {/* Print Tax Invoice Modal */}
       {printSale && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-2xl rounded-[24px] bg-white p-6 shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white p-6 shadow-2xl">
             <div className="no-print mb-4 flex items-center justify-between border-b border-[#DFE2EC] pb-3">
               <h3 className="font-display text-lg font-bold text-[#14132E]">
                 Tax Invoice — {printSale.invoiceNo}
