@@ -1,0 +1,333 @@
+"use client";
+
+import React, { useState } from "react";
+import { useParams } from "next/navigation";
+import { Plus, Search, Trash2 } from "lucide-react";
+import { useApp } from "@/components/AuthProvider";
+
+const ENTITY_TITLES: Record<string, string> = {
+  company: "Company Master",
+  customers: "Customers Master",
+  "expenses-head": "Expenses Head Master",
+  "item-category": "Item Category Master",
+  items: "Items Master",
+  supplier: "Supplier Master",
+  "tax-type": "Tax Type Master",
+};
+
+export default function MasterEntityPage() {
+  const params = useParams<{ entity: string }>();
+  const entity = params?.entity || "company";
+  const title = ENTITY_TITLES[entity] || "Master Data";
+
+  const {
+    companies,
+    setCompanies,
+    customers,
+    setCustomers,
+    expenseHeads,
+    setExpenseHeads,
+    categories,
+    setCategories,
+    items,
+    setItems,
+    suppliers,
+    setSuppliers,
+    taxTypes,
+    setTaxTypes,
+  } = useApp();
+
+  const [search, setSearch] = useState("");
+  const [name, setName] = useState("");
+  const [codeOrMobile, setCodeOrMobile] = useState("");
+  const [extra, setExtra] = useState("");
+  const [rateOrPct, setRateOrPct] = useState("");
+
+  const handleAdd = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    const id = Math.random().toString(36).slice(2, 9);
+
+    if (entity === "customers") {
+      setCustomers((prev) => [
+        {
+          id,
+          name: name.trim(),
+          mobile: codeOrMobile || "—",
+          email: extra || "—",
+          city: rateOrPct || "Toronto",
+          balance: 0,
+        },
+        ...prev,
+      ]);
+    } else if (entity === "items") {
+      setItems((prev) => [
+        {
+          id,
+          code: codeOrMobile || "ITEM",
+          name: name.trim(),
+          category: extra || "Courier",
+          company: "DHL Express",
+          rate: Number(rateOrPct) || 0,
+          gstPct: 13,
+          stock: 100,
+        },
+        ...prev,
+      ]);
+    } else {
+      const setter =
+        entity === "company"
+          ? setCompanies
+          : entity === "expenses-head"
+          ? setExpenseHeads
+          : entity === "item-category"
+          ? setCategories
+          : entity === "supplier"
+          ? setSuppliers
+          : setTaxTypes;
+
+      setter((prev) => [
+        {
+          id,
+          code: codeOrMobile || undefined,
+          name: name.trim(),
+          details: extra || undefined,
+          rateOrPct: rateOrPct || undefined,
+          status: "Active",
+        },
+        ...prev,
+      ]);
+    }
+
+    setName("");
+    setCodeOrMobile("");
+    setExtra("");
+    setRateOrPct("");
+  };
+
+  const q = search.toLowerCase();
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="font-display text-2xl font-extrabold text-[#14132E]">{title}</h1>
+          <p className="text-xs text-[#5A5D76]">
+            Manage {title.toLowerCase()} records used across POS &amp; Reports
+          </p>
+        </div>
+        <div className="relative w-full sm:w-64">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A5D76]" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Filter records..."
+            className="w-full rounded-full border border-[#DFE2EC] bg-white py-2 pl-9 pr-4 text-xs outline-none focus:border-[#312E7D]"
+          />
+        </div>
+      </div>
+
+      {/* Quick Add Form */}
+      <form
+        onSubmit={handleAdd}
+        className="grid grid-cols-1 gap-3 rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs sm:grid-cols-5"
+      >
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder={entity === "customers" ? "Customer Name *" : "Name *"}
+          required
+          className="rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+        />
+        <input
+          type="text"
+          value={codeOrMobile}
+          onChange={(e) => setCodeOrMobile(e.target.value)}
+          placeholder={entity === "customers" ? "Mobile" : "Code (e.g. DHL)"}
+          className="rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+        />
+        <input
+          type="text"
+          value={extra}
+          onChange={(e) => setExtra(e.target.value)}
+          placeholder={
+            entity === "customers"
+              ? "Email"
+              : entity === "items"
+              ? "Category (Courier/Packaging)"
+              : "Details / Description"
+          }
+          className="rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+        />
+        <input
+          type="text"
+          value={rateOrPct}
+          onChange={(e) => setRateOrPct(e.target.value)}
+          placeholder={
+            entity === "customers"
+              ? "City"
+              : entity === "items"
+              ? "Rate ($)"
+              : entity === "tax-type"
+              ? "Tax % (e.g. 13%)"
+              : "Notes"
+          }
+          className="rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+        />
+        <button
+          type="submit"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FFD21F] px-4 py-2 font-display text-xs font-bold text-[#14132E] shadow-xs hover:bg-[#f0c20d]"
+        >
+          <Plus className="h-4 w-4" />
+          Add Record
+        </button>
+      </form>
+
+      {/* Table */}
+      <div className="overflow-x-auto rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs">
+        {entity === "customers" ? (
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-[#DFE2EC] text-xs font-bold text-[#5A5D76] uppercase">
+                <th className="pb-3 pr-4">Customer Name</th>
+                <th className="pb-3 pr-4">Mobile</th>
+                <th className="pb-3 pr-4">Email</th>
+                <th className="pb-3 pr-4">City</th>
+                <th className="pb-3 pr-4 text-right">Balance</th>
+                <th className="pb-3 text-right">Del</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#DFE2EC]/60">
+              {customers
+                .filter((c) => c.name.toLowerCase().includes(q) || c.mobile.includes(q))
+                .map((c) => (
+                  <tr key={c.id} className="hover:bg-[#F2F3F8]/60">
+                    <td className="py-3 pr-4 font-semibold text-[#14132E]">{c.name}</td>
+                    <td className="py-3 pr-4 text-[#5A5D76]">{c.mobile}</td>
+                    <td className="py-3 pr-4 text-[#5A5D76]">{c.email}</td>
+                    <td className="py-3 pr-4 text-[#5A5D76]">{c.city}</td>
+                    <td className="py-3 pr-4 text-right font-bold text-[#312E7D]">
+                      ${c.balance.toFixed(2)}
+                    </td>
+                    <td className="py-3 text-right">
+                      <button
+                        onClick={() => setCustomers((p) => p.filter((x) => x.id !== c.id))}
+                        className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        ) : entity === "items" ? (
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-[#DFE2EC] text-xs font-bold text-[#5A5D76] uppercase">
+                <th className="pb-3 pr-4">Code</th>
+                <th className="pb-3 pr-4">Item Name</th>
+                <th className="pb-3 pr-4">Category</th>
+                <th className="pb-3 pr-4">Company</th>
+                <th className="pb-3 pr-4 text-right">Rate</th>
+                <th className="pb-3 pr-4 text-right">GST %</th>
+                <th className="pb-3 pr-4 text-right">Stock</th>
+                <th className="pb-3 text-right">Del</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#DFE2EC]/60">
+              {items
+                .filter((i) => i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q))
+                .map((it) => (
+                  <tr key={it.id} className="hover:bg-[#F2F3F8]/60">
+                    <td className="py-3 pr-4 font-mono text-xs text-[#312E7D]">{it.code}</td>
+                    <td className="py-3 pr-4 font-semibold text-[#14132E]">{it.name}</td>
+                    <td className="py-3 pr-4 text-[#5A5D76]">{it.category}</td>
+                    <td className="py-3 pr-4 text-[#5A5D76]">{it.company}</td>
+                    <td className="py-3 pr-4 text-right font-bold">${it.rate.toFixed(2)}</td>
+                    <td className="py-3 pr-4 text-right text-[#5A5D76]">{it.gstPct}%</td>
+                    <td className="py-3 pr-4 text-right text-[#5A5D76]">{it.stock}</td>
+                    <td className="py-3 text-right">
+                      <button
+                        onClick={() => setItems((p) => p.filter((x) => x.id !== it.id))}
+                        className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        ) : (
+          (() => {
+            const list =
+              entity === "company"
+                ? companies
+                : entity === "expenses-head"
+                ? expenseHeads
+                : entity === "item-category"
+                ? categories
+                : entity === "supplier"
+                ? suppliers
+                : taxTypes;
+            const setter =
+              entity === "company"
+                ? setCompanies
+                : entity === "expenses-head"
+                ? setExpenseHeads
+                : entity === "item-category"
+                ? setCategories
+                : entity === "supplier"
+                ? setSuppliers
+                : setTaxTypes;
+
+            return (
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-[#DFE2EC] text-xs font-bold text-[#5A5D76] uppercase">
+                    <th className="pb-3 pr-4">Code</th>
+                    <th className="pb-3 pr-4">Name</th>
+                    <th className="pb-3 pr-4">Details</th>
+                    <th className="pb-3 pr-4">Status</th>
+                    <th className="pb-3 text-right">Del</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#DFE2EC]/60">
+                  {list
+                    .filter((r) => r.name.toLowerCase().includes(q))
+                    .map((r) => (
+                      <tr key={r.id} className="hover:bg-[#F2F3F8]/60">
+                        <td className="py-3 pr-4 font-mono text-xs text-[#312E7D]">
+                          {r.code || "—"}
+                        </td>
+                        <td className="py-3 pr-4 font-semibold text-[#14132E]">{r.name}</td>
+                        <td className="py-3 pr-4 text-[#5A5D76]">
+                          {r.details || r.rateOrPct || "—"}
+                        </td>
+                        <td className="py-3 pr-4">
+                          <span className="rounded-full bg-[#2287C8]/15 px-2.5 py-1 text-xs font-semibold text-[#2287C8]">
+                            {r.status}
+                          </span>
+                        </td>
+                        <td className="py-3 text-right">
+                          <button
+                            onClick={() => setter((p) => p.filter((x) => x.id !== r.id))}
+                            className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            );
+          })()
+        )}
+      </div>
+    </div>
+  );
+}

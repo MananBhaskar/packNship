@@ -1,0 +1,333 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  BarChart3,
+  ChevronDown,
+  ChevronRight,
+  CreditCard,
+  Database,
+  Globe,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Package,
+  Plane,
+  Search,
+  ShoppingCart,
+  User,
+  X,
+} from "lucide-react";
+import { useApp } from "./AuthProvider";
+
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface NavGroup {
+  title: string;
+  icon: React.ReactNode;
+  items: NavItem[];
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    title: "Master",
+    icon: <Database className="h-4 w-4" />,
+    items: [
+      { label: "Company", href: "/master/company" },
+      { label: "Customers", href: "/master/customers" },
+      { label: "Expenses Head", href: "/master/expenses-head" },
+      { label: "Item Category", href: "/master/item-category" },
+      { label: "Items", href: "/master/items" },
+      { label: "Supplier", href: "/master/supplier" },
+      { label: "Tax Type", href: "/master/tax-type" },
+    ],
+  },
+  {
+    title: "Reports",
+    icon: <BarChart3 className="h-4 w-4" />,
+    items: [
+      { label: "Ledger", href: "/reports/ledger" },
+      { label: "Payment Wise Summary", href: "/reports/payment-summary" },
+      { label: "Sale Item Detail", href: "/reports/sale-item-detail" },
+      { label: "Sale Item Summary", href: "/reports/sale-item-summary" },
+      { label: "Sale Tax Summary", href: "/reports/sale-tax-summary" },
+      { label: "Stock Balance", href: "/reports/stock-balance" },
+      { label: "Stock Ledger", href: "/reports/stock-ledger" },
+    ],
+  },
+  {
+    title: "Transactions",
+    icon: <CreditCard className="h-4 w-4" />,
+    items: [
+      { label: "Expenses", href: "/transactions/expenses" },
+      { label: "Expenses 2", href: "/transactions/expenses-2" },
+      { label: "Purchase", href: "/transactions/purchase" },
+      { label: "Sales", href: "/sales" },
+      { label: "Store Account Receive", href: "/transactions/store-account-receive" },
+    ],
+  },
+];
+
+export function BrandLogo({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2287C8] shadow-md ring-2 ring-[#FFD21F]/80">
+        <Globe className="h-6 w-6 text-white/90" />
+        <Plane className="absolute -right-0.5 -top-0.5 h-4 w-4 rotate-12 text-[#FFD21F] drop-shadow" />
+      </div>
+      {!compact && (
+        <div className="leading-tight">
+          <div className="font-display text-sm font-extrabold tracking-wide text-white uppercase">
+            Pack &amp; Ship
+          </div>
+          <div className="text-[10px] font-semibold tracking-widest text-[#FFD21F] uppercase">
+            Courier Inc • POS
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const { user, isReady, logout } = useApp();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const [sidebarSearch, setSidebarSearch] = useState("");
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
+    Master: true,
+    Reports: true,
+    Transactions: true,
+  });
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isReady) return;
+    if (!user && pathname !== "/login") {
+      router.replace("/login");
+    } else if (user && pathname === "/login") {
+      router.replace("/");
+    }
+  }, [isReady, user, pathname, router]);
+
+  if (!isReady) {
+    return null;
+  }
+
+  if (pathname === "/login") {
+    return <>{children}</>;
+  }
+
+  if (!user) {
+    return null;
+  }
+
+  const toggleGroup = (title: string) => {
+    setOpenGroups((prev) => ({ ...prev, [title]: !prev[title] }));
+  };
+
+  const q = sidebarSearch.trim().toLowerCase();
+
+  const sidebarContent = (
+    <div className="flex h-full flex-col bg-[#0C0B26] text-white">
+      {/* Brand Header */}
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <Link href="/" onClick={() => setMobileOpen(false)}>
+          <BrandLogo />
+        </Link>
+        <button
+          onClick={() => setMobileOpen(false)}
+          className="rounded-lg p-1 text-white/70 hover:bg-white/10 lg:hidden"
+          aria-label="Close menu"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+
+      {/* Sidebar Search */}
+      <div className="px-4 pt-4 pb-2">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50" />
+          <input
+            type="text"
+            value={sidebarSearch}
+            onChange={(e) => setSidebarSearch(e.target.value)}
+            placeholder="Search menu..."
+            className="w-full rounded-full border border-white/15 bg-[#16153F] py-2 pl-9 pr-3 text-xs text-white placeholder-white/45 outline-none focus:border-[#FFD21F]"
+          />
+        </div>
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 space-y-1.5 overflow-y-auto px-3 py-3">
+        <Link
+          href="/"
+          onClick={() => setMobileOpen(false)}
+          className={`flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold transition ${
+            pathname === "/"
+              ? "bg-[#FFD21F] text-[#14132E] shadow-sm"
+              : "text-white/80 hover:bg-white/10 hover:text-white"
+          }`}
+        >
+          <LayoutDashboard className="h-4 w-4" />
+          Dashboard
+        </Link>
+
+        <Link
+          href="/sales"
+          onClick={() => setMobileOpen(false)}
+          className={`flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold transition ${
+            pathname === "/sales"
+              ? "bg-[#FFD21F] text-[#14132E] shadow-sm"
+              : "text-white/80 hover:bg-white/10 hover:text-white"
+          }`}
+        >
+          <ShoppingCart className="h-4 w-4" />
+          Sales POS
+        </Link>
+
+        <div className="my-2 border-t border-white/10" />
+
+        {NAV_GROUPS.map((group) => {
+          const filteredItems = group.items.filter((item) =>
+            item.label.toLowerCase().includes(q)
+          );
+          if (q && filteredItems.length === 0) return null;
+
+          const isOpen = q ? true : openGroups[group.title];
+
+          return (
+            <div key={group.title} className="space-y-1">
+              <button
+                onClick={() => toggleGroup(group.title)}
+                className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold tracking-wider text-white/60 uppercase hover:bg-white/5 hover:text-white"
+              >
+                <span className="flex items-center gap-2">
+                  {group.icon}
+                  {group.title}
+                </span>
+                {isOpen ? (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronRight className="h-3.5 w-3.5" />
+                )}
+              </button>
+
+              {isOpen && (
+                <div className="space-y-0.5 pl-2">
+                  {filteredItems.map((item) => {
+                    const active = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href + item.label}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`flex items-center gap-2.5 rounded-full px-3.5 py-2 text-[13px] font-medium transition ${
+                          active
+                            ? "bg-white text-[#14132E] font-semibold shadow-sm"
+                            : "text-white/75 hover:bg-white/10 hover:text-white"
+                        }`}
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            active ? "bg-[#312E7D]" : "bg-[#2287C8]"
+                          }`}
+                        />
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+
+      {/* Sidebar Footer */}
+      <div className="border-t border-white/10 p-4">
+        <div className="flex items-center justify-between rounded-2xl bg-[#16153F] px-3.5 py-2.5">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#312E7D] text-[#FFD21F]">
+              <User className="h-4 w-4" />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-white">{user}</div>
+              <div className="text-[11px] text-white/55">Store Admin</div>
+            </div>
+          </div>
+          <button
+            onClick={() => {
+              logout();
+              router.push("/login");
+            }}
+            title="Sign out"
+            className="rounded-lg p-1.5 text-white/60 hover:bg-white/10 hover:text-[#FFD21F]"
+          >
+            <LogOut className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="flex min-h-screen bg-[#F2F3F8]">
+      {/* Desktop Sidebar */}
+      <aside className="no-print hidden w-64 shrink-0 lg:block">
+        <div className="sticky top-0 h-screen">{sidebarContent}</div>
+      </aside>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="no-print fixed inset-0 z-50 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="relative z-10 w-64">{sidebarContent}</div>
+        </div>
+      )}
+
+      {/* Main Content */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-[#DFE2EC] bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setMobileOpen(true)}
+              className="rounded-xl border border-[#DFE2EC] p-2 text-[#14132E] hover:bg-[#F2F3F8] lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <div className="flex items-center gap-2 text-sm text-[#5A5D76]">
+              <Package className="h-4 w-4 text-[#312E7D]" />
+              <span className="font-semibold text-[#14132E]">Pack &amp; Ship Courier Inc</span>
+              <span className="hidden sm:inline text-[#DFE2EC]">/</span>
+              <span className="hidden sm:inline capitalize">
+                {pathname === "/" ? "Dashboard" : pathname.replaceAll("/", " • ").replace(/^ • /, "")}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/sales"
+              className="rounded-full bg-[#FFD21F] px-4 py-1.5 text-xs font-bold text-[#14132E] shadow-xs transition hover:bg-[#f0c20d]"
+            >
+              + New Sale
+            </Link>
+          </div>
+        </header>
+
+        <main className="flex-1 p-4 sm:p-6">{children}</main>
+      </div>
+    </div>
+  );
+}

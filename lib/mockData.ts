@@ -1,0 +1,263 @@
+export type PaymentMode =
+  | "Bank"
+  | "Cash"
+  | "Cheque"
+  | "Credit Card"
+  | "Debit Card"
+  | "E-Transfer"
+  | "Gift Card"
+  | "Store Account";
+
+export interface SaleLineItem {
+  id: string;
+  itemName: string;
+  company: string;
+  tag: string;
+  trackingNumber: string;
+  quantity: number;
+  rate: number;
+  discountPct: number;
+  gstPct: number;
+}
+
+export interface SaleRecord {
+  id: string;
+  invoiceNo: string;
+  date: string;
+  mobile: string;
+  customerName: string;
+  email: string;
+  paymentMode: PaymentMode;
+  receiver: string;
+  items: SaleLineItem[];
+  totalQuantity: number;
+  subTotal: number;
+  taxTotal: number;
+  total: number;
+}
+
+export interface MasterItem {
+  id: string;
+  code: string;
+  name: string;
+  category: string;
+  company: string;
+  rate: number;
+  gstPct: number;
+  stock: number;
+}
+
+export interface MasterCustomer {
+  id: string;
+  name: string;
+  mobile: string;
+  email: string;
+  city: string;
+  balance: number;
+}
+
+export interface MasterSimple {
+  id: string;
+  name: string;
+  code?: string;
+  details?: string;
+  rateOrPct?: string;
+  status: "Active" | "Inactive";
+}
+
+export interface TransactionRecord {
+  id: string;
+  voucherNo: string;
+  date: string;
+  type: "Expenses" | "Expenses 2" | "Purchase" | "Store Account Receive";
+  partyOrHead: string;
+  paymentMode: PaymentMode;
+  amount: number;
+  notes: string;
+}
+
+export const PAYMENT_MODES: PaymentMode[] = [
+  "Bank",
+  "Cash",
+  "Cheque",
+  "Credit Card",
+  "Debit Card",
+  "E-Transfer",
+  "Gift Card",
+  "Store Account",
+];
+
+export const INITIAL_COMPANIES: MasterSimple[] = [
+  { id: "c1", code: "DHL", name: "DHL Express", details: "International Air Courier", status: "Active" },
+  { id: "c2", code: "FDX", name: "FedEx", details: "Priority & Ground", status: "Active" },
+  { id: "c3", code: "UPS", name: "UPS", details: "Standard & Express", status: "Active" },
+  { id: "c4", code: "PUR", name: "Purolator", details: "Domestic Canada", status: "Active" },
+  { id: "c5", code: "CP", name: "Canada Post", details: "Xpresspost & Regular", status: "Active" },
+];
+
+export const INITIAL_CUSTOMERS: MasterCustomer[] = [
+  { id: "cu1", name: "Walk-in Customer", mobile: "416-555-0100", email: "walkin@packnship.ca", city: "Toronto", balance: 0 },
+  { id: "cu2", name: "Apex Logistics Ltd", mobile: "905-555-0142", email: "billing@apexlogistics.ca", city: "Mississauga", balance: 420.5 },
+  { id: "cu3", name: "Maple Leaf Imports", mobile: "647-555-0198", email: "accounts@mapleimports.ca", city: "Brampton", balance: 185.0 },
+  { id: "cu4", name: "Sarah Jenkins", mobile: "416-555-0177", email: "s.jenkins@email.com", city: "Toronto", balance: 0 },
+];
+
+export const INITIAL_ITEMS: MasterItem[] = [
+  { id: "i1", code: "SHIP-INT", name: "International Express Parcel", category: "Courier", company: "DHL Express", rate: 65.0, gstPct: 13, stock: 999 },
+  { id: "i2", code: "SHIP-DOM", name: "Domestic Ground Parcel", category: "Courier", company: "Purolator", rate: 24.5, gstPct: 13, stock: 999 },
+  { id: "i3", code: "BOX-LG", name: "Heavy Duty Shipping Box (L)", category: "Packaging", company: "Canada Post", rate: 8.99, gstPct: 13, stock: 145 },
+  { id: "i4", code: "BOX-MD", name: "Standard Shipping Box (M)", category: "Packaging", company: "Canada Post", rate: 5.49, gstPct: 13, stock: 210 },
+  { id: "i5", code: "BUBBLE", name: "Bubble Wrap Roll (10m)", category: "Packaging", company: "FedEx", rate: 12.0, gstPct: 13, stock: 58 },
+  { id: "i6", code: "MAIL-DOC", name: "Document Courier Envelope", category: "Courier", company: "FedEx", rate: 32.0, gstPct: 13, stock: 340 },
+];
+
+export const INITIAL_EXPENSE_HEADS: MasterSimple[] = [
+  { id: "eh1", code: "RENT", name: "Store Rent & Lease", details: "Monthly facility lease", status: "Active" },
+  { id: "eh2", code: "UTIL", name: "Utilities & Internet", details: "Hydro, water, fiber", status: "Active" },
+  { id: "eh3", code: "SUPP", name: "Office & Packing Supplies", details: "Tape, labels, toner", status: "Active" },
+  { id: "eh4", code: "FUEL", name: "Local Pickup Fuel", details: "Van fuel & maintenance", status: "Active" },
+];
+
+export const INITIAL_CATEGORIES: MasterSimple[] = [
+  { id: "cat1", code: "COUR", name: "Courier", details: "Domestic & international shipping", status: "Active" },
+  { id: "cat2", code: "PACK", name: "Packaging", details: "Boxes, mailers, bubble wrap", status: "Active" },
+  { id: "cat3", code: "SERV", name: "Services", details: "Printing, mailbox rental, notary", status: "Active" },
+];
+
+export const INITIAL_SUPPLIERS: MasterSimple[] = [
+  { id: "sup1", code: "ULINE", name: "Uline Canada", details: "Packaging & warehouse supplies", status: "Active" },
+  { id: "sup2", code: "STAP", name: "Staples Business", details: "Office stationery & labels", status: "Active" },
+];
+
+export const INITIAL_TAX_TYPES: MasterSimple[] = [
+  { id: "tx1", code: "HST13", name: "Ontario HST", rateOrPct: "13%", details: "Standard harmonized sales tax", status: "Active" },
+  { id: "tx2", code: "EXEMPT", name: "Zero Rated / Exempt", rateOrPct: "0%", details: "International freight exempt", status: "Active" },
+];
+
+export const INITIAL_SALES: SaleRecord[] = [
+  {
+    id: "s1",
+    invoiceNo: "INV-2026-1041",
+    date: "2026-12-14",
+    mobile: "905-555-0142",
+    customerName: "Apex Logistics Ltd",
+    email: "billing@apexlogistics.ca",
+    paymentMode: "Credit Card",
+    receiver: "John Miller (London, UK)",
+    items: [
+      {
+        id: "sl1",
+        itemName: "International Express Parcel",
+        company: "DHL Express",
+        tag: "Priority",
+        trackingNumber: "DHL-884920112",
+        quantity: 2,
+        rate: 65.0,
+        discountPct: 5,
+        gstPct: 13,
+      },
+      {
+        id: "sl2",
+        itemName: "Heavy Duty Shipping Box (L)",
+        company: "Canada Post",
+        tag: "Box",
+        trackingNumber: "PKG-001",
+        quantity: 2,
+        rate: 8.99,
+        discountPct: 0,
+        gstPct: 13,
+      },
+    ],
+    totalQuantity: 4,
+    subTotal: 141.48,
+    taxTotal: 18.39,
+    total: 159.87,
+  },
+  {
+    id: "s2",
+    invoiceNo: "INV-2026-1040",
+    date: "2026-12-13",
+    mobile: "416-555-0177",
+    customerName: "Sarah Jenkins",
+    email: "s.jenkins@email.com",
+    paymentMode: "E-Transfer",
+    receiver: "David Jenkins (Vancouver, BC)",
+    items: [
+      {
+        id: "sl3",
+        itemName: "Domestic Ground Parcel",
+        company: "Purolator",
+        tag: "Ground",
+        trackingNumber: "PUR-55201944",
+        quantity: 1,
+        rate: 24.5,
+        discountPct: 0,
+        gstPct: 13,
+      },
+    ],
+    totalQuantity: 1,
+    subTotal: 24.5,
+    taxTotal: 3.19,
+    total: 27.69,
+  },
+  {
+    id: "s3",
+    invoiceNo: "INV-2026-1039",
+    date: "2026-12-12",
+    mobile: "647-555-0198",
+    customerName: "Maple Leaf Imports",
+    email: "accounts@mapleimports.ca",
+    paymentMode: "Store Account",
+    receiver: "Customs Broker Desk",
+    items: [
+      {
+        id: "sl4",
+        itemName: "Document Courier Envelope",
+        company: "FedEx",
+        tag: "Docs",
+        trackingNumber: "FDX-771029384",
+        quantity: 3,
+        rate: 32.0,
+        discountPct: 0,
+        gstPct: 13,
+      },
+    ],
+    totalQuantity: 3,
+    subTotal: 96.0,
+    taxTotal: 12.48,
+    total: 108.48,
+  },
+];
+
+export const INITIAL_TRANSACTIONS: TransactionRecord[] = [
+  {
+    id: "t1",
+    voucherNo: "EXP-2026-301",
+    date: "2026-12-14",
+    type: "Expenses",
+    partyOrHead: "Office & Packing Supplies",
+    paymentMode: "Debit Card",
+    amount: 148.5,
+    notes: "Thermal shipping labels and packing tape",
+  },
+  {
+    id: "t2",
+    voucherNo: "PUR-2026-118",
+    date: "2026-12-12",
+    type: "Purchase",
+    partyOrHead: "Uline Canada",
+    paymentMode: "Bank",
+    amount: 640.0,
+    notes: "Restocked 100x Large & Medium shipping boxes",
+  },
+  {
+    id: "t3",
+    voucherNo: "REC-2026-089",
+    date: "2026-12-11",
+    type: "Store Account Receive",
+    partyOrHead: "Apex Logistics Ltd",
+    paymentMode: "E-Transfer",
+    amount: 350.0,
+    notes: "Partial payment against November statement",
+  },
+];
