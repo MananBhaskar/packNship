@@ -149,7 +149,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const collapsed = !sidebarOpen;
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-gradient-to-b from-[#16153F] via-[#312E7D] to-[#2287C8] text-white">
+    <div className="flex h-full flex-col bg-gradient-to-b from-[#0C0B26] via-[#16153F] to-[#312E7D] text-white">
       {/* Brand Header */}
       <div
         className={`flex items-center border-b border-white/10 py-4 ${
