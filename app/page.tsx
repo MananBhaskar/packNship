@@ -62,7 +62,7 @@ export default function DashboardPage() {
   const totalReceivable = customers.reduce((sum, c) => sum + c.balance, 0);
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in-up space-y-6">
       {/* Hero Banner */}
       <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-r from-[#0C0B26] via-[#16153F] to-[#312E7D] p-6 text-white shadow-lg sm:p-8">
         <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -89,7 +89,7 @@ export default function DashboardPage() {
 
       {/* KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs">
+        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#312E7D]/30 hover:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wider text-[#5A5D76] uppercase">
               Total Sales
@@ -104,7 +104,7 @@ export default function DashboardPage() {
           <div className="mt-1 text-xs text-[#5A5D76]">{sales.length} invoices recorded</div>
         </div>
 
-        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs">
+        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#2287C8]/40 hover:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wider text-[#5A5D76] uppercase">
               Items / Parcels Sold
@@ -119,7 +119,7 @@ export default function DashboardPage() {
           <div className="mt-1 text-xs text-[#5A5D76]">{items.length} active catalog items</div>
         </div>
 
-        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs">
+        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#FFD21F] hover:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wider text-[#5A5D76] uppercase">
               Store Receivables
@@ -134,7 +134,7 @@ export default function DashboardPage() {
           <div className="mt-1 text-xs text-[#5A5D76]">Open customer balances</div>
         </div>
 
-        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs">
+        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#312E7D]/30 hover:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wider text-[#5A5D76] uppercase">
               Customers
@@ -207,7 +207,7 @@ export default function DashboardPage() {
             </thead>
             <tbody className="divide-y divide-[#DFE2EC]/60">
               {sales.slice(0, 5).map((sale) => (
-                <tr key={sale.id} className="hover:bg-[#F2F3F8]/60">
+                <tr key={sale.id} className="transition-colors duration-200 hover:bg-[#F2F3F8]/80">
                   <td className="py-3 pr-4 font-semibold text-[#312E7D]">{sale.invoiceNo}</td>
                   <td className="py-3 pr-4 text-[#5A5D76]">{sale.date}</td>
                   <td className="py-3 pr-4 font-medium text-[#14132E]">{sale.customerName}</td>
