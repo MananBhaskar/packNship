@@ -9,7 +9,7 @@ function createEmptyRow(): SaleLineItem {
   return {
     id: Math.random().toString(36).slice(2, 9),
     itemName: "",
-    company: "DHL Express",
+    company: "DHL",
     tag: "",
     trackingNumber: "",
     quantity: 1,
