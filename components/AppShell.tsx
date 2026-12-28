@@ -279,7 +279,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F2F3F8]">
+    <div className="flex min-h-screen bg-[#F2F3F8] print:min-h-0 print:bg-white">
       {/* Desktop Sidebar */}
       <aside className="no-print hidden w-64 shrink-0 lg:block">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
