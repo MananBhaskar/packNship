@@ -71,7 +71,7 @@ export default function LoginPage() {
           </div>
 
           <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight xl:text-5xl">
-            POS &amp; Shipping <span className="text-[#FFD21F]">Portal</span>
+            Pack &amp; Ship <span className="text-[#FFD21F]">Admin Portal</span>
           </h1>
 
           <p className="text-base text-white/75">

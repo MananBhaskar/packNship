@@ -18,8 +18,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Pack & Ship Courier Inc — POS & Admin Portal",
-  description: "Pack & Ship Courier Inc POS, Master Data, Reports & Transactions Portal",
+  title: "Pack & Ship Admin Portal",
+  description: "Pack & Ship Admin Portal — POS, Master Data, Reports & Transactions",
 };
 
 export const viewport: Viewport = {
