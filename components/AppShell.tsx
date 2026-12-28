@@ -113,6 +113,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -400,13 +401,46 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/sales"
-              className="rounded-full bg-[#FFD21F] px-4 py-1.5 text-xs font-bold text-[#14132E] shadow-xs transition hover:bg-[#f0c20d]"
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setProfileMenuOpen((prev) => !prev)}
+              className="flex items-center gap-2.5 rounded-full border border-[#E4E7F0] bg-[#F4F6FA] py-1 pl-1.5 pr-3 text-left transition hover:border-[#312E7D]/30 hover:bg-white"
             >
-              + New Sale
-            </Link>
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#312E7D] text-xs font-bold text-[#FFD21F]">
+                PS
+              </div>
+              <div className="hidden leading-tight sm:block">
+                <div className="text-xs font-bold text-[#1E2038]">{user}</div>
+                <div className="text-[10px] text-[#646A82]">Store Admin</div>
+              </div>
+              <ChevronDown className="h-3.5 w-3.5 text-[#646A82]" />
+            </button>
+
+            {profileMenuOpen && (
+              <div className="absolute right-0 mt-2 w-48 overflow-hidden rounded-2xl border border-[#E4E7F0] bg-white py-1.5 shadow-xl">
+                <Link
+                  href="/profile"
+                  onClick={() => setProfileMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-[#1E2038] hover:bg-[#F4F6FA]"
+                >
+                  <User className="h-4 w-4 text-[#312E7D]" />
+                  Admin Profile
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setProfileMenuOpen(false);
+                    logout();
+                    router.push("/login");
+                  }}
+                  className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-xs font-semibold text-red-600 hover:bg-red-50"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Sign Out
+                </button>
+              </div>
+            )}
           </div>
         </header>
 
