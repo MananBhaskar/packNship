@@ -69,15 +69,15 @@ export default function LoginPage() {
           <ul className="space-y-3 pt-2 text-sm text-white/90">
             <li className="flex items-center gap-3">
               <CheckCircle2 className="h-5 w-5 shrink-0 text-[#FFD21F]" />
-              <span>Multi-item POS &amp; instant Tax Invoice printing</span>
+              <span>Multi-item Sales POS &amp; Tax Invoice printing</span>
             </li>
             <li className="flex items-center gap-3">
               <CheckCircle2 className="h-5 w-5 shrink-0 text-[#FFD21F]" />
-              <span>Auto-calculated Canadian regional GST / HST</span>
+              <span>Canadian regional GST / HST &amp; carrier tracking</span>
             </li>
             <li className="flex items-center gap-3">
               <CheckCircle2 className="h-5 w-5 shrink-0 text-[#FFD21F]" />
-              <span>Excel exports &amp; A4 corporate reports</span>
+              <span>Master data, Excel exports &amp; A4 corporate reports</span>
             </li>
           </ul>
         </div>
