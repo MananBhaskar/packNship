@@ -203,7 +203,7 @@ export default function DashboardPage() {
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-lg font-bold text-[#1E2038]">Recent Sales</h2>
             <Link
-              href="/sales"
+              href="/reports/all-sales"
               className="text-xs font-semibold text-[#2287C8] hover:underline"
             >
               All sales →
