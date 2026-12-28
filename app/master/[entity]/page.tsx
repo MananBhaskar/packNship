@@ -62,6 +62,17 @@ export default function MasterEntityPage() {
     balance: string;
   } | null>(null);
 
+  const [editItemModal, setEditItemModal] = useState<{
+    id: string;
+    code: string;
+    name: string;
+    category: string;
+    company: string;
+    rate: string;
+    gstPct: string;
+    stock: string;
+  } | null>(null);
+
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
@@ -283,7 +294,7 @@ export default function MasterEntityPage() {
                 <th className="pb-3 pr-4 text-right">Rate</th>
                 <th className="pb-3 pr-4 text-right">GST %</th>
                 <th className="pb-3 pr-4 text-right">Stock</th>
-                <th className="pb-3 text-right">Del</th>
+                <th className="pb-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#DFE2EC]/60">
@@ -299,12 +310,35 @@ export default function MasterEntityPage() {
                     <td className="py-3 pr-4 text-right text-[#5A5D76]">{it.gstPct}%</td>
                     <td className="py-3 pr-4 text-right text-[#5A5D76]">{it.stock}</td>
                     <td className="py-3 text-right">
-                      <button
-                        onClick={() => setItems((p) => p.filter((x) => x.id !== it.id))}
-                        className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <div className="inline-flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setEditItemModal({
+                              id: it.id,
+                              code: it.code,
+                              name: it.name,
+                              category: it.category,
+                              company: it.company,
+                              rate: String(it.rate),
+                              gstPct: String(it.gstPct),
+                              stock: String(it.stock),
+                            })
+                          }
+                          className="rounded-lg p-1.5 text-[#312E7D] hover:bg-[#312E7D]/10"
+                          title="Edit"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setItems((p) => p.filter((x) => x.id !== it.id))}
+                          className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
+                          title="Delete"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -677,6 +711,168 @@ export default function MasterEntityPage() {
                 <button
                   type="button"
                   onClick={() => setEditCustomerModal(null)}
+                  className="rounded-full border border-[#DFE2EC] px-5 py-2 text-xs font-bold text-[#5A5D76] hover:bg-[#F2F3F8]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#14132E] shadow-xs hover:bg-[#f0c20d]"
+                >
+                  Update
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+      {/* Edit Item Modal */}
+      {editItemModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[24px] bg-white p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-[#DFE2EC] pb-3">
+              <h3 className="font-display text-lg font-bold text-[#14132E]">
+                Edit Item
+              </h3>
+              <button
+                type="button"
+                onClick={() => setEditItemModal(null)}
+                className="rounded-full p-1.5 text-[#5A5D76] hover:bg-[#F2F3F8]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!editItemModal.name.trim()) return;
+                setItems((prev) =>
+                  prev.map((it) =>
+                    it.id === editItemModal.id
+                      ? {
+                          ...it,
+                          code: editItemModal.code.trim() || "ITEM",
+                          name: editItemModal.name.trim(),
+                          category: editItemModal.category.trim() || "Courier",
+                          company: editItemModal.company.trim() || "DHL",
+                          rate: Number(editItemModal.rate) || 0,
+                          gstPct: Number(editItemModal.gstPct) || 0,
+                          stock: Number(editItemModal.stock) || 0,
+                        }
+                      : it
+                  )
+                );
+                setEditItemModal(null);
+              }}
+              className="space-y-3"
+            >
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                    Code
+                  </label>
+                  <input
+                    type="text"
+                    value={editItemModal.code}
+                    onChange={(e) =>
+                      setEditItemModal({ ...editItemModal, code: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                    Category
+                  </label>
+                  <input
+                    type="text"
+                    value={editItemModal.category}
+                    onChange={(e) =>
+                      setEditItemModal({ ...editItemModal, category: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  Item Name *
+                </label>
+                <input
+                  type="text"
+                  value={editItemModal.name}
+                  onChange={(e) =>
+                    setEditItemModal({ ...editItemModal, name: e.target.value })
+                  }
+                  required
+                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  Company
+                </label>
+                <input
+                  type="text"
+                  value={editItemModal.company}
+                  onChange={(e) =>
+                    setEditItemModal({ ...editItemModal, company: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                    Rate ($)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    value={editItemModal.rate}
+                    onChange={(e) =>
+                      setEditItemModal({ ...editItemModal, rate: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                    GST %
+                  </label>
+                  <input
+                    type="number"
+                    step="0.001"
+                    value={editItemModal.gstPct}
+                    onChange={(e) =>
+                      setEditItemModal({ ...editItemModal, gstPct: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                    Stock
+                  </label>
+                  <input
+                    type="number"
+                    value={editItemModal.stock}
+                    onChange={(e) =>
+                      setEditItemModal({ ...editItemModal, stock: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setEditItemModal(null)}
                   className="rounded-full border border-[#DFE2EC] px-5 py-2 text-xs font-bold text-[#5A5D76] hover:bg-[#F2F3F8]"
                 >
                   Cancel
