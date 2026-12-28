@@ -110,6 +110,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!isReady) return;
@@ -120,7 +125,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
   }, [isReady, user, pathname, router]);
 
-  if (!isReady) {
+  if (!mounted || !isReady) {
     return null;
   }
 

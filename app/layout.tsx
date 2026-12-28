@@ -26,6 +26,8 @@ export const viewport: Viewport = {
   themeColor: "#0C0B26",
 };
 
+export const instant = false;
+
 export default function RootLayout({
   children,
 }: Readonly<{
