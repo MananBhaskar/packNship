@@ -57,40 +57,33 @@ export default function LoginPage() {
         </div>
 
         {/* Center Hero Copy */}
-        <div className="relative z-10 my-auto max-w-lg space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-[#FFD21F]">
-            <Plane className="h-3.5 w-3.5" />
-            Store Operations &amp; Point-of-Sale
-          </div>
-
+        <div className="relative z-10 my-auto max-w-md space-y-5">
           <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight xl:text-5xl">
             Pack &amp; Ship <span className="text-[#FFD21F]">Admin Portal</span>
           </h1>
 
-          <p className="text-base text-white/75">
-            Shipments, tracking numbers, regional taxes, and corporate reports in one fast, unified workspace.
+          <p className="text-base text-white/80">
+            Shipments, POS invoicing, regional taxes, and reports in one unified workspace.
           </p>
 
-          <ul className="space-y-3.5 pt-2 text-sm text-white/90">
+          <ul className="space-y-3 pt-2 text-sm text-white/90">
             <li className="flex items-center gap-3">
               <CheckCircle2 className="h-5 w-5 shrink-0 text-[#FFD21F]" />
-              <span>Multi-item POS invoicing &amp; instant Tax Invoice printing</span>
+              <span>Multi-item POS &amp; instant Tax Invoice printing</span>
             </li>
             <li className="flex items-center gap-3">
               <CheckCircle2 className="h-5 w-5 shrink-0 text-[#FFD21F]" />
-              <span>Auto-calculated Canadian regional GST / HST rates</span>
+              <span>Auto-calculated Canadian regional GST / HST</span>
             </li>
             <li className="flex items-center gap-3">
               <CheckCircle2 className="h-5 w-5 shrink-0 text-[#FFD21F]" />
-              <span>Real-time Master Data, Excel exports &amp; A4 PDF reports</span>
+              <span>Excel exports &amp; A4 corporate reports</span>
             </li>
           </ul>
         </div>
 
-        {/* Bottom Footer */}
-        <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-6 text-xs text-white/50">
-          <span>© 2026 Pack &amp; Ship Courier Inc</span>
-          <span>Toronto HQ • POS v2.0</span>
+        <div className="relative z-10 text-xs text-white/45">
+          Pack &amp; Ship Courier Inc
         </div>
       </div>
 
