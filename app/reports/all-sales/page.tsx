@@ -174,14 +174,14 @@ export default function AllSalesReportPage() {
   const reportRef = `SRR-${reportDate.replaceAll("-", "")}-${summary.count}`;
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in-up space-y-6">
       {/* On-Screen Header & Controls (hidden when printing) */}
       <div className="no-print flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#14132E]">
+          <h1 className="font-display text-2xl font-extrabold text-[#1E2038]">
             All Sales Report
           </h1>
-          <p className="text-xs text-[#5A5D76]">
+          <p className="text-xs text-[#646A82]">
             Filter, export to Excel, and print formal corporate sales reports
           </p>
         </div>
@@ -189,7 +189,7 @@ export default function AllSalesReportPage() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleExportExcel}
-            className="inline-flex items-center gap-2 rounded-full bg-[#FFD21F] px-5 py-2 text-xs font-bold text-[#14132E] shadow-xs transition hover:bg-[#f0c20d]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#FFD21F] px-5 py-2 text-xs font-bold text-[#1E2038] shadow-xs transition hover:bg-[#f0c20d]"
           >
             <Download className="h-4 w-4" />
             Export Excel
@@ -205,10 +205,10 @@ export default function AllSalesReportPage() {
       </div>
 
       {/* On-Screen Filter & Table (hidden when printing) */}
-      <section className="no-print rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs sm:p-6">
+      <section className="no-print rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:p-6">
         <div className="mb-4 flex items-center gap-2">
           <Search className="h-4 w-4 text-[#312E7D]" />
-          <h2 className="font-display text-base font-bold text-[#14132E]">Filter Sales</h2>
+          <h2 className="font-display text-base font-bold text-[#1E2038]">Filter Sales</h2>
         </div>
 
         <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
@@ -217,54 +217,54 @@ export default function AllSalesReportPage() {
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
             title="From Date"
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
             title="To Date"
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="text"
             value={filterCustomer}
             onChange={(e) => setFilterCustomer(e.target.value)}
             placeholder="Customer..."
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="text"
             value={filterCompany}
             onChange={(e) => setFilterCompany(e.target.value)}
             placeholder="Company..."
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="text"
             value={filterTracking}
             onChange={(e) => setFilterTracking(e.target.value)}
             placeholder="Tracking No..."
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="text"
             value={filterReceiver}
             onChange={(e) => setFilterReceiver(e.target.value)}
             placeholder="Receiver..."
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="text"
             value={filterMobile}
             onChange={(e) => setFilterMobile(e.target.value)}
             placeholder="Mobile..."
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <select
             value={filterPayment}
             onChange={(e) => setFilterPayment(e.target.value)}
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           >
             <option value="">All Payments</option>
             {PAYMENT_MODES.map((m) => (
@@ -278,7 +278,7 @@ export default function AllSalesReportPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#DFE2EC] text-xs font-bold tracking-wider text-[#5A5D76] uppercase">
+              <tr className="border-b border-[#E4E7F0] text-xs font-bold tracking-wider text-[#646A82] uppercase">
                 <th className="pb-3 pr-4">Invoice</th>
                 <th className="pb-3 pr-4">Date</th>
                 <th className="pb-3 pr-4">Customer</th>
@@ -289,35 +289,35 @@ export default function AllSalesReportPage() {
                 <th className="pb-3 text-right">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DFE2EC]/60">
+            <tbody className="divide-y divide-[#E4E7F0]/60">
               {filteredSales.map((s) => (
-                <tr key={s.id} className="hover:bg-[#F2F3F8]/60">
+                <tr key={s.id} className="hover:bg-[#F4F6FA]/60">
                   <td className="py-3 pr-4 font-semibold text-[#312E7D]">{s.invoiceNo}</td>
-                  <td className="py-3 pr-4 text-[#5A5D76]">{s.date}</td>
+                  <td className="py-3 pr-4 text-[#646A82]">{s.date}</td>
                   <td className="py-3 pr-4">
-                    <div className="font-medium text-[#14132E]">{s.customerName}</div>
-                    <div className="text-xs text-[#5A5D76]">{s.mobile}</div>
+                    <div className="font-medium text-[#1E2038]">{s.customerName}</div>
+                    <div className="text-xs text-[#646A82]">{s.mobile}</div>
                   </td>
-                  <td className="py-3 pr-4 text-xs text-[#5A5D76]">
+                  <td className="py-3 pr-4 text-xs text-[#646A82]">
                     {s.items.map((i) => i.company).filter(Boolean).join(", ") || "—"}
                   </td>
-                  <td className="py-3 pr-4 text-xs text-[#5A5D76]">{s.receiver || "—"}</td>
+                  <td className="py-3 pr-4 text-xs text-[#646A82]">{s.receiver || "—"}</td>
                   <td className="py-3 pr-4 font-mono text-xs text-[#2287C8]">
                     {s.items.map((i) => i.trackingNumber).filter(Boolean).join(", ") || "—"}
                   </td>
                   <td className="py-3 pr-4">
-                    <span className="rounded-full bg-[#F2F3F8] px-2.5 py-1 text-xs font-semibold">
+                    <span className="rounded-full bg-[#F4F6FA] px-2.5 py-1 text-xs font-semibold">
                       {s.paymentMode}
                     </span>
                   </td>
-                  <td className="py-3 text-right font-bold text-[#14132E]">
+                  <td className="py-3 text-right font-bold text-[#1E2038]">
                     ${s.total.toFixed(2)}
                   </td>
                 </tr>
               ))}
               {filteredSales.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-sm text-[#5A5D76]">
+                  <td colSpan={8} className="py-8 text-center text-sm text-[#646A82]">
                     No matching sales found.
                   </td>
                 </tr>
@@ -326,17 +326,17 @@ export default function AllSalesReportPage() {
           </table>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F2F3F8] px-5 py-3.5 text-sm">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F4F6FA] px-5 py-3.5 text-sm">
           <div>
-            <span className="text-xs font-semibold text-[#5A5D76] uppercase">
+            <span className="text-xs font-semibold text-[#646A82] uppercase">
               Total Sales Count:{" "}
             </span>
-            <span className="font-display text-base font-extrabold text-[#14132E]">
+            <span className="font-display text-base font-extrabold text-[#1E2038]">
               {summary.count}
             </span>
           </div>
           <div>
-            <span className="text-xs font-semibold text-[#5A5D76] uppercase">
+            <span className="text-xs font-semibold text-[#646A82] uppercase">
               Total Amount:{" "}
             </span>
             <span className="font-display text-lg font-extrabold text-[#312E7D]">
@@ -349,14 +349,14 @@ export default function AllSalesReportPage() {
       {/* ===================================================================== */}
       {/* CORPORATE PRINT-ONLY SALES RECORD REPORT (A4 Formal Document)         */}
       {/* ===================================================================== */}
-      <div className="hidden print:block bg-white text-[#14132E] text-[11px] leading-relaxed">
+      <div className="hidden print:block bg-white text-[#1E2038] text-[11px] leading-relaxed">
         {/* 1. Report Header */}
         <header className="border-b-2 border-[#16153F] pb-4 mb-5 flex items-start justify-between">
           <div>
             <div className="font-display text-xl font-extrabold tracking-tight text-[#16153F] uppercase">
               Pack &amp; Ship Courier Inc
             </div>
-            <div className="text-[10px] text-[#5A5D76] mt-0.5">
+            <div className="text-[10px] text-[#646A82] mt-0.5">
               Courier, Freight &amp; Packaging Services
             </div>
           </div>
@@ -364,18 +364,18 @@ export default function AllSalesReportPage() {
             <div className="font-display text-lg font-extrabold tracking-wide text-[#312E7D] uppercase">
               Sales Record Report
             </div>
-            <div className="mt-1 space-y-0.5 text-[10px] text-[#5A5D76]">
+            <div className="mt-1 space-y-0.5 text-[10px] text-[#646A82]">
               <div>
-                <span className="font-semibold text-[#14132E]">Reference:</span> {reportRef}
+                <span className="font-semibold text-[#1E2038]">Reference:</span> {reportRef}
               </div>
               <div>
-                <span className="font-semibold text-[#14132E]">Period:</span> {reportingPeriod}
+                <span className="font-semibold text-[#1E2038]">Period:</span> {reportingPeriod}
               </div>
               <div>
-                <span className="font-semibold text-[#14132E]">Generated:</span> {reportDate}
+                <span className="font-semibold text-[#1E2038]">Generated:</span> {reportDate}
               </div>
               <div>
-                <span className="font-semibold text-[#14132E]">Prepared By:</span>{" "}
+                <span className="font-semibold text-[#1E2038]">Prepared By:</span>{" "}
                 {user || "packnship"}
               </div>
             </div>
@@ -384,12 +384,12 @@ export default function AllSalesReportPage() {
 
         {/* 2. Executive Summary */}
         <section className="mb-5">
-          <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#DFE2EC] pb-1 mb-2.5">
+          <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#E4E7F0] pb-1 mb-2.5">
             1. Executive Summary
           </h2>
-          <div className="grid grid-cols-3 gap-3 border border-[#DFE2EC] bg-[#F8F9FC] p-3">
+          <div className="grid grid-cols-3 gap-3 border border-[#E4E7F0] bg-[#F8F9FC] p-3">
             <div>
-              <div className="text-[9px] font-semibold text-[#5A5D76] uppercase">
+              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
                 Total Sales Revenue
               </div>
               <div className="text-sm font-bold text-[#16153F]">
@@ -397,19 +397,19 @@ export default function AllSalesReportPage() {
               </div>
             </div>
             <div>
-              <div className="text-[9px] font-semibold text-[#5A5D76] uppercase">
+              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
                 Total Transactions
               </div>
               <div className="text-sm font-bold text-[#16153F]">{summary.count}</div>
             </div>
             <div>
-              <div className="text-[9px] font-semibold text-[#5A5D76] uppercase">
+              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
                 Total Products / Parcels Sold
               </div>
               <div className="text-sm font-bold text-[#16153F]">{summary.totalQty}</div>
             </div>
             <div>
-              <div className="text-[9px] font-semibold text-[#5A5D76] uppercase">
+              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
                 Amount Received
               </div>
               <div className="text-sm font-bold text-[#16153F]">
@@ -417,7 +417,7 @@ export default function AllSalesReportPage() {
               </div>
             </div>
             <div>
-              <div className="text-[9px] font-semibold text-[#5A5D76] uppercase">
+              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
                 Outstanding Payments
               </div>
               <div className="text-sm font-bold text-[#16153F]">
@@ -425,7 +425,7 @@ export default function AllSalesReportPage() {
               </div>
             </div>
             <div>
-              <div className="text-[9px] font-semibold text-[#5A5D76] uppercase">
+              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
                 Discounts / Taxes (GST/HST)
               </div>
               <div className="text-sm font-bold text-[#16153F]">
@@ -437,7 +437,7 @@ export default function AllSalesReportPage() {
 
         {/* 3. Detailed Sales Records */}
         <section className="mb-5">
-          <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#DFE2EC] pb-1 mb-2.5">
+          <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#E4E7F0] pb-1 mb-2.5">
             2. Detailed Sales Records
           </h2>
           <table className="print-table w-full border-collapse text-[9.5px]">
@@ -456,7 +456,7 @@ export default function AllSalesReportPage() {
                 <th className="py-1.5 px-2">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DFE2EC]">
+            <tbody className="divide-y divide-[#E4E7F0]">
               {filteredSales.map((s, idx) => {
                 const isOutstanding = s.paymentMode === "Store Account";
                 const received = isOutstanding ? 0 : s.total;
@@ -485,14 +485,14 @@ export default function AllSalesReportPage() {
               })}
               {filteredSales.length === 0 && (
                 <tr>
-                  <td colSpan={11} className="py-4 text-center text-[#5A5D76]">
+                  <td colSpan={11} className="py-4 text-center text-[#646A82]">
                     No sales records found for the selected criteria.
                   </td>
                 </tr>
               )}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-[#16153F] bg-[#F2F3F8] font-bold text-[#16153F]">
+              <tr className="border-t-2 border-[#16153F] bg-[#F4F6FA] font-bold text-[#16153F]">
                 <td colSpan={5} className="py-2 px-2">
                   CONSOLIDATED TOTAL ({summary.count} Transactions)
                 </td>
@@ -512,25 +512,25 @@ export default function AllSalesReportPage() {
         {/* 4. Financial Summary & Remarks */}
         <section className="mb-4 grid grid-cols-2 gap-6 break-inside-avoid">
           <div>
-            <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#DFE2EC] pb-1 mb-2">
+            <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#E4E7F0] pb-1 mb-2">
               3. Financial Summary
             </h2>
             <table className="w-full text-[10px]">
-              <tbody className="divide-y divide-[#DFE2EC]">
+              <tbody className="divide-y divide-[#E4E7F0]">
                 <tr>
-                  <td className="py-1 text-[#5A5D76]">Gross Sales</td>
+                  <td className="py-1 text-[#646A82]">Gross Sales</td>
                   <td className="py-1 text-right font-semibold">
                     ${summary.grossSales.toFixed(2)}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-1 text-[#5A5D76]">Total Discounts</td>
+                  <td className="py-1 text-[#646A82]">Total Discounts</td>
                   <td className="py-1 text-right font-semibold">
                     -${summary.totalDiscounts.toFixed(2)}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-1 text-[#5A5D76]">Total Tax (GST / HST)</td>
+                  <td className="py-1 text-[#646A82]">Total Tax (GST / HST)</td>
                   <td className="py-1 text-right font-semibold">
                     ${summary.totalTax.toFixed(2)}
                   </td>
@@ -540,7 +540,7 @@ export default function AllSalesReportPage() {
                   <td className="py-1.5 text-right">${summary.netSales.toFixed(2)}</td>
                 </tr>
                 <tr>
-                  <td className="py-1 text-[#5A5D76]">Amount Received</td>
+                  <td className="py-1 text-[#646A82]">Amount Received</td>
                   <td className="py-1 text-right font-semibold">
                     ${summary.amountReceived.toFixed(2)}
                   </td>
@@ -556,10 +556,10 @@ export default function AllSalesReportPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#DFE2EC] pb-1 mb-2">
+            <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#E4E7F0] pb-1 mb-2">
               4. Conclusion &amp; Remarks
             </h2>
-            <p className="text-[10px] text-[#5A5D76]">
+            <p className="text-[10px] text-[#646A82]">
               This report summarizes {summary.count} sales transaction(s) totaling $
               {summary.netSales.toFixed(2)} for the period ({reportingPeriod}).{" "}
               {summary.outstandingBalance > 0
@@ -572,7 +572,7 @@ export default function AllSalesReportPage() {
         </section>
 
         {/* 5. Print Footer */}
-        <footer className="border-t border-[#DFE2EC] pt-2 flex justify-between text-[9px] text-[#5A5D76]">
+        <footer className="border-t border-[#E4E7F0] pt-2 flex justify-between text-[9px] text-[#646A82]">
           <span>Pack &amp; Ship Courier Inc — Official Sales Record Report</span>
           <span>Generated on {reportDate}</span>
         </footer>

@@ -138,22 +138,22 @@ export default function MasterEntityPage() {
   const q = search.toLowerCase();
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in-up space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#14132E]">{title}</h1>
-          <p className="text-xs text-[#5A5D76]">
+          <h1 className="font-display text-2xl font-extrabold text-[#1E2038]">{title}</h1>
+          <p className="text-xs text-[#646A82]">
             Manage {title.toLowerCase()} records used across POS &amp; Reports
           </p>
         </div>
         <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A5D76]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#646A82]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter records..."
-            className="w-full rounded-full border border-[#DFE2EC] bg-white py-2 pl-9 pr-4 text-xs outline-none focus:border-[#312E7D]"
+            className="w-full rounded-full border border-[#E4E7F0] bg-white py-2 pl-9 pr-4 text-xs outline-none focus:border-[#312E7D]"
           />
         </div>
       </div>
@@ -161,7 +161,7 @@ export default function MasterEntityPage() {
       {/* Quick Add Form */}
       <form
         onSubmit={handleAdd}
-        className="grid grid-cols-1 gap-3 rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs sm:grid-cols-5"
+        className="grid grid-cols-1 gap-3 rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:grid-cols-5"
       >
         <input
           type="text"
@@ -169,14 +169,14 @@ export default function MasterEntityPage() {
           onChange={(e) => setName(e.target.value)}
           placeholder={entity === "customers" ? "Customer Name *" : "Name *"}
           required
-          className="rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
         />
         <input
           type="text"
           value={codeOrMobile}
           onChange={(e) => setCodeOrMobile(e.target.value)}
           placeholder={entity === "customers" ? "Mobile" : "Code (e.g. DHL)"}
-          className="rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
         />
         <input
           type="text"
@@ -189,7 +189,7 @@ export default function MasterEntityPage() {
               ? "Category (Courier/Packaging)"
               : "Details / Description"
           }
-          className="rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
         />
         <input
           type="text"
@@ -204,11 +204,11 @@ export default function MasterEntityPage() {
               ? "Tax % (e.g. 13%)"
               : "Notes"
           }
-          className="rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
         />
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FFD21F] px-4 py-2 font-display text-xs font-bold text-[#14132E] shadow-xs hover:bg-[#f0c20d]"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FFD21F] px-4 py-2 font-display text-xs font-bold text-[#1E2038] shadow-xs hover:bg-[#f0c20d]"
         >
           <Plus className="h-4 w-4" />
           Add Record
@@ -216,11 +216,11 @@ export default function MasterEntityPage() {
       </form>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs">
+      <div className="overflow-x-auto rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs">
         {entity === "customers" ? (
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#DFE2EC] text-xs font-bold text-[#5A5D76] uppercase">
+              <tr className="border-b border-[#E4E7F0] text-xs font-bold text-[#646A82] uppercase">
                 <th className="pb-3 pr-4">Customer Name</th>
                 <th className="pb-3 pr-4">Mobile</th>
                 <th className="pb-3 pr-4">Email</th>
@@ -230,7 +230,7 @@ export default function MasterEntityPage() {
                 <th className="pb-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DFE2EC]/60">
+            <tbody className="divide-y divide-[#E4E7F0]/60">
               {customers
                 .filter((c) => c.name.toLowerCase().includes(q) || c.mobile.includes(q))
                 .map((c) => {
@@ -238,11 +238,11 @@ export default function MasterEntityPage() {
                     .filter((s) => s.customerName.toLowerCase() === c.name.toLowerCase())
                     .reduce((sum, s) => sum + s.totalQuantity, 0);
                   return (
-                    <tr key={c.id} className="hover:bg-[#F2F3F8]/60">
-                      <td className="py-3 pr-4 font-semibold text-[#14132E]">{c.name}</td>
-                      <td className="py-3 pr-4 text-[#5A5D76]">{c.mobile}</td>
-                      <td className="py-3 pr-4 text-[#5A5D76]">{c.email}</td>
-                      <td className="py-3 pr-4 text-[#5A5D76]">{c.city}</td>
+                    <tr key={c.id} className="hover:bg-[#F4F6FA]/60">
+                      <td className="py-3 pr-4 font-semibold text-[#1E2038]">{c.name}</td>
+                      <td className="py-3 pr-4 text-[#646A82]">{c.mobile}</td>
+                      <td className="py-3 pr-4 text-[#646A82]">{c.email}</td>
+                      <td className="py-3 pr-4 text-[#646A82]">{c.city}</td>
                       <td className="py-3 pr-4 text-right font-semibold text-[#2287C8]">
                         {shipmentCount}
                       </td>
@@ -286,7 +286,7 @@ export default function MasterEntityPage() {
         ) : entity === "items" ? (
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#DFE2EC] text-xs font-bold text-[#5A5D76] uppercase">
+              <tr className="border-b border-[#E4E7F0] text-xs font-bold text-[#646A82] uppercase">
                 <th className="pb-3 pr-4">Code</th>
                 <th className="pb-3 pr-4">Item Name</th>
                 <th className="pb-3 pr-4">Category</th>
@@ -297,18 +297,18 @@ export default function MasterEntityPage() {
                 <th className="pb-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DFE2EC]/60">
+            <tbody className="divide-y divide-[#E4E7F0]/60">
               {items
                 .filter((i) => i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q))
                 .map((it) => (
-                  <tr key={it.id} className="hover:bg-[#F2F3F8]/60">
+                  <tr key={it.id} className="hover:bg-[#F4F6FA]/60">
                     <td className="py-3 pr-4 font-mono text-xs text-[#312E7D]">{it.code}</td>
-                    <td className="py-3 pr-4 font-semibold text-[#14132E]">{it.name}</td>
-                    <td className="py-3 pr-4 text-[#5A5D76]">{it.category}</td>
-                    <td className="py-3 pr-4 text-[#5A5D76]">{it.company}</td>
+                    <td className="py-3 pr-4 font-semibold text-[#1E2038]">{it.name}</td>
+                    <td className="py-3 pr-4 text-[#646A82]">{it.category}</td>
+                    <td className="py-3 pr-4 text-[#646A82]">{it.company}</td>
                     <td className="py-3 pr-4 text-right font-bold">${it.rate.toFixed(2)}</td>
-                    <td className="py-3 pr-4 text-right text-[#5A5D76]">{it.gstPct}%</td>
-                    <td className="py-3 pr-4 text-right text-[#5A5D76]">{it.stock}</td>
+                    <td className="py-3 pr-4 text-right text-[#646A82]">{it.gstPct}%</td>
+                    <td className="py-3 pr-4 text-right text-[#646A82]">{it.stock}</td>
                     <td className="py-3 text-right">
                       <div className="inline-flex items-center gap-1">
                         <button
@@ -370,7 +370,7 @@ export default function MasterEntityPage() {
             return (
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#DFE2EC] text-xs font-bold text-[#5A5D76] uppercase">
+                  <tr className="border-b border-[#E4E7F0] text-xs font-bold text-[#646A82] uppercase">
                     <th className="pb-3 pr-4">Code</th>
                     <th className="pb-3 pr-4">Name</th>
                     {entity === "tax-type" && <th className="pb-3 pr-4">Tax / Rate</th>}
@@ -379,21 +379,21 @@ export default function MasterEntityPage() {
                     <th className="pb-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DFE2EC]/60">
+                <tbody className="divide-y divide-[#E4E7F0]/60">
                   {list
                     .filter((r) => r.name.toLowerCase().includes(q) || (r.code || "").toLowerCase().includes(q))
                     .map((r) => (
-                      <tr key={r.id} className="hover:bg-[#F2F3F8]/60">
+                      <tr key={r.id} className="hover:bg-[#F4F6FA]/60">
                         <td className="py-3 pr-4 font-mono text-xs text-[#312E7D]">
                           {r.code || "—"}
                         </td>
-                        <td className="py-3 pr-4 font-semibold text-[#14132E]">{r.name}</td>
+                        <td className="py-3 pr-4 font-semibold text-[#1E2038]">{r.name}</td>
                         {entity === "tax-type" && (
                           <td className="py-3 pr-4 font-bold text-[#312E7D]">
                             {r.rateOrPct || "—"}
                           </td>
                         )}
-                        <td className="py-3 pr-4 text-[#5A5D76]">
+                        <td className="py-3 pr-4 text-[#646A82]">
                           {r.details || "—"}
                         </td>
                         <td className="py-3 pr-4">
@@ -414,7 +414,7 @@ export default function MasterEntityPage() {
                               )
                             }
                             title="Click to toggle Active / Inactive"
-                            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFE2EC] bg-white px-2.5 py-1 text-xs font-semibold shadow-2xs transition hover:border-[#312E7D]/40"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E4E7F0] bg-white px-2.5 py-1 text-xs font-semibold shadow-2xs transition hover:border-[#312E7D]/40"
                           >
                             <span
                               className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
@@ -429,7 +429,7 @@ export default function MasterEntityPage() {
                             </span>
                             <span
                               className={
-                                r.status === "Active" ? "text-[#14132E]" : "text-[#5A5D76]"
+                                r.status === "Active" ? "text-[#1E2038]" : "text-[#646A82]"
                               }
                             >
                               {r.status}
@@ -477,14 +477,14 @@ export default function MasterEntityPage() {
       {editModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
           <div className="w-full max-w-md rounded-[24px] bg-white p-6 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between border-b border-[#DFE2EC] pb-3">
-              <h3 className="font-display text-lg font-bold text-[#14132E]">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E4E7F0] pb-3">
+              <h3 className="font-display text-lg font-bold text-[#1E2038]">
                 Edit {title.replace(" Master", "")}
               </h3>
               <button
                 type="button"
                 onClick={() => setEditModal(null)}
-                className="rounded-full p-1.5 text-[#5A5D76] hover:bg-[#F2F3F8]"
+                className="rounded-full p-1.5 text-[#646A82] hover:bg-[#F4F6FA]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -523,7 +523,7 @@ export default function MasterEntityPage() {
               className="space-y-4"
             >
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                   Name *
                 </label>
                 <input
@@ -531,24 +531,24 @@ export default function MasterEntityPage() {
                   value={editModal.name}
                   onChange={(e) => setEditModal({ ...editModal, name: e.target.value })}
                   required
-                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                   Code
                 </label>
                 <input
                   type="text"
                   value={editModal.code}
                   onChange={(e) => setEditModal({ ...editModal, code: e.target.value })}
-                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                   {entity === "tax-type" ? "Tax % (e.g. 13%)" : "Rate / Notes"}
                 </label>
                 <input
@@ -557,19 +557,19 @@ export default function MasterEntityPage() {
                   onChange={(e) =>
                     setEditModal({ ...editModal, rateOrPct: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                   Details
                 </label>
                 <input
                   type="text"
                   value={editModal.details}
                   onChange={(e) => setEditModal({ ...editModal, details: e.target.value })}
-                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                 />
               </div>
 
@@ -577,13 +577,13 @@ export default function MasterEntityPage() {
                 <button
                   type="button"
                   onClick={() => setEditModal(null)}
-                  className="rounded-full border border-[#DFE2EC] px-5 py-2 text-xs font-bold text-[#5A5D76] hover:bg-[#F2F3F8]"
+                  className="rounded-full border border-[#E4E7F0] px-5 py-2 text-xs font-bold text-[#646A82] hover:bg-[#F4F6FA]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#14132E] shadow-xs hover:bg-[#f0c20d]"
+                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#1E2038] shadow-xs hover:bg-[#f0c20d]"
                 >
                   Update
                 </button>
@@ -596,14 +596,14 @@ export default function MasterEntityPage() {
       {editCustomerModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
           <div className="w-full max-w-md rounded-[24px] bg-white p-6 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between border-b border-[#DFE2EC] pb-3">
-              <h3 className="font-display text-lg font-bold text-[#14132E]">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E4E7F0] pb-3">
+              <h3 className="font-display text-lg font-bold text-[#1E2038]">
                 Edit Customer
               </h3>
               <button
                 type="button"
                 onClick={() => setEditCustomerModal(null)}
-                className="rounded-full p-1.5 text-[#5A5D76] hover:bg-[#F2F3F8]"
+                className="rounded-full p-1.5 text-[#646A82] hover:bg-[#F4F6FA]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -632,7 +632,7 @@ export default function MasterEntityPage() {
               className="space-y-3"
             >
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                   Customer Name *
                 </label>
                 <input
@@ -642,12 +642,12 @@ export default function MasterEntityPage() {
                     setEditCustomerModal({ ...editCustomerModal, name: e.target.value })
                   }
                   required
-                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                   Mobile
                 </label>
                 <input
@@ -656,12 +656,12 @@ export default function MasterEntityPage() {
                   onChange={(e) =>
                     setEditCustomerModal({ ...editCustomerModal, mobile: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                   Email
                 </label>
                 <input
@@ -670,13 +670,13 @@ export default function MasterEntityPage() {
                   onChange={(e) =>
                     setEditCustomerModal({ ...editCustomerModal, email: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                     City
                   </label>
                   <input
@@ -685,11 +685,11 @@ export default function MasterEntityPage() {
                     onChange={(e) =>
                       setEditCustomerModal({ ...editCustomerModal, city: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                     Balance ($)
                   </label>
                   <input
@@ -702,7 +702,7 @@ export default function MasterEntityPage() {
                         balance: e.target.value,
                       })
                     }
-                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                   />
                 </div>
               </div>
@@ -711,13 +711,13 @@ export default function MasterEntityPage() {
                 <button
                   type="button"
                   onClick={() => setEditCustomerModal(null)}
-                  className="rounded-full border border-[#DFE2EC] px-5 py-2 text-xs font-bold text-[#5A5D76] hover:bg-[#F2F3F8]"
+                  className="rounded-full border border-[#E4E7F0] px-5 py-2 text-xs font-bold text-[#646A82] hover:bg-[#F4F6FA]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#14132E] shadow-xs hover:bg-[#f0c20d]"
+                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#1E2038] shadow-xs hover:bg-[#f0c20d]"
                 >
                   Update
                 </button>
@@ -730,14 +730,14 @@ export default function MasterEntityPage() {
       {editItemModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
           <div className="w-full max-w-md rounded-[24px] bg-white p-6 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between border-b border-[#DFE2EC] pb-3">
-              <h3 className="font-display text-lg font-bold text-[#14132E]">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E4E7F0] pb-3">
+              <h3 className="font-display text-lg font-bold text-[#1E2038]">
                 Edit Item
               </h3>
               <button
                 type="button"
                 onClick={() => setEditItemModal(null)}
-                className="rounded-full p-1.5 text-[#5A5D76] hover:bg-[#F2F3F8]"
+                className="rounded-full p-1.5 text-[#646A82] hover:bg-[#F4F6FA]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -769,7 +769,7 @@ export default function MasterEntityPage() {
             >
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                     Code
                   </label>
                   <input
@@ -778,11 +778,11 @@ export default function MasterEntityPage() {
                     onChange={(e) =>
                       setEditItemModal({ ...editItemModal, code: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                     Category
                   </label>
                   <input
@@ -791,13 +791,13 @@ export default function MasterEntityPage() {
                     onChange={(e) =>
                       setEditItemModal({ ...editItemModal, category: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                   Item Name *
                 </label>
                 <input
@@ -807,12 +807,12 @@ export default function MasterEntityPage() {
                     setEditItemModal({ ...editItemModal, name: e.target.value })
                   }
                   required
-                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                   Company
                 </label>
                 <input
@@ -821,13 +821,13 @@ export default function MasterEntityPage() {
                   onChange={(e) =>
                     setEditItemModal({ ...editItemModal, company: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                     Rate ($)
                   </label>
                   <input
@@ -837,11 +837,11 @@ export default function MasterEntityPage() {
                     onChange={(e) =>
                       setEditItemModal({ ...editItemModal, rate: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                     GST %
                   </label>
                   <input
@@ -851,11 +851,11 @@ export default function MasterEntityPage() {
                     onChange={(e) =>
                       setEditItemModal({ ...editItemModal, gstPct: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
                     Stock
                   </label>
                   <input
@@ -864,7 +864,7 @@ export default function MasterEntityPage() {
                     onChange={(e) =>
                       setEditItemModal({ ...editItemModal, stock: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
                   />
                 </div>
               </div>
@@ -873,13 +873,13 @@ export default function MasterEntityPage() {
                 <button
                   type="button"
                   onClick={() => setEditItemModal(null)}
-                  className="rounded-full border border-[#DFE2EC] px-5 py-2 text-xs font-bold text-[#5A5D76] hover:bg-[#F2F3F8]"
+                  className="rounded-full border border-[#E4E7F0] px-5 py-2 text-xs font-bold text-[#646A82] hover:bg-[#F4F6FA]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#14132E] shadow-xs hover:bg-[#f0c20d]"
+                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#1E2038] shadow-xs hover:bg-[#f0c20d]"
                 >
                   Update
                 </button>

@@ -174,12 +174,12 @@ export default function SalesPage() {
   }, [sales, fromDate, toDate, filterCustomer, filterMobile, filterReceiver, filterPayment, filterTracking]);
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in-up space-y-6">
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#14132E]">Sales POS</h1>
-          <p className="text-xs text-[#5A5D76]">
+          <h1 className="font-display text-2xl font-extrabold text-[#1E2038]">Sales POS</h1>
+          <p className="text-xs text-[#646A82]">
             Create multi-item courier &amp; packaging invoices with tracking numbers
           </p>
         </div>
@@ -193,22 +193,22 @@ export default function SalesPage() {
       {/* Sales Entry Form */}
       <form
         onSubmit={handleSave}
-        className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs sm:p-6"
+        className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:p-6"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">Date</label>
+            <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">Date</label>
             <input
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+              className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
               required
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+            <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
               Customer Name
             </label>
             <input
@@ -216,7 +216,7 @@ export default function SalesPage() {
               value={customerName}
               onChange={(e) => handleCustomerSelect(e.target.value)}
               placeholder="Select or type customer..."
-              className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+              className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
               required
             />
             <datalist id="customer-list">
@@ -227,35 +227,35 @@ export default function SalesPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">Mobile</label>
+            <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">Mobile</label>
             <input
               type="text"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
               placeholder="416-555-0100"
-              className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+              className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">E-Mail</label>
+            <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">E-Mail</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="customer@email.com"
-              className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+              className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+            <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
               Payment Mode
             </label>
             <select
               value={paymentMode}
               onChange={(e) => setPaymentMode(e.target.value as PaymentMode)}
-              className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+              className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
             >
               {PAYMENT_MODES.map((mode) => (
                 <option key={mode} value={mode}>
@@ -266,7 +266,7 @@ export default function SalesPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+            <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
               Receiver / Destination
             </label>
             <input
@@ -277,18 +277,18 @@ export default function SalesPage() {
                 applyTaxRate(e.target.value);
               }}
               placeholder="Receiver name & city/province (e.g. ON, BC)"
-              className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+              className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+            <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
               Tax Region
             </label>
             <select
               value={taxRegion}
               onChange={(e) => applyTaxRate(e.target.value)}
-              className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+              className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
             >
               {taxTypes.map((t) => (
                 <option key={t.id} value={t.name}>
@@ -306,7 +306,7 @@ export default function SalesPage() {
             return (
               <div
                 key={row.id}
-                className="space-y-3 rounded-2xl border border-[#DFE2EC] bg-[#F2F3F8]/50 p-4 text-xs"
+                className="space-y-3 rounded-2xl border border-[#E4E7F0] bg-[#F4F6FA]/50 p-4 text-xs"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-display text-sm font-bold text-[#312E7D]">
@@ -328,11 +328,11 @@ export default function SalesPage() {
 
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block font-semibold text-[#5A5D76]">Item Name</label>
+                    <label className="mb-1 block font-semibold text-[#646A82]">Item Name</label>
                     <select
                       value={row.itemName}
                       onChange={(e) => updateRow(idx, { itemName: e.target.value })}
-                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
+                      className="w-full rounded-lg border border-[#E4E7F0] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
                       required
                     >
                       <option value="">Select item...</option>
@@ -344,11 +344,11 @@ export default function SalesPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1 block font-semibold text-[#5A5D76]">Company</label>
+                    <label className="mb-1 block font-semibold text-[#646A82]">Company</label>
                     <select
                       value={row.company}
                       onChange={(e) => updateRow(idx, { company: e.target.value })}
-                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
+                      className="w-full rounded-lg border border-[#E4E7F0] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
                     >
                       {companies.map((c) => (
                         <option key={c.id} value={c.name}>
@@ -361,74 +361,74 @@ export default function SalesPage() {
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="mb-1 block font-semibold text-[#5A5D76]">Tracking No.</label>
+                    <label className="mb-1 block font-semibold text-[#646A82]">Tracking No.</label>
                     <input
                       type="text"
                       value={row.trackingNumber}
                       onChange={(e) => updateRow(idx, { trackingNumber: e.target.value })}
                       placeholder="Tracking #"
-                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
+                      className="w-full rounded-lg border border-[#E4E7F0] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block font-semibold text-[#5A5D76]">Tag</label>
+                    <label className="mb-1 block font-semibold text-[#646A82]">Tag</label>
                     <input
                       type="text"
                       value={row.tag}
                       onChange={(e) => updateRow(idx, { tag: e.target.value })}
                       placeholder="Tag"
-                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
+                      className="w-full rounded-lg border border-[#E4E7F0] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-4 gap-2">
                   <div>
-                    <label className="mb-1 block font-semibold text-[#5A5D76]">Qty</label>
+                    <label className="mb-1 block font-semibold text-[#646A82]">Qty</label>
                     <input
                       type="number"
                       min={1}
                       value={row.quantity}
                       onChange={(e) => updateRow(idx, { quantity: Number(e.target.value) })}
-                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                      className="w-full rounded-lg border border-[#E4E7F0] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block font-semibold text-[#5A5D76]">Rate</label>
+                    <label className="mb-1 block font-semibold text-[#646A82]">Rate</label>
                     <input
                       type="number"
                       step="0.01"
                       min={0}
                       value={row.rate}
                       onChange={(e) => updateRow(idx, { rate: Number(e.target.value) })}
-                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                      className="w-full rounded-lg border border-[#E4E7F0] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block font-semibold text-[#5A5D76]">Dis.%</label>
+                    <label className="mb-1 block font-semibold text-[#646A82]">Dis.%</label>
                     <input
                       type="number"
                       min={0}
                       max={100}
                       value={row.discountPct}
                       onChange={(e) => updateRow(idx, { discountPct: Number(e.target.value) })}
-                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                      className="w-full rounded-lg border border-[#E4E7F0] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block font-semibold text-[#5A5D76]">GST %</label>
+                    <label className="mb-1 block font-semibold text-[#646A82]">GST %</label>
                     <input
                       type="number"
                       min={0}
                       max={100}
                       value={row.gstPct}
                       onChange={(e) => updateRow(idx, { gstPct: Number(e.target.value) })}
-                      className="w-full rounded-lg border border-[#DFE2EC] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                      className="w-full rounded-lg border border-[#E4E7F0] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                     />
                   </div>
                 </div>
 
-                <div className="flex justify-end border-t border-[#DFE2EC] pt-2 text-sm font-bold text-[#14132E]">
+                <div className="flex justify-end border-t border-[#E4E7F0] pt-2 text-sm font-bold text-[#1E2038]">
                   Amount: ${net.toFixed(2)}
                 </div>
               </div>
@@ -437,7 +437,7 @@ export default function SalesPage() {
         </div>
 
         {/* Desktop Line Items Grid (>= md) */}
-        <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-[#DFE2EC] md:block">
+        <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-[#E4E7F0] md:block">
           <table className="w-full min-w-[900px] text-left text-xs">
             <thead className="bg-[#16153F] text-white">
               <tr>
@@ -454,17 +454,17 @@ export default function SalesPage() {
                 <th className="w-12 px-3 py-2.5 text-center">Del</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DFE2EC] bg-white">
+            <tbody className="divide-y divide-[#E4E7F0] bg-white">
               {rows.map((row, idx) => {
                 const net = row.quantity * row.rate * (1 - row.discountPct / 100);
                 return (
                   <tr key={row.id}>
-                    <td className="px-3 py-2 font-semibold text-[#5A5D76]">{idx + 1}</td>
+                    <td className="px-3 py-2 font-semibold text-[#646A82]">{idx + 1}</td>
                     <td className="px-2 py-1.5">
                       <select
                         value={row.itemName}
                         onChange={(e) => updateRow(idx, { itemName: e.target.value })}
-                        className="w-full rounded-lg border border-[#DFE2EC] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                        className="w-full rounded-lg border border-[#E4E7F0] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                         required
                       >
                         <option value="">Select item...</option>
@@ -479,7 +479,7 @@ export default function SalesPage() {
                       <select
                         value={row.company}
                         onChange={(e) => updateRow(idx, { company: e.target.value })}
-                        className="w-full rounded-lg border border-[#DFE2EC] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                        className="w-full rounded-lg border border-[#E4E7F0] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                       >
                         {companies.map((c) => (
                           <option key={c.id} value={c.name}>
@@ -494,7 +494,7 @@ export default function SalesPage() {
                         value={row.tag}
                         onChange={(e) => updateRow(idx, { tag: e.target.value })}
                         placeholder="Tag"
-                        className="w-20 rounded-lg border border-[#DFE2EC] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                        className="w-20 rounded-lg border border-[#E4E7F0] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                       />
                     </td>
                     <td className="px-2 py-1.5">
@@ -503,7 +503,7 @@ export default function SalesPage() {
                         value={row.trackingNumber}
                         onChange={(e) => updateRow(idx, { trackingNumber: e.target.value })}
                         placeholder="Tracking #"
-                        className="w-32 rounded-lg border border-[#DFE2EC] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                        className="w-32 rounded-lg border border-[#E4E7F0] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                       />
                     </td>
                     <td className="px-2 py-1.5">
@@ -512,7 +512,7 @@ export default function SalesPage() {
                         min={1}
                         value={row.quantity}
                         onChange={(e) => updateRow(idx, { quantity: Number(e.target.value) })}
-                        className="w-16 rounded-lg border border-[#DFE2EC] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                        className="w-16 rounded-lg border border-[#E4E7F0] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                       />
                     </td>
                     <td className="px-2 py-1.5">
@@ -522,7 +522,7 @@ export default function SalesPage() {
                         min={0}
                         value={row.rate}
                         onChange={(e) => updateRow(idx, { rate: Number(e.target.value) })}
-                        className="w-20 rounded-lg border border-[#DFE2EC] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                        className="w-20 rounded-lg border border-[#E4E7F0] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                       />
                     </td>
                     <td className="px-2 py-1.5">
@@ -532,7 +532,7 @@ export default function SalesPage() {
                         max={100}
                         value={row.discountPct}
                         onChange={(e) => updateRow(idx, { discountPct: Number(e.target.value) })}
-                        className="w-16 rounded-lg border border-[#DFE2EC] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                        className="w-16 rounded-lg border border-[#E4E7F0] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                       />
                     </td>
                     <td className="px-2 py-1.5">
@@ -542,10 +542,10 @@ export default function SalesPage() {
                         max={100}
                         value={row.gstPct}
                         onChange={(e) => updateRow(idx, { gstPct: Number(e.target.value) })}
-                        className="w-16 rounded-lg border border-[#DFE2EC] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+                        className="w-16 rounded-lg border border-[#E4E7F0] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                       />
                     </td>
-                    <td className="px-3 py-2 text-right font-bold text-[#14132E]">
+                    <td className="px-3 py-2 text-right font-bold text-[#1E2038]">
                       ${net.toFixed(2)}
                     </td>
                     <td className="px-2 py-1.5 text-center">
@@ -582,21 +582,21 @@ export default function SalesPage() {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 rounded-2xl bg-[#F2F3F8] px-5 py-3 text-sm">
+          <div className="flex flex-wrap items-center gap-6 rounded-2xl bg-[#F4F6FA] px-5 py-3 text-sm">
             <div>
-              <span className="text-xs text-[#5A5D76]">Total Qty: </span>
-              <span className="font-bold text-[#14132E]">{totals.totalQuantity}</span>
+              <span className="text-xs text-[#646A82]">Total Qty: </span>
+              <span className="font-bold text-[#1E2038]">{totals.totalQuantity}</span>
             </div>
             <div>
-              <span className="text-xs text-[#5A5D76]">Sub Total: </span>
-              <span className="font-bold text-[#14132E]">${totals.subTotal.toFixed(2)}</span>
+              <span className="text-xs text-[#646A82]">Sub Total: </span>
+              <span className="font-bold text-[#1E2038]">${totals.subTotal.toFixed(2)}</span>
             </div>
             <div>
-              <span className="text-xs text-[#5A5D76]">Tax: </span>
-              <span className="font-bold text-[#14132E]">${totals.taxTotal.toFixed(2)}</span>
+              <span className="text-xs text-[#646A82]">Tax: </span>
+              <span className="font-bold text-[#1E2038]">${totals.taxTotal.toFixed(2)}</span>
             </div>
             <div>
-              <span className="text-xs text-[#5A5D76]">Total: </span>
+              <span className="text-xs text-[#646A82]">Total: </span>
               <span className="font-display text-lg font-extrabold text-[#312E7D]">
                 ${totals.total.toFixed(2)}
               </span>
@@ -608,13 +608,13 @@ export default function SalesPage() {
           <button
             type="button"
             onClick={handleReset}
-            className="rounded-full border border-[#DFE2EC] px-5 py-2.5 text-xs font-bold text-[#5A5D76] hover:bg-[#F2F3F8]"
+            className="rounded-full border border-[#E4E7F0] px-5 py-2.5 text-xs font-bold text-[#646A82] hover:bg-[#F4F6FA]"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="rounded-full bg-[#FFD21F] px-7 py-2.5 font-display text-xs font-bold text-[#14132E] shadow-sm transition hover:bg-[#f0c20d]"
+            className="rounded-full bg-[#FFD21F] px-7 py-2.5 font-display text-xs font-bold text-[#1E2038] shadow-sm transition hover:bg-[#f0c20d]"
           >
             Save Sale
           </button>
@@ -622,10 +622,10 @@ export default function SalesPage() {
       </form>
 
       {/* Search & History Table */}
-      <section className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs sm:p-6">
+      <section className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:p-6">
         <div className="mb-4 flex items-center gap-2">
           <Search className="h-4 w-4 text-[#312E7D]" />
-          <h2 className="font-display text-lg font-bold text-[#14132E]">Sales History &amp; Search</h2>
+          <h2 className="font-display text-lg font-bold text-[#1E2038]">Sales History &amp; Search</h2>
         </div>
 
         <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
@@ -634,47 +634,47 @@ export default function SalesPage() {
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
             title="From Date"
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
             title="To Date"
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="text"
             value={filterCustomer}
             onChange={(e) => setFilterCustomer(e.target.value)}
             placeholder="Customer..."
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="text"
             value={filterTracking}
             onChange={(e) => setFilterTracking(e.target.value)}
             placeholder="Tracking No..."
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="text"
             value={filterReceiver}
             onChange={(e) => setFilterReceiver(e.target.value)}
             placeholder="Receiver..."
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <input
             type="text"
             value={filterMobile}
             onChange={(e) => setFilterMobile(e.target.value)}
             placeholder="Mobile..."
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           />
           <select
             value={filterPayment}
             onChange={(e) => setFilterPayment(e.target.value)}
-            className="rounded-xl border border-[#DFE2EC] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
           >
             <option value="">All Payments</option>
             {PAYMENT_MODES.map((m) => (
@@ -688,7 +688,7 @@ export default function SalesPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#DFE2EC] text-xs font-bold tracking-wider text-[#5A5D76] uppercase">
+              <tr className="border-b border-[#E4E7F0] text-xs font-bold tracking-wider text-[#646A82] uppercase">
                 <th className="pb-3 pr-4">Invoice</th>
                 <th className="pb-3 pr-4">Date</th>
                 <th className="pb-3 pr-4">Customer</th>
@@ -699,25 +699,25 @@ export default function SalesPage() {
                 <th className="pb-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DFE2EC]/60">
+            <tbody className="divide-y divide-[#E4E7F0]/60">
               {filteredSales.map((s) => (
-                <tr key={s.id} className="hover:bg-[#F2F3F8]/60">
+                <tr key={s.id} className="hover:bg-[#F4F6FA]/60">
                   <td className="py-3 pr-4 font-semibold text-[#312E7D]">{s.invoiceNo}</td>
-                  <td className="py-3 pr-4 text-[#5A5D76]">{s.date}</td>
+                  <td className="py-3 pr-4 text-[#646A82]">{s.date}</td>
                   <td className="py-3 pr-4">
-                    <div className="font-medium text-[#14132E]">{s.customerName}</div>
-                    <div className="text-xs text-[#5A5D76]">{s.mobile}</div>
+                    <div className="font-medium text-[#1E2038]">{s.customerName}</div>
+                    <div className="text-xs text-[#646A82]">{s.mobile}</div>
                   </td>
-                  <td className="py-3 pr-4 text-xs text-[#5A5D76]">{s.receiver || "—"}</td>
+                  <td className="py-3 pr-4 text-xs text-[#646A82]">{s.receiver || "—"}</td>
                   <td className="py-3 pr-4 text-xs font-mono text-[#2287C8]">
                     {s.items.map((i) => i.trackingNumber).filter(Boolean).join(", ") || "—"}
                   </td>
                   <td className="py-3 pr-4">
-                    <span className="rounded-full bg-[#F2F3F8] px-2.5 py-1 text-xs font-semibold">
+                    <span className="rounded-full bg-[#F4F6FA] px-2.5 py-1 text-xs font-semibold">
                       {s.paymentMode}
                     </span>
                   </td>
-                  <td className="py-3 pr-4 text-right font-bold text-[#14132E]">
+                  <td className="py-3 pr-4 text-right font-bold text-[#1E2038]">
                     ${s.total.toFixed(2)}
                   </td>
                   <td className="py-3 text-right">
@@ -742,7 +742,7 @@ export default function SalesPage() {
               ))}
               {filteredSales.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-sm text-[#5A5D76]">
+                  <td colSpan={8} className="py-8 text-center text-sm text-[#646A82]">
                     No matching sales found.
                   </td>
                 </tr>
@@ -756,21 +756,21 @@ export default function SalesPage() {
       {printSale && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white p-6 shadow-2xl">
-            <div className="no-print mb-4 flex items-center justify-between border-b border-[#DFE2EC] pb-3">
-              <h3 className="font-display text-lg font-bold text-[#14132E]">
+            <div className="no-print mb-4 flex items-center justify-between border-b border-[#E4E7F0] pb-3">
+              <h3 className="font-display text-lg font-bold text-[#1E2038]">
                 Tax Invoice — {printSale.invoiceNo}
               </h3>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD21F] px-4 py-1.5 text-xs font-bold text-[#14132E]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD21F] px-4 py-1.5 text-xs font-bold text-[#1E2038]"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   Print
                 </button>
                 <button
                   onClick={() => setPrintSale(null)}
-                  className="rounded-full p-1.5 text-[#5A5D76] hover:bg-[#F2F3F8]"
+                  className="rounded-full p-1.5 text-[#646A82] hover:bg-[#F4F6FA]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -783,7 +783,7 @@ export default function SalesPage() {
                   <div className="font-display text-lg font-extrabold text-[#312E7D]">
                     PACK &amp; SHIP COURIER INC
                   </div>
-                  <div className="text-xs text-[#5A5D76]">Tax Invoice / POS Receipt</div>
+                  <div className="text-xs text-[#646A82]">Tax Invoice / POS Receipt</div>
                 </div>
                 <div className="text-right text-xs">
                   <div className="font-bold">{printSale.invoiceNo}</div>
@@ -792,7 +792,7 @@ export default function SalesPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#F2F3F8] p-3 text-xs">
+              <div className="rounded-xl bg-[#F4F6FA] p-3 text-xs">
                 <div>
                   <span className="font-bold">Customer:</span> {printSale.customerName} (
                   {printSale.mobile})
@@ -806,7 +806,7 @@ export default function SalesPage() {
 
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#DFE2EC] text-[#5A5D76] uppercase">
+                  <tr className="border-b border-[#E4E7F0] text-[#646A82] uppercase">
                     <th className="py-2">Item</th>
                     <th className="py-2">Tracking</th>
                     <th className="py-2 text-right">Qty</th>
@@ -814,7 +814,7 @@ export default function SalesPage() {
                     <th className="py-2 text-right">Amount</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DFE2EC]">
+                <tbody className="divide-y divide-[#E4E7F0]">
                   {printSale.items.map((it) => (
                     <tr key={it.id}>
                       <td className="py-2 font-medium">{it.itemName}</td>
@@ -829,7 +829,7 @@ export default function SalesPage() {
                 </tbody>
               </table>
 
-              <div className="flex justify-end border-t border-[#DFE2EC] pt-3 text-right text-xs">
+              <div className="flex justify-end border-t border-[#E4E7F0] pt-3 text-right text-xs">
                 <div className="space-y-1">
                   <div>Sub Total: ${printSale.subTotal.toFixed(2)}</div>
                   <div>Tax (HST/GST): ${printSale.taxTotal.toFixed(2)}</div>

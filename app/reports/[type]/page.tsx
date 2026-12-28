@@ -119,7 +119,7 @@ export default function ReportsPage() {
   const renderTable = (isPrint = false) => {
     const thClass = isPrint
       ? "bg-[#16153F] text-white text-left text-[10px] font-bold uppercase"
-      : "border-b border-[#DFE2EC] text-xs font-bold text-[#5A5D76] uppercase";
+      : "border-b border-[#E4E7F0] text-xs font-bold text-[#646A82] uppercase";
     const cellPy = isPrint ? "py-1.5 px-2 text-[10px]" : "py-3 pr-4";
 
     if (type === "payment-summary") {
@@ -132,11 +132,11 @@ export default function ReportsPage() {
               <th className={`${cellPy} text-right`}>Total Amount</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DFE2EC]/60">
+          <tbody className="divide-y divide-[#E4E7F0]/60">
             {Array.from(paymentMap.entries()).map(([mode, data]) => (
               <tr key={mode}>
-                <td className={`${cellPy} font-semibold text-[#14132E]`}>{mode}</td>
-                <td className={`${cellPy} text-right text-[#5A5D76]`}>{data.count}</td>
+                <td className={`${cellPy} font-semibold text-[#1E2038]`}>{mode}</td>
+                <td className={`${cellPy} text-right text-[#646A82]`}>{data.count}</td>
                 <td className={`${cellPy} text-right font-bold text-[#312E7D]`}>
                   ${data.total.toFixed(2)}
                 </td>
@@ -157,11 +157,11 @@ export default function ReportsPage() {
               <th className={`${cellPy} text-right`}>Net Sales</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DFE2EC]/60">
+          <tbody className="divide-y divide-[#E4E7F0]/60">
             {Array.from(itemMap.entries()).map(([name, data]) => (
               <tr key={name}>
-                <td className={`${cellPy} font-semibold text-[#14132E]`}>{name}</td>
-                <td className={`${cellPy} text-right text-[#5A5D76]`}>{data.qty}</td>
+                <td className={`${cellPy} font-semibold text-[#1E2038]`}>{name}</td>
+                <td className={`${cellPy} text-right text-[#646A82]`}>{data.qty}</td>
                 <td className={`${cellPy} text-right font-bold text-[#312E7D]`}>
                   ${data.amount.toFixed(2)}
                 </td>
@@ -185,15 +185,15 @@ export default function ReportsPage() {
               <th className={`${cellPy} text-right`}>Net</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DFE2EC]/60">
+          <tbody className="divide-y divide-[#E4E7F0]/60">
             {filteredSales.flatMap((s) =>
               s.items.map((it) => (
                 <tr key={s.id + it.id}>
                   <td className={`${cellPy} whitespace-nowrap font-semibold text-[#312E7D]`}>
                     {s.invoiceNo}
                   </td>
-                  <td className={`${cellPy} whitespace-nowrap text-[#5A5D76]`}>{s.date}</td>
-                  <td className={`${cellPy} font-medium text-[#14132E]`}>{it.itemName}</td>
+                  <td className={`${cellPy} whitespace-nowrap text-[#646A82]`}>{s.date}</td>
+                  <td className={`${cellPy} font-medium text-[#1E2038]`}>{it.itemName}</td>
                   <td className={`${cellPy} font-mono text-xs text-[#2287C8]`}>
                     {it.trackingNumber || "—"}
                   </td>
@@ -222,13 +222,13 @@ export default function ReportsPage() {
               <th className={`${cellPy} text-right`}>Total</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DFE2EC]/60">
+          <tbody className="divide-y divide-[#E4E7F0]/60">
             {filteredSales.map((s) => (
               <tr key={s.id}>
                 <td className={`${cellPy} whitespace-nowrap font-semibold text-[#312E7D]`}>
                   {s.invoiceNo}
                 </td>
-                <td className={`${cellPy} whitespace-nowrap text-[#5A5D76]`}>{s.date}</td>
+                <td className={`${cellPy} whitespace-nowrap text-[#646A82]`}>{s.date}</td>
                 <td className={cellPy}>{s.customerName}</td>
                 <td className={`${cellPy} text-right`}>${s.subTotal.toFixed(2)}</td>
                 <td className={`${cellPy} text-right font-semibold text-[#2287C8]`}>
@@ -254,12 +254,12 @@ export default function ReportsPage() {
               <th className={`${cellPy} text-right`}>Available Stock</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DFE2EC]/60">
+          <tbody className="divide-y divide-[#E4E7F0]/60">
             {items.map((it) => (
               <tr key={it.id}>
                 <td className={`${cellPy} font-mono text-xs text-[#312E7D]`}>{it.code}</td>
-                <td className={`${cellPy} font-semibold text-[#14132E]`}>{it.name}</td>
-                <td className={`${cellPy} text-[#5A5D76]`}>{it.category}</td>
+                <td className={`${cellPy} font-semibold text-[#1E2038]`}>{it.name}</td>
+                <td className={`${cellPy} text-[#646A82]`}>{it.category}</td>
                 <td className={`${cellPy} text-right`}>${it.rate.toFixed(2)}</td>
                 <td className={`${cellPy} text-right font-bold text-[#2287C8]`}>{it.stock}</td>
               </tr>
@@ -282,16 +282,16 @@ export default function ReportsPage() {
               <th className={`${cellPy} text-right`}>Qty Out</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DFE2EC]/60">
+          <tbody className="divide-y divide-[#E4E7F0]/60">
             {filteredSales.flatMap((s) =>
               s.items.map((it) => (
                 <tr key={`sl-${s.id}-${it.id}`}>
-                  <td className={`${cellPy} whitespace-nowrap text-[#5A5D76]`}>{s.date}</td>
+                  <td className={`${cellPy} whitespace-nowrap text-[#646A82]`}>{s.date}</td>
                   <td className={`${cellPy} whitespace-nowrap font-semibold text-[#312E7D]`}>
                     {s.invoiceNo}
                   </td>
                   <td className={cellPy}>Sale (Out)</td>
-                  <td className={`${cellPy} font-medium text-[#14132E]`}>{it.itemName}</td>
+                  <td className={`${cellPy} font-medium text-[#1E2038]`}>{it.itemName}</td>
                   <td className={`${cellPy} font-mono text-xs text-[#2287C8]`}>
                     {it.trackingNumber || "—"}
                   </td>
@@ -317,10 +317,10 @@ export default function ReportsPage() {
             <th className={`${cellPy} text-right`}>Amount</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#DFE2EC]/60">
+        <tbody className="divide-y divide-[#E4E7F0]/60">
           {filteredSales.map((s) => (
             <tr key={s.id}>
-              <td className={`${cellPy} whitespace-nowrap text-[#5A5D76]`}>{s.date}</td>
+              <td className={`${cellPy} whitespace-nowrap text-[#646A82]`}>{s.date}</td>
               <td className={`${cellPy} whitespace-nowrap font-semibold text-[#312E7D]`}>
                 {s.invoiceNo}
               </td>
@@ -333,13 +333,13 @@ export default function ReportsPage() {
           ))}
           {filteredTransactions.map((t) => (
             <tr key={t.id}>
-              <td className={`${cellPy} whitespace-nowrap text-[#5A5D76]`}>{t.date}</td>
+              <td className={`${cellPy} whitespace-nowrap text-[#646A82]`}>{t.date}</td>
               <td className={`${cellPy} whitespace-nowrap font-semibold text-[#312E7D]`}>
                 {t.voucherNo}
               </td>
               <td className={cellPy}>{t.type}</td>
               <td className={cellPy}>{t.partyOrHead}</td>
-              <td className={`${cellPy} text-right font-bold text-[#14132E]`}>
+              <td className={`${cellPy} text-right font-bold text-[#1E2038]`}>
                 ${t.amount.toFixed(2)}
               </td>
             </tr>
@@ -350,12 +350,12 @@ export default function ReportsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in-up space-y-6">
       {/* On-Screen Header & Print Button */}
       <div className="no-print flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#14132E]">{title}</h1>
-          <p className="text-xs text-[#5A5D76]">Live summary generated from POS &amp; inventory</p>
+          <h1 className="font-display text-2xl font-extrabold text-[#1E2038]">{title}</h1>
+          <p className="text-xs text-[#646A82]">Live summary generated from POS &amp; inventory</p>
         </div>
         <button
           onClick={() => window.print()}
@@ -367,7 +367,7 @@ export default function ReportsPage() {
       </div>
 
       {/* On-Screen Date Filter & Table */}
-      <div className="no-print space-y-4 rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs">
+      <div className="no-print space-y-4 rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5 text-xs font-bold text-[#312E7D]">
             <Search className="h-4 w-4" />
@@ -378,31 +378,31 @@ export default function ReportsPage() {
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
             title="From Date"
-            className="rounded-xl border border-[#DFE2EC] px-3 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-1.5 text-xs outline-none focus:border-[#312E7D]"
           />
-          <span className="text-xs text-[#5A5D76]">to</span>
+          <span className="text-xs text-[#646A82]">to</span>
           <input
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
             title="To Date"
-            className="rounded-xl border border-[#DFE2EC] px-3 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+            className="rounded-xl border border-[#E4E7F0] px-3 py-1.5 text-xs outline-none focus:border-[#312E7D]"
           />
         </div>
 
         <div className="overflow-x-auto">{renderTable(false)}</div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F2F3F8] px-5 py-3.5 text-sm">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F4F6FA] px-5 py-3.5 text-sm">
           <div>
-            <span className="text-xs font-semibold text-[#5A5D76] uppercase">
+            <span className="text-xs font-semibold text-[#646A82] uppercase">
               {summaryFooter.countLabel}:{" "}
             </span>
-            <span className="font-display text-base font-extrabold text-[#14132E]">
+            <span className="font-display text-base font-extrabold text-[#1E2038]">
               {summaryFooter.count}
             </span>
           </div>
           <div>
-            <span className="text-xs font-semibold text-[#5A5D76] uppercase">
+            <span className="text-xs font-semibold text-[#646A82] uppercase">
               {summaryFooter.amountLabel}:{" "}
             </span>
             <span className="font-display text-lg font-extrabold text-[#312E7D]">
@@ -413,13 +413,13 @@ export default function ReportsPage() {
       </div>
 
       {/* Corporate Print-Only Document */}
-      <div className="hidden print:block bg-white text-[#14132E] text-[11px] leading-relaxed">
+      <div className="hidden print:block bg-white text-[#1E2038] text-[11px] leading-relaxed">
         <header className="border-b-2 border-[#16153F] pb-3 mb-4 flex items-start justify-between">
           <div>
             <div className="font-display text-xl font-extrabold tracking-tight text-[#16153F] uppercase">
               Pack &amp; Ship Courier Inc
             </div>
-            <div className="text-[10px] text-[#5A5D76] mt-0.5">
+            <div className="text-[10px] text-[#646A82] mt-0.5">
               Courier, Freight &amp; Packaging Services
             </div>
           </div>
@@ -427,15 +427,15 @@ export default function ReportsPage() {
             <div className="font-display text-base font-extrabold tracking-wide text-[#312E7D] uppercase">
               {title}
             </div>
-            <div className="mt-1 space-y-0.5 text-[10px] text-[#5A5D76]">
+            <div className="mt-1 space-y-0.5 text-[10px] text-[#646A82]">
               <div>
-                <span className="font-semibold text-[#14132E]">Period:</span> {reportingPeriod}
+                <span className="font-semibold text-[#1E2038]">Period:</span> {reportingPeriod}
               </div>
               <div>
-                <span className="font-semibold text-[#14132E]">Generated:</span> {reportDate}
+                <span className="font-semibold text-[#1E2038]">Generated:</span> {reportDate}
               </div>
               <div>
-                <span className="font-semibold text-[#14132E]">Prepared By:</span>{" "}
+                <span className="font-semibold text-[#1E2038]">Prepared By:</span>{" "}
                 {user || "packnship"}
               </div>
             </div>
@@ -444,7 +444,7 @@ export default function ReportsPage() {
 
         <section className="mb-4">{renderTable(true)}</section>
 
-        <div className="mb-4 flex justify-between border-t-2 border-[#16153F] bg-[#F2F3F8] px-3 py-2 text-[10px] font-bold text-[#16153F]">
+        <div className="mb-4 flex justify-between border-t-2 border-[#16153F] bg-[#F4F6FA] px-3 py-2 text-[10px] font-bold text-[#16153F]">
           <span>
             {summaryFooter.countLabel}: {summaryFooter.count}
           </span>
@@ -453,7 +453,7 @@ export default function ReportsPage() {
           </span>
         </div>
 
-        <footer className="border-t border-[#DFE2EC] pt-2 flex justify-between text-[9px] text-[#5A5D76]">
+        <footer className="border-t border-[#E4E7F0] pt-2 flex justify-between text-[9px] text-[#646A82]">
           <span>Pack &amp; Ship Courier Inc — {title}</span>
           <span>Generated on {reportDate}</span>
         </footer>
