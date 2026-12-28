@@ -39,13 +39,6 @@ const QUICK_LINKS = [
     accent: "bg-[#2287C8] text-white",
   },
   {
-    title: "Store Account Receive",
-    subtitle: "Record customer account payments",
-    href: "/transactions/store-account-receive",
-    icon: <CreditCard className="h-5 w-5" />,
-    accent: "bg-[#312E7D] text-white",
-  },
-  {
     title: "Payment Wise Summary",
     subtitle: "Totals by Cash, Card, E-Transfer",
     href: "/reports/payment-summary",

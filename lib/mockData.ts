@@ -69,7 +69,7 @@ export interface TransactionRecord {
   id: string;
   voucherNo: string;
   date: string;
-  type: "Expenses" | "Purchase" | "Store Account Receive";
+  type: "Expenses" | "Purchase";
   partyOrHead: string;
   paymentMode: PaymentMode;
   amount: number;
@@ -262,15 +262,5 @@ export const INITIAL_TRANSACTIONS: TransactionRecord[] = [
     paymentMode: "Bank",
     amount: 640.0,
     notes: "Restocked 100x Large & Medium shipping boxes",
-  },
-  {
-    id: "t3",
-    voucherNo: "REC-2026-089",
-    date: "2026-12-11",
-    type: "Store Account Receive",
-    partyOrHead: "Apex Logistics Ltd",
-    paymentMode: "E-Transfer",
-    amount: 350.0,
-    notes: "Partial payment against November statement",
   },
 ];

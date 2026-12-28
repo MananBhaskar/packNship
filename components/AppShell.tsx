@@ -68,7 +68,6 @@ const NAV_GROUPS: NavGroup[] = [
       { label: "Expenses", href: "/transactions/expenses" },
       { label: "Purchase", href: "/transactions/purchase" },
       { label: "Sales", href: "/sales" },
-      { label: "Store Account Receive", href: "/transactions/store-account-receive" },
     ],
   },
 ];
