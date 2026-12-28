@@ -76,21 +76,23 @@ const NAV_GROUPS: NavGroup[] = [
 
 export function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3 overflow-hidden">
       <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2287C8] shadow-md ring-2 ring-[#FFD21F]/80">
         <Globe className="h-6 w-6 text-white/90" />
         <Plane className="absolute -right-0.5 -top-0.5 h-4 w-4 rotate-12 text-[#FFD21F] drop-shadow" />
       </div>
-      {!compact && (
-        <div className="leading-tight">
-          <div className="font-display text-sm font-extrabold tracking-wide text-white uppercase">
-            Pack &amp; Ship
-          </div>
-          <div className="text-[10px] font-semibold tracking-widest text-[#FFD21F] uppercase">
-            Courier Inc • POS
-          </div>
+      <div
+        className={`leading-tight whitespace-nowrap transition-all duration-300 ease-in-out ${
+          compact ? "w-0 opacity-0" : "w-auto opacity-100"
+        }`}
+      >
+        <div className="font-display text-sm font-extrabold tracking-wide text-white uppercase">
+          Pack &amp; Ship
         </div>
-      )}
+        <div className="text-[10px] font-semibold tracking-widest text-[#FFD21F] uppercase">
+          Courier Inc • POS
+        </div>
+      </div>
     </div>
   );
 }
@@ -175,37 +177,45 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Navigation */}
-      <nav className="flex-1 space-y-1.5 overflow-y-auto px-3 py-3">
+      <nav className="flex-1 space-y-1.5 overflow-y-auto overflow-x-hidden px-3 py-3">
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
           title="Dashboard"
-          className={`flex items-center rounded-full py-2.5 text-sm font-semibold transition ${
-            collapsed ? "justify-center px-2" : "gap-3 px-4"
-          } ${
+          className={`flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 ${
             pathname === "/"
               ? "bg-[#FFD21F] text-[#14132E] shadow-sm"
               : "text-white/80 hover:bg-white/10 hover:text-white"
           }`}
         >
           <LayoutDashboard className="h-4 w-4 shrink-0" />
-          {!collapsed && <span>Dashboard</span>}
+          <span
+            className={`transition-all duration-300 ease-in-out ${
+              collapsed ? "w-0 opacity-0 overflow-hidden" : "w-auto opacity-100"
+            }`}
+          >
+            Dashboard
+          </span>
         </Link>
 
         <Link
           href="/sales"
           onClick={() => setMobileOpen(false)}
           title="Sales POS"
-          className={`flex items-center rounded-full py-2.5 text-sm font-semibold transition ${
-            collapsed ? "justify-center px-2" : "gap-3 px-4"
-          } ${
+          className={`flex items-center gap-3 rounded-full px-3.5 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-300 ${
             pathname === "/sales"
               ? "bg-[#FFD21F] text-[#14132E] shadow-sm"
               : "text-white/80 hover:bg-white/10 hover:text-white"
           }`}
         >
           <ShoppingCart className="h-4 w-4 shrink-0" />
-          {!collapsed && <span>Sales POS</span>}
+          <span
+            className={`transition-all duration-300 ease-in-out ${
+              collapsed ? "w-0 opacity-0 overflow-hidden" : "w-auto opacity-100"
+            }`}
+          >
+            Sales POS
+          </span>
         </Link>
 
         <div className="my-2 border-t border-white/10" />
@@ -230,20 +240,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   }
                 }}
                 title={group.title}
-                className={`flex w-full items-center rounded-xl py-2 text-xs font-bold tracking-wider text-white/60 uppercase transition hover:bg-white/5 hover:text-white ${
-                  collapsed ? "justify-center px-2" : "justify-between px-3"
-                }`}
+                className="flex w-full items-center justify-between rounded-xl px-3.5 py-2 text-xs font-bold tracking-wider text-white/60 uppercase whitespace-nowrap transition-all duration-300 hover:bg-white/5 hover:text-white"
               >
-                <span className="flex items-center gap-2">
-                  {group.icon}
-                  {!collapsed && <span>{group.title}</span>}
+                <span className="flex items-center gap-3">
+                  <span className="shrink-0">{group.icon}</span>
+                  <span
+                    className={`transition-all duration-300 ease-in-out ${
+                      collapsed ? "w-0 opacity-0 overflow-hidden" : "w-auto opacity-100"
+                    }`}
+                  >
+                    {group.title}
+                  </span>
                 </span>
-                {!collapsed &&
-                  (isOpen ? (
+                <span
+                  className={`transition-all duration-300 ${
+                    collapsed ? "w-0 opacity-0 overflow-hidden" : "opacity-100"
+                  }`}
+                >
+                  {isOpen ? (
                     <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200" />
                   ) : (
                     <ChevronRight className="h-3.5 w-3.5 transition-transform duration-200" />
-                  ))}
+                  )}
+                </span>
               </button>
 
               {!collapsed && (
