@@ -479,7 +479,9 @@ export default function MasterEntityPage() {
                 </label>
                 <input
                   type={entity === "customers" ? "tel" : "text"}
-                  pattern={entity === "customers" ? "^[0-9+\\-\\s()]{7,15}$" : undefined}
+                  minLength={entity === "customers" ? 7 : undefined}
+                  maxLength={entity === "customers" ? 15 : undefined}
+                  pattern={entity === "customers" ? "[0-9+\\-\\s()]{7,15}" : undefined}
                   title={
                     entity === "customers"
                       ? "Enter a valid 7–15 digit phone number"
@@ -725,7 +727,9 @@ export default function MasterEntityPage() {
                 </label>
                 <input
                   type="tel"
-                  pattern="^[0-9+\-\s()]{7,15}$"
+                  minLength={7}
+                  maxLength={15}
+                  pattern="[0-9+\-\s()]{7,15}"
                   title="Enter a valid 7–15 digit phone number"
                   value={editCustomerModal.mobile}
                   onChange={(e) =>
