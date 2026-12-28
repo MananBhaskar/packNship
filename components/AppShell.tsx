@@ -186,7 +186,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Navigation */}
-      <nav className="flex-1 space-y-1.5 overflow-y-auto overflow-x-hidden px-3 py-3">
+      <nav className="flex-1 space-y-1.5 overflow-y-auto overflow-x-hidden scroll-smooth px-3 py-3">
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
@@ -369,7 +369,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col lg:h-screen lg:overflow-y-auto print:h-auto print:overflow-visible">
+      <div className="flex min-w-0 flex-1 flex-col scroll-smooth lg:h-screen lg:overflow-y-auto print:h-auto print:overflow-visible">
         <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-[#DFE2EC] bg-white/95 px-4 py-3 shadow-2xs backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
