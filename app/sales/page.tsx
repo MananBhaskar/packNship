@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { Plus, Printer, Search, Trash2, X } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
+import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
 import { PAYMENT_MODES, PaymentMode, SaleLineItem, SaleRecord } from "@/lib/mockData";
 
 function createEmptyRow(): SaleLineItem {
@@ -44,6 +45,7 @@ export default function SalesPage() {
 
   // Print modal
   const [printSale, setPrintSale] = useState<SaleRecord | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   const totals = useMemo(() => {
     let totalQuantity = 0;
@@ -730,7 +732,7 @@ export default function SalesPage() {
                         <Printer className="h-4 w-4" />
                       </button>
                       <button
-                        onClick={() => deleteSale(s.id)}
+                        onClick={() => setPendingDeleteId(s.id)}
                         className="rounded-lg bg-red-50 p-1.5 text-red-600 hover:bg-red-600 hover:text-white"
                         title="Delete Sale"
                       >
@@ -842,6 +844,17 @@ export default function SalesPage() {
           </div>
         </div>
       )}
+
+      <ConfirmDeleteModal
+        open={Boolean(pendingDeleteId)}
+        title="Delete Sale"
+        description="Are you sure you want to delete this sale invoice? This action cannot be undone."
+        onCancel={() => setPendingDeleteId(null)}
+        onConfirm={() => {
+          if (pendingDeleteId) deleteSale(pendingDeleteId);
+          setPendingDeleteId(null);
+        }}
+      />
     </div>
   );
 }

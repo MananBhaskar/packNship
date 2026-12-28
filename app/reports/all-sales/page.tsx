@@ -3,11 +3,13 @@
 import React, { useMemo, useState } from "react";
 import { Download, Pencil, Printer, Search, Trash2, X } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
+import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
 import { PAYMENT_MODES, PaymentMode, SaleRecord } from "@/lib/mockData";
 
 export default function AllSalesReportPage() {
   const { sales, updateSale, deleteSale, user } = useApp();
   const [editSale, setEditSale] = useState<SaleRecord | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
@@ -327,7 +329,7 @@ export default function AllSalesReportPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => deleteSale(s.id)}
+                        onClick={() => setPendingDeleteId(s.id)}
                         className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
                         title="Delete Sale"
                       >
@@ -717,6 +719,17 @@ export default function AllSalesReportPage() {
           </div>
         </div>
       )}
+
+      <ConfirmDeleteModal
+        open={Boolean(pendingDeleteId)}
+        title="Delete Sale"
+        description="Are you sure you want to delete this sale invoice? This action cannot be undone."
+        onCancel={() => setPendingDeleteId(null)}
+        onConfirm={() => {
+          if (pendingDeleteId) deleteSale(pendingDeleteId);
+          setPendingDeleteId(null);
+        }}
+      />
     </div>
   );
 }

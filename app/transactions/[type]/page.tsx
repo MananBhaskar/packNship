@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useParams } from "next/navigation";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
+import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
 import { PAYMENT_MODES, PaymentMode, TransactionRecord } from "@/lib/mockData";
 
 const TX_TITLES: Record<string, TransactionRecord["type"]> = {
@@ -26,6 +27,7 @@ export default function TransactionsPage() {
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [editTx, setEditTx] = useState<TransactionRecord | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
@@ -171,7 +173,7 @@ export default function TransactionsPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => deleteTransaction(t.id)}
+                      onClick={() => setPendingDeleteId(t.id)}
                       className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
                       title="Delete"
                     >
@@ -298,6 +300,17 @@ export default function TransactionsPage() {
           </div>
         </div>
       )}
+
+      <ConfirmDeleteModal
+        open={Boolean(pendingDeleteId)}
+        title={`Delete ${txType}`}
+        description="Are you sure you want to delete this voucher? This action cannot be undone."
+        onCancel={() => setPendingDeleteId(null)}
+        onConfirm={() => {
+          if (pendingDeleteId) deleteTransaction(pendingDeleteId);
+          setPendingDeleteId(null);
+        }}
+      />
     </div>
   );
 }

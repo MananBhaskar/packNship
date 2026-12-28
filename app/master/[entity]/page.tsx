@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useParams } from "next/navigation";
 import { Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
+import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
 
 const ENTITY_TITLES: Record<string, string> = {
   company: "Company Master",
@@ -39,6 +40,7 @@ export default function MasterEntityPage() {
   } = useApp();
 
   const [search, setSearch] = useState("");
+  const [pendingDelete, setPendingDelete] = useState<(() => void) | null>(null);
   const [name, setName] = useState("");
   const [codeOrMobile, setCodeOrMobile] = useState("");
   const [extra, setExtra] = useState("");
@@ -270,7 +272,11 @@ export default function MasterEntityPage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => setCustomers((p) => p.filter((x) => x.id !== c.id))}
+                            onClick={() =>
+                              setPendingDelete(() => () =>
+                                setCustomers((p) => p.filter((x) => x.id !== c.id))
+                              )
+                            }
                             className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
                             title="Delete"
                           >
@@ -332,7 +338,11 @@ export default function MasterEntityPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => setItems((p) => p.filter((x) => x.id !== it.id))}
+                          onClick={() =>
+                            setPendingDelete(() => () =>
+                              setItems((p) => p.filter((x) => x.id !== it.id))
+                            )
+                          }
                           className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
                           title="Delete"
                         >
@@ -456,7 +466,11 @@ export default function MasterEntityPage() {
                             </button>
                             <button
                               type="button"
-                              onClick={() => setter((p) => p.filter((x) => x.id !== r.id))}
+                              onClick={() =>
+                                setPendingDelete(() => () =>
+                                  setter((p) => p.filter((x) => x.id !== r.id))
+                                )
+                              }
                               className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
                               title="Delete"
                             >
@@ -888,6 +902,17 @@ export default function MasterEntityPage() {
           </div>
         </div>
       )}
+
+      <ConfirmDeleteModal
+        open={Boolean(pendingDelete)}
+        title={`Delete ${title.replace(" Master", "")}`}
+        description="Are you sure you want to delete this record? This action cannot be undone."
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (pendingDelete) pendingDelete();
+          setPendingDelete(null);
+        }}
+      />
     </div>
   );
 }
