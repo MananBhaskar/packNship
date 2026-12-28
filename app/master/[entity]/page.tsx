@@ -21,6 +21,7 @@ export default function MasterEntityPage() {
   const title = ENTITY_TITLES[entity] || "Master Data";
 
   const {
+    sales,
     companies,
     setCompanies,
     customers,
@@ -50,6 +51,15 @@ export default function MasterEntityPage() {
     code: string;
     details: string;
     rateOrPct: string;
+  } | null>(null);
+
+  const [editCustomerModal, setEditCustomerModal] = useState<{
+    id: string;
+    name: string;
+    mobile: string;
+    email: string;
+    city: string;
+    balance: string;
   } | null>(null);
 
   const handleAdd = (e: React.FormEvent) => {
@@ -204,32 +214,62 @@ export default function MasterEntityPage() {
                 <th className="pb-3 pr-4">Mobile</th>
                 <th className="pb-3 pr-4">Email</th>
                 <th className="pb-3 pr-4">City</th>
+                <th className="pb-3 pr-4 text-right">Shipments</th>
                 <th className="pb-3 pr-4 text-right">Balance</th>
-                <th className="pb-3 text-right">Del</th>
+                <th className="pb-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#DFE2EC]/60">
               {customers
                 .filter((c) => c.name.toLowerCase().includes(q) || c.mobile.includes(q))
-                .map((c) => (
-                  <tr key={c.id} className="hover:bg-[#F2F3F8]/60">
-                    <td className="py-3 pr-4 font-semibold text-[#14132E]">{c.name}</td>
-                    <td className="py-3 pr-4 text-[#5A5D76]">{c.mobile}</td>
-                    <td className="py-3 pr-4 text-[#5A5D76]">{c.email}</td>
-                    <td className="py-3 pr-4 text-[#5A5D76]">{c.city}</td>
-                    <td className="py-3 pr-4 text-right font-bold text-[#312E7D]">
-                      ${c.balance.toFixed(2)}
-                    </td>
-                    <td className="py-3 text-right">
-                      <button
-                        onClick={() => setCustomers((p) => p.filter((x) => x.id !== c.id))}
-                        className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                .map((c) => {
+                  const shipmentCount = sales
+                    .filter((s) => s.customerName.toLowerCase() === c.name.toLowerCase())
+                    .reduce((sum, s) => sum + s.totalQuantity, 0);
+                  return (
+                    <tr key={c.id} className="hover:bg-[#F2F3F8]/60">
+                      <td className="py-3 pr-4 font-semibold text-[#14132E]">{c.name}</td>
+                      <td className="py-3 pr-4 text-[#5A5D76]">{c.mobile}</td>
+                      <td className="py-3 pr-4 text-[#5A5D76]">{c.email}</td>
+                      <td className="py-3 pr-4 text-[#5A5D76]">{c.city}</td>
+                      <td className="py-3 pr-4 text-right font-semibold text-[#2287C8]">
+                        {shipmentCount}
+                      </td>
+                      <td className="py-3 pr-4 text-right font-bold text-[#312E7D]">
+                        ${c.balance.toFixed(2)}
+                      </td>
+                      <td className="py-3 text-right">
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setEditCustomerModal({
+                                id: c.id,
+                                name: c.name,
+                                mobile: c.mobile,
+                                email: c.email,
+                                city: c.city,
+                                balance: String(c.balance),
+                              })
+                            }
+                            className="rounded-lg p-1.5 text-[#312E7D] hover:bg-[#312E7D]/10"
+                            title="Edit"
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setCustomers((p) => p.filter((x) => x.id !== c.id))}
+                            className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
+                            title="Delete"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
             </tbody>
           </table>
         ) : entity === "items" ? (
@@ -501,6 +541,140 @@ export default function MasterEntityPage() {
                 <button
                   type="button"
                   onClick={() => setEditModal(null)}
+                  className="rounded-full border border-[#DFE2EC] px-5 py-2 text-xs font-bold text-[#5A5D76] hover:bg-[#F2F3F8]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#14132E] shadow-xs hover:bg-[#f0c20d]"
+                >
+                  Update
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+      {/* Edit Customer Modal */}
+      {editCustomerModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[24px] bg-white p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-[#DFE2EC] pb-3">
+              <h3 className="font-display text-lg font-bold text-[#14132E]">
+                Edit Customer
+              </h3>
+              <button
+                type="button"
+                onClick={() => setEditCustomerModal(null)}
+                className="rounded-full p-1.5 text-[#5A5D76] hover:bg-[#F2F3F8]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!editCustomerModal.name.trim()) return;
+                setCustomers((prev) =>
+                  prev.map((c) =>
+                    c.id === editCustomerModal.id
+                      ? {
+                          ...c,
+                          name: editCustomerModal.name.trim(),
+                          mobile: editCustomerModal.mobile.trim() || "—",
+                          email: editCustomerModal.email.trim() || "—",
+                          city: editCustomerModal.city.trim() || "—",
+                          balance: Number(editCustomerModal.balance) || 0,
+                        }
+                      : c
+                  )
+                );
+                setEditCustomerModal(null);
+              }}
+              className="space-y-3"
+            >
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  Customer Name *
+                </label>
+                <input
+                  type="text"
+                  value={editCustomerModal.name}
+                  onChange={(e) =>
+                    setEditCustomerModal({ ...editCustomerModal, name: e.target.value })
+                  }
+                  required
+                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  Mobile
+                </label>
+                <input
+                  type="text"
+                  value={editCustomerModal.mobile}
+                  onChange={(e) =>
+                    setEditCustomerModal({ ...editCustomerModal, mobile: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  Email
+                </label>
+                <input
+                  type="text"
+                  value={editCustomerModal.email}
+                  onChange={(e) =>
+                    setEditCustomerModal({ ...editCustomerModal, email: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                    City
+                  </label>
+                  <input
+                    type="text"
+                    value={editCustomerModal.city}
+                    onChange={(e) =>
+                      setEditCustomerModal({ ...editCustomerModal, city: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                    Balance ($)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    value={editCustomerModal.balance}
+                    onChange={(e) =>
+                      setEditCustomerModal({
+                        ...editCustomerModal,
+                        balance: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setEditCustomerModal(null)}
                   className="rounded-full border border-[#DFE2EC] px-5 py-2 text-xs font-bold text-[#5A5D76] hover:bg-[#F2F3F8]"
                 >
                   Cancel

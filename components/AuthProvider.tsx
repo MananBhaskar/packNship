@@ -82,7 +82,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const addSale = (sale: SaleRecord) => {
-    setSales((prev) => [sale, ...prev]);
+    setSales((prev) => {
+      const nextSales = [sale, ...prev];
+      const totalShipmentsForCustomer = nextSales
+        .filter((s) => s.customerName.toLowerCase() === sale.customerName.toLowerCase())
+        .reduce((sum, s) => sum + s.totalQuantity, 0);
+
+      if (totalShipmentsForCustomer > 5) {
+        setCustomers((prevCust) => {
+          const exists = prevCust.some(
+            (c) => c.name.toLowerCase() === sale.customerName.toLowerCase()
+          );
+          if (exists) return prevCust;
+          return [
+            {
+              id: Math.random().toString(36).slice(2, 9),
+              name: sale.customerName,
+              mobile: sale.mobile || "—",
+              email: sale.email || "—",
+              city: "—",
+              balance: sale.paymentMode === "Store Account" ? sale.total : 0,
+            },
+            ...prevCust,
+          ];
+        });
+      }
+      return nextSales;
+    });
   };
 
   const deleteSale = (id: string) => {
