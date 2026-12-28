@@ -81,7 +81,7 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
         src="/logo-dark.webp"
         alt="Pack & Ship Courier"
         className={`w-auto shrink-0 object-contain transition-all duration-300 ${
-          compact ? "h-8" : "h-9"
+          compact ? "h-9" : "h-11"
         }`}
       />
       <div

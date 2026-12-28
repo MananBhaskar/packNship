@@ -52,7 +52,7 @@ export default function LoginPage() {
           <img
             src="/logo-dark.webp"
             alt="Pack & Ship Courier"
-            className="h-12 w-auto object-contain"
+            className="h-14 w-auto object-contain"
           />
           <div className="leading-tight">
             <div className="font-display text-lg font-extrabold tracking-wide text-white uppercase">
@@ -117,7 +117,7 @@ export default function LoginPage() {
               <img
                 src="/logo-light.webp"
                 alt="Pack & Ship Courier"
-                className="h-11 w-11 object-contain"
+                className="h-12 w-12 object-contain"
               />
               <div>
                 <div className="font-display text-sm font-extrabold text-[#1E2038] uppercase">
