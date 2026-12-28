@@ -94,7 +94,7 @@ export const INITIAL_COMPANIES: MasterSimple[] = [
   { id: "c9", code: "DHL", name: "DHL", details: "DHL International", status: "Active" },
   { id: "c10", code: "FDX", name: "FedEx Express - Ground", details: "FedEx Express & Ground", status: "Active" },
   { id: "c12", code: "LOO", name: "Loomis", details: "Loomis Express", status: "Active" },
-  { id: "c13", code: "PNS", name: "PackNShip", details: "In-house PackNShip", status: "Active" },
+  { id: "c13", code: "PNS", name: "Pack & Ship", details: "In-house Pack & Ship", status: "Active" },
   { id: "c14", code: "PUR", name: "Purolator Express - Ground", details: "Purolator Express & Ground", status: "Active" },
   { id: "c3", code: "UPS", name: "UPS", details: "Standard & Express", status: "Active" },
   { id: "c5", code: "CP", name: "Canada Post", details: "Xpresspost & Regular", status: "Active" },
