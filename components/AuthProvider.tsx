@@ -42,6 +42,7 @@ interface AuthContextType {
   setTaxTypes: React.Dispatch<React.SetStateAction<MasterSimple[]>>;
   transactions: TransactionRecord[];
   addTransaction: (tx: TransactionRecord) => void;
+  updateTransaction: (tx: TransactionRecord) => void;
   deleteTransaction: (id: string) => void;
 }
 
@@ -119,6 +120,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setTransactions((prev) => [tx, ...prev]);
   };
 
+  const updateTransaction = (tx: TransactionRecord) => {
+    setTransactions((prev) => prev.map((t) => (t.id === tx.id ? tx : t)));
+  };
+
   const deleteTransaction = (id: string) => {
     setTransactions((prev) => prev.filter((t) => t.id !== id));
   };
@@ -149,6 +154,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setTaxTypes,
         transactions,
         addTransaction,
+        updateTransaction,
         deleteTransaction,
       }}
     >
