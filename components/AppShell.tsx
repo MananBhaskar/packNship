@@ -14,6 +14,8 @@ import {
   LogOut,
   Menu,
   Package,
+  PanelLeftClose,
+  PanelLeftOpen,
   Plane,
   Search,
   ShoppingCart,
@@ -105,6 +107,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     Transactions: true,
   });
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   useEffect(() => {
     if (!isReady) return;
@@ -279,8 +282,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-[#F2F3F8] print:min-h-0 print:bg-white">
       {/* Desktop Sidebar */}
-      <aside className="no-print hidden w-64 shrink-0 lg:block">
-        <div className="sticky top-0 h-screen">{sidebarContent}</div>
+      <aside
+        className={`no-print hidden shrink-0 overflow-hidden transition-all duration-300 ease-in-out lg:block ${
+          sidebarOpen ? "w-64 opacity-100" : "w-0 opacity-0"
+        }`}
+      >
+        <div className="sticky top-0 h-screen w-64">{sidebarContent}</div>
       </aside>
 
       {/* Mobile Drawer */}
@@ -304,6 +311,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
+            </button>
+            <button
+              onClick={() => setSidebarOpen((prev) => !prev)}
+              className="hidden rounded-xl border border-[#DFE2EC] p-2 text-[#14132E] transition hover:bg-[#F2F3F8] lg:inline-flex"
+              title={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+              aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+            >
+              {sidebarOpen ? (
+                <PanelLeftClose className="h-4 w-4" />
+              ) : (
+                <PanelLeftOpen className="h-4 w-4" />
+              )}
             </button>
             <div className="flex items-center gap-2 text-sm text-[#5A5D76]">
               <Package className="h-4 w-4 text-[#312E7D]" />
