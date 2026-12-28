@@ -51,6 +51,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: "Reports",
     icon: <BarChart3 className="h-4 w-4" />,
     items: [
+      { label: "All Sales", href: "/reports/all-sales" },
       { label: "Ledger", href: "/reports/ledger" },
       { label: "Payment Wise Summary", href: "/reports/payment-summary" },
       { label: "Sale Item Detail", href: "/reports/sale-item-detail" },
