@@ -77,22 +77,13 @@ const NAV_GROUPS: NavGroup[] = [
 export function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-3 overflow-hidden">
-      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2287C8] shadow-md ring-2 ring-[#FFD21F]/80">
-        <Globe className="h-6 w-6 text-white/90" />
-        <Plane className="absolute -right-0.5 -top-0.5 h-4 w-4 rotate-12 text-[#FFD21F] drop-shadow" />
-      </div>
-      <div
-        className={`leading-tight whitespace-nowrap transition-all duration-300 ease-in-out ${
-          compact ? "w-0 opacity-0" : "w-auto opacity-100"
+      <img
+        src="/logo-dark.webp"
+        alt="Pack & Ship Courier"
+        className={`h-10 w-auto shrink-0 object-contain transition-all duration-300 ${
+          compact ? "h-8" : "h-10"
         }`}
-      >
-        <div className="font-display text-sm font-extrabold tracking-wide text-white uppercase">
-          Pack &amp; Ship
-        </div>
-        <div className="text-[10px] font-semibold tracking-widest text-[#FFD21F] uppercase">
-          Courier Inc • Admin Portal
-        </div>
-      </div>
+      />
     </div>
   );
 }

@@ -49,18 +49,11 @@ export default function LoginPage() {
 
         {/* Top Logo */}
         <div className="relative z-10 flex items-center gap-3.5">
-          <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[#2287C8] shadow-lg ring-2 ring-[#FFD21F]/80">
-            <Globe className="h-7 w-7 text-white" />
-            <Plane className="absolute -right-1 -top-1 h-5 w-5 rotate-12 text-[#FFD21F]" />
-          </div>
-          <div>
-            <div className="font-display text-lg font-extrabold tracking-wide uppercase">
-              Pack &amp; Ship
-            </div>
-            <div className="text-[11px] font-semibold tracking-widest text-[#FFD21F] uppercase">
-              Courier Inc • Admin Portal
-            </div>
-          </div>
+          <img
+            src="/logo-dark.webp"
+            alt="Pack & Ship Courier"
+            className="h-14 w-auto object-contain"
+          />
         </div>
 
         {/* Center Hero Copy */}
@@ -120,16 +113,17 @@ export default function LoginPage() {
           <div className="p-8 sm:p-10">
             {/* Mobile Brand Header */}
             <div className="mb-6 flex items-center gap-3 lg:hidden">
-              <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#2287C8] ring-2 ring-[#FFD21F]">
-                <Globe className="h-5 w-5 text-white" />
-                <Plane className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rotate-12 text-[#FFD21F]" />
-              </div>
+              <img
+                src="/logo-light.webp"
+                alt="Pack & Ship Courier"
+                className="h-11 w-11 object-contain"
+              />
               <div>
                 <div className="font-display text-sm font-extrabold text-[#1E2038] uppercase">
                   Pack &amp; Ship Courier
                 </div>
                 <div className="text-[10px] font-semibold tracking-widest text-[#312E7D] uppercase">
-                  POS &amp; Admin Portal
+                  Admin Portal
                 </div>
               </div>
             </div>
