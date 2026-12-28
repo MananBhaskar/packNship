@@ -681,7 +681,9 @@ export default function AllSalesReportPage() {
                     Mobile
                   </label>
                   <input
-                    type="text"
+                    type="tel"
+                    pattern="^[0-9+\-\s()]{7,15}$"
+                    title="Enter a valid 7–15 digit phone number"
                     value={editSale.mobile}
                     onChange={(e) => setEditSale({ ...editSale, mobile: e.target.value })}
                     className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"

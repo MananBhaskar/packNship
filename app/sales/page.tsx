@@ -231,7 +231,9 @@ export default function SalesPage() {
           <div>
             <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">Mobile</label>
             <input
-              type="text"
+              type="tel"
+              pattern="^[0-9+\-\s()]{7,15}$"
+              title="Enter a valid 7–15 digit phone number"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
               placeholder="416-555-0100"

@@ -478,7 +478,13 @@ export default function MasterEntityPage() {
                   {entity === "customers" ? "Mobile" : "Code"}
                 </label>
                 <input
-                  type="text"
+                  type={entity === "customers" ? "tel" : "text"}
+                  pattern={entity === "customers" ? "^[0-9+\\-\\s()]{7,15}$" : undefined}
+                  title={
+                    entity === "customers"
+                      ? "Enter a valid 7–15 digit phone number"
+                      : undefined
+                  }
                   value={codeOrMobile}
                   onChange={(e) => setCodeOrMobile(e.target.value)}
                   className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
@@ -494,7 +500,7 @@ export default function MasterEntityPage() {
                     : "Details"}
                 </label>
                 <input
-                  type="text"
+                  type={entity === "customers" ? "email" : "text"}
                   value={extra}
                   onChange={(e) => setExtra(e.target.value)}
                   className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
@@ -718,7 +724,9 @@ export default function MasterEntityPage() {
                   Mobile
                 </label>
                 <input
-                  type="text"
+                  type="tel"
+                  pattern="^[0-9+\-\s()]{7,15}$"
+                  title="Enter a valid 7–15 digit phone number"
                   value={editCustomerModal.mobile}
                   onChange={(e) =>
                     setEditCustomerModal({ ...editCustomerModal, mobile: e.target.value })
@@ -732,7 +740,7 @@ export default function MasterEntityPage() {
                   Email
                 </label>
                 <input
-                  type="text"
+                  type="email"
                   value={editCustomerModal.email}
                   onChange={(e) =>
                     setEditCustomerModal({ ...editCustomerModal, email: e.target.value })
