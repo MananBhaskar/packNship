@@ -341,11 +341,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-[#F2F3F8] print:min-h-0 print:bg-white">
       {/* Desktop Sidebar */}
       <aside
-        className={`no-print hidden shrink-0 overflow-hidden transition-all duration-300 ease-in-out lg:block ${
+        className={`no-print hidden shrink-0 overflow-hidden transition-all duration-300 ease-in-out lg:sticky lg:top-0 lg:block lg:h-screen ${
           sidebarOpen ? "w-64" : "w-20"
         }`}
       >
-        <div className="sticky top-0 h-screen w-full">{sidebarContent}</div>
+        <div className="h-full w-full">{sidebarContent}</div>
       </aside>
 
       {/* Mobile Drawer */}
