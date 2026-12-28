@@ -52,8 +52,16 @@ export default function LoginPage() {
           <img
             src="/logo-dark.webp"
             alt="Pack & Ship Courier"
-            className="h-14 w-auto object-contain"
+            className="h-12 w-auto object-contain"
           />
+          <div className="leading-tight">
+            <div className="font-display text-lg font-extrabold tracking-wide text-white uppercase">
+              Pack &amp; Ship
+            </div>
+            <div className="text-[11px] font-semibold tracking-widest text-[#FFD21F] uppercase">
+              Courier Inc • Admin Portal
+            </div>
+          </div>
         </div>
 
         {/* Center Hero Copy */}

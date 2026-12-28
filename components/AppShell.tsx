@@ -80,10 +80,22 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
       <img
         src="/logo-dark.webp"
         alt="Pack & Ship Courier"
-        className={`h-10 w-auto shrink-0 object-contain transition-all duration-300 ${
-          compact ? "h-8" : "h-10"
+        className={`w-auto shrink-0 object-contain transition-all duration-300 ${
+          compact ? "h-8" : "h-9"
         }`}
       />
+      <div
+        className={`leading-tight whitespace-nowrap transition-all duration-300 ease-in-out ${
+          compact ? "w-0 opacity-0" : "w-auto opacity-100"
+        }`}
+      >
+        <div className="font-display text-sm font-extrabold tracking-wide text-white uppercase">
+          Pack &amp; Ship
+        </div>
+        <div className="text-[10px] font-semibold tracking-widest text-[#FFD21F] uppercase">
+          Admin Portal
+        </div>
+      </div>
     </div>
   );
 }
