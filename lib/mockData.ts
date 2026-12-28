@@ -110,9 +110,9 @@ export const INITIAL_CUSTOMERS: MasterCustomer[] = [
 export const INITIAL_ITEMS: MasterItem[] = [
   { id: "i7", code: "BOX-5X5", name: "BOX 5X5X5", category: "Packaging", company: "Canada Post", rate: 4.5, gstPct: 13, stock: 250 },
   { id: "i8", code: "MISC", name: "Miscellaneous Item", category: "Services", company: "Canada Post", rate: 0, gstPct: 13, stock: 999 },
-  { id: "i9", code: "SHP-WEST", name: "Shipping (BC,AB,MB,NT,NU,PQ/QC,SK,YK)", category: "Courier", company: "Purolator", rate: 28.0, gstPct: 13, stock: 999 },
+  { id: "i9", code: "SHP-WEST", name: "Shipping (BC,AB,MB,NT,NU,PQ/QC,SK,YK)", category: "Courier", company: "Purolator", rate: 28.0, gstPct: 5, stock: 999 },
   { id: "i10", code: "SHP-INT-NT", name: "Shipping (International - No Tax)", category: "Courier", company: "DHL Express", rate: 65.0, gstPct: 0, stock: 999 },
-  { id: "i11", code: "SHP-ATL", name: "Shipping (NS,NB,NFL,PEI)", category: "Courier", company: "Purolator", rate: 30.0, gstPct: 13, stock: 999 },
+  { id: "i11", code: "SHP-ATL", name: "Shipping (NS,NB,NFL,PEI)", category: "Courier", company: "Purolator", rate: 30.0, gstPct: 15, stock: 999 },
   { id: "i12", code: "SHP-ON", name: "Shipping (ON,NFLD)", category: "Courier", company: "Purolator", rate: 22.0, gstPct: 13, stock: 999 },
   { id: "i1", code: "SHIP-INT", name: "International Express Parcel", category: "Courier", company: "DHL Express", rate: 65.0, gstPct: 13, stock: 999 },
   { id: "i2", code: "SHIP-DOM", name: "Domestic Ground Parcel", category: "Courier", company: "Purolator", rate: 24.5, gstPct: 13, stock: 999 },
