@@ -141,6 +141,10 @@ export const INITIAL_SUPPLIERS: MasterSimple[] = [
 ];
 
 export const INITIAL_TAX_TYPES: MasterSimple[] = [
+  { id: "tx-west", code: "WEST", name: "BC,AB,MB,NT,NU,PQ/QC,SK,YK", rateOrPct: "5%", details: "5% GST", status: "Active" },
+  { id: "tx-intl", code: "INTL", name: "International - No Tax", rateOrPct: "0%", details: "Zero Rated / Exempt", status: "Active" },
+  { id: "tx-atl", code: "ATL", name: "NS,NB,NFL,PEI", rateOrPct: "15%", details: "15% HST", status: "Active" },
+  { id: "tx-on-nfld", code: "ON-NL", name: "ON,NFLD", rateOrPct: "13%", details: "13% HST", status: "Active" },
   { id: "tx-on", code: "ON", name: "Ontario (ON)", rateOrPct: "13%", details: "13% HST", status: "Active" },
   { id: "tx-ab", code: "AB", name: "Alberta (AB)", rateOrPct: "5%", details: "5% GST", status: "Active" },
   { id: "tx-bc", code: "BC", name: "British Columbia (BC)", rateOrPct: "12%", details: "5% GST + 7% PST", status: "Active" },
