@@ -330,9 +330,29 @@ export default function MasterEntityPage() {
                           {r.details || "—"}
                         </td>
                         <td className="py-3 pr-4">
-                          <span className="rounded-full bg-[#2287C8]/15 px-2.5 py-1 text-xs font-semibold text-[#2287C8]">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setter((prev) =>
+                                prev.map((x) =>
+                                  x.id === r.id
+                                    ? {
+                                        ...x,
+                                        status: x.status === "Active" ? "Inactive" : "Active",
+                                      }
+                                    : x
+                                )
+                              )
+                            }
+                            title="Click to toggle Active / Inactive"
+                            className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                              r.status === "Active"
+                                ? "bg-[#2287C8]/15 text-[#2287C8] hover:bg-[#2287C8]/25"
+                                : "bg-red-100 text-red-600 hover:bg-red-200"
+                            }`}
+                          >
                             {r.status}
-                          </span>
+                          </button>
                         </td>
                         <td className="py-3 text-right">
                           <div className="inline-flex items-center gap-1">
