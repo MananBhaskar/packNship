@@ -40,6 +40,7 @@ export default function MasterEntityPage() {
   } = useApp();
 
   const [search, setSearch] = useState("");
+  const [addOpen, setAddOpen] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<(() => void) | null>(null);
   const [name, setName] = useState("");
   const [codeOrMobile, setCodeOrMobile] = useState("");
@@ -135,6 +136,7 @@ export default function MasterEntityPage() {
     setCodeOrMobile("");
     setExtra("");
     setRateOrPct("");
+    setAddOpen(false);
   };
 
   const q = search.toLowerCase();
@@ -148,74 +150,27 @@ export default function MasterEntityPage() {
             Manage {title.toLowerCase()} records used across POS &amp; Reports
           </p>
         </div>
-        <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#646A82]" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter records..."
-            className="w-full rounded-full border border-[#E4E7F0] bg-white py-2 pl-9 pr-4 text-xs outline-none focus:border-[#312E7D]"
-          />
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative w-full sm:w-64">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#646A82]" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Filter records..."
+              className="w-full rounded-full border border-[#E4E7F0] bg-white py-2 pl-9 pr-4 text-xs outline-none focus:border-[#312E7D]"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => setAddOpen(true)}
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FFD21F] px-5 py-2 font-display text-xs font-bold text-[#1E2038] shadow-xs transition hover:bg-[#f0c20d]"
+          >
+            <Plus className="h-4 w-4" />
+            Add {title.replace(" Master", "")}
+          </button>
         </div>
       </div>
-
-      {/* Quick Add Form */}
-      <form
-        onSubmit={handleAdd}
-        className="grid grid-cols-1 gap-3 rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:grid-cols-5"
-      >
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder={entity === "customers" ? "Customer Name *" : "Name *"}
-          required
-          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
-        />
-        <input
-          type="text"
-          value={codeOrMobile}
-          onChange={(e) => setCodeOrMobile(e.target.value)}
-          placeholder={entity === "customers" ? "Mobile" : "Code (e.g. DHL)"}
-          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
-        />
-        <input
-          type="text"
-          value={extra}
-          onChange={(e) => setExtra(e.target.value)}
-          placeholder={
-            entity === "customers"
-              ? "Email"
-              : entity === "items"
-              ? "Category (Courier/Packaging)"
-              : "Details / Description"
-          }
-          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
-        />
-        <input
-          type="text"
-          value={rateOrPct}
-          onChange={(e) => setRateOrPct(e.target.value)}
-          placeholder={
-            entity === "customers"
-              ? "City"
-              : entity === "items"
-              ? "Rate ($)"
-              : entity === "tax-type"
-              ? "Tax % (e.g. 13%)"
-              : "Notes"
-          }
-          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
-        />
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FFD21F] px-4 py-2 font-display text-xs font-bold text-[#1E2038] shadow-xs hover:bg-[#f0c20d]"
-        >
-          <Plus className="h-4 w-4" />
-          Add Record
-        </button>
-      </form>
 
       {/* Table */}
       <div className="overflow-x-auto rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs">
@@ -486,6 +441,104 @@ export default function MasterEntityPage() {
           })()
         )}
       </div>
+
+      {/* Add Record Modal */}
+      {addOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[24px] bg-white p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E4E7F0] pb-3">
+              <h3 className="font-display text-lg font-bold text-[#1E2038]">
+                Add {title.replace(" Master", "")}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setAddOpen(false)}
+                className="rounded-full p-1.5 text-[#646A82] hover:bg-[#F4F6FA]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleAdd} className="space-y-3">
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                  {entity === "customers" ? "Customer Name *" : "Name *"}
+                </label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                  {entity === "customers" ? "Mobile" : "Code"}
+                </label>
+                <input
+                  type="text"
+                  value={codeOrMobile}
+                  onChange={(e) => setCodeOrMobile(e.target.value)}
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                  {entity === "customers"
+                    ? "Email"
+                    : entity === "items"
+                    ? "Category (Courier / Packaging)"
+                    : "Details"}
+                </label>
+                <input
+                  type="text"
+                  value={extra}
+                  onChange={(e) => setExtra(e.target.value)}
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              {(entity === "customers" || entity === "items" || entity === "tax-type") && (
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                    {entity === "customers"
+                      ? "City"
+                      : entity === "items"
+                      ? "Rate ($)"
+                      : "Tax % (e.g. 13%)"}
+                  </label>
+                  <input
+                    type={entity === "items" ? "number" : "text"}
+                    step={entity === "items" ? "0.01" : undefined}
+                    value={rateOrPct}
+                    onChange={(e) => setRateOrPct(e.target.value)}
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+              )}
+
+              <div className="flex justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setAddOpen(false)}
+                  className="rounded-full border border-[#E4E7F0] px-5 py-2 text-xs font-bold text-[#646A82] hover:bg-[#F4F6FA]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#1E2038] shadow-xs hover:bg-[#f0c20d]"
+                >
+                  Save
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Edit Modal */}
       {editModal && (

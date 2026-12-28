@@ -26,6 +26,7 @@ export default function TransactionsPage() {
   const [notes, setNotes] = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
+  const [addOpen, setAddOpen] = useState(false);
   const [editTx, setEditTx] = useState<TransactionRecord | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
@@ -47,6 +48,7 @@ export default function TransactionsPage() {
     setPartyOrHead("");
     setAmount("");
     setNotes("");
+    setAddOpen(false);
   };
 
   const filtered = transactions.filter((t) => {
@@ -58,64 +60,20 @@ export default function TransactionsPage() {
 
   return (
     <div className="animate-fade-in-up space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-extrabold text-[#1E2038]">{txType}</h1>
-        <p className="text-xs text-[#646A82]">Record and review {txType.toLowerCase()} vouchers</p>
-      </div>
-
-      <form
-        onSubmit={handleAdd}
-        className="grid grid-cols-1 gap-3 rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:grid-cols-5"
-      >
-        <input
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
-        />
-        <input
-          type="text"
-          value={partyOrHead}
-          onChange={(e) => setPartyOrHead(e.target.value)}
-          placeholder={
-            txType === "Store Account Receive"
-              ? "Customer Name *"
-              : txType === "Purchase"
-              ? "Supplier Name *"
-              : "Expense Head *"
-          }
-          required
-          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
-        />
-        <select
-          value={paymentMode}
-          onChange={(e) => setPaymentMode(e.target.value as PaymentMode)}
-          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
-        >
-          {PAYMENT_MODES.map((m) => (
-            <option key={m} value={m}>
-              {m}
-            </option>
-          ))}
-        </select>
-        <input
-          type="number"
-          step="0.01"
-          min="0"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          placeholder="Amount ($) *"
-          required
-          className="rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
-        />
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="font-display text-2xl font-extrabold text-[#1E2038]">{txType}</h1>
+          <p className="text-xs text-[#646A82]">Record and review {txType.toLowerCase()} vouchers</p>
+        </div>
         <button
-          type="submit"
-          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FFD21F] px-4 py-2 font-display text-xs font-bold text-[#1E2038] shadow-xs hover:bg-[#f0c20d]"
+          type="button"
+          onClick={() => setAddOpen(true)}
+          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FFD21F] px-5 py-2.5 font-display text-xs font-bold text-[#1E2038] shadow-xs transition hover:bg-[#f0c20d]"
         >
           <Plus className="h-4 w-4" />
-          Save Voucher
+          Add {txType}
         </button>
-      </form>
+      </div>
 
       <div className="overflow-x-auto rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs">
         <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -193,6 +151,102 @@ export default function TransactionsPage() {
           </tbody>
         </table>
       </div>
+      {/* Add Voucher Modal */}
+      {addOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[24px] bg-white p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E4E7F0] pb-3">
+              <h3 className="font-display text-lg font-bold text-[#1E2038]">
+                Add {txType}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setAddOpen(false)}
+                className="rounded-full p-1.5 text-[#646A82] hover:bg-[#F4F6FA]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleAdd} className="space-y-3">
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                  Date
+                </label>
+                <input
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                  {txType === "Purchase" ? "Supplier Name *" : "Expense Head *"}
+                </label>
+                <input
+                  type="text"
+                  value={partyOrHead}
+                  onChange={(e) => setPartyOrHead(e.target.value)}
+                  required
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                    Payment Mode
+                  </label>
+                  <select
+                    value={paymentMode}
+                    onChange={(e) => setPaymentMode(e.target.value as PaymentMode)}
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  >
+                    {PAYMENT_MODES.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                    Amount ($) *
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    required
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setAddOpen(false)}
+                  className="rounded-full border border-[#E4E7F0] px-5 py-2 text-xs font-bold text-[#646A82] hover:bg-[#F4F6FA]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#1E2038] shadow-xs hover:bg-[#f0c20d]"
+                >
+                  Save Voucher
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       {/* Edit Voucher Modal */}
       {editTx && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
