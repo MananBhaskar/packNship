@@ -71,7 +71,7 @@ export default function DashboardPage() {
               Pack &amp; Ship Courier Inc • 2026
             </span>
             <h1 className="mt-3 font-display text-2xl font-extrabold sm:text-3xl">
-              Welcome back, <span className="text-[#FFD21F]">packnship</span>
+              Welcome back, <span className="text-[#FFD21F]">Pack &amp; Ship</span>
             </h1>
             <p className="mt-1 max-w-xl text-sm text-white/75">
               Manage courier sales, tracking numbers, customer accounts, inventory, and tax reports from one unified portal.
