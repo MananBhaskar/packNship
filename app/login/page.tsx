@@ -26,10 +26,26 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-dvh grid-cols-1 bg-[#F4F6FA] lg:grid-cols-2">
       {/* Left Brand & Feature Showcase */}
-      <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0C0B26] via-[#16153F] to-[#312E7D] p-12 text-white lg:flex">
-        {/* Subtle decorative glows */}
-        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2287C8]/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[#FFD21F]/10 blur-3xl" />
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-[#0C0B26] p-12 text-white lg:flex">
+        {/* Background Cargo / Air Freight Photo */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-35"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80')",
+          }}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0C0B26]/95 via-[#16153F]/85 to-[#312E7D]/80" />
+
+        {/* Animated Airplane & Route Glow */}
+        <div className="animate-fly pointer-events-none absolute right-14 top-16 z-10 hidden items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 backdrop-blur-md xl:flex">
+          <Plane className="h-4 w-4 text-[#FFD21F]" />
+          <span className="text-[11px] font-semibold text-white/90">
+            Express Air &amp; Ground
+          </span>
+        </div>
+        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2287C8]/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[#FFD21F]/15 blur-3xl" />
 
         {/* Top Logo */}
         <div className="relative z-10 flex items-center gap-3.5">

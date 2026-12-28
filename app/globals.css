@@ -60,6 +60,20 @@ body {
   animation: fadeInUp 0.35s ease-out both;
 }
 
+@keyframes flyAcross {
+  0%,
+  100% {
+    transform: translate(0px, 0px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(18px, -10px) rotate(4deg);
+  }
+}
+
+.animate-fly {
+  animation: flyAcross 5s ease-in-out infinite;
+}
+
 /* Custom scrollbar for tables and sidebar */
 ::-webkit-scrollbar {
   width: 6px;
