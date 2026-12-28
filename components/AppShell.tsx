@@ -136,12 +136,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const q = sidebarSearch.trim().toLowerCase();
 
+  const collapsed = !sidebarOpen;
+
   const sidebarContent = (
     <div className="flex h-full flex-col bg-[#0C0B26] text-white">
       {/* Brand Header */}
-      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+      <div
+        className={`flex items-center border-b border-white/10 py-4 ${
+          collapsed ? "justify-center px-2" : "justify-between px-5"
+        }`}
+      >
         <Link href="/" onClick={() => setMobileOpen(false)}>
-          <BrandLogo />
+          <BrandLogo compact={collapsed} />
         </Link>
         <button
           onClick={() => setMobileOpen(false)}
@@ -152,46 +158,54 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </button>
       </div>
 
-      {/* Sidebar Search */}
-      <div className="px-4 pt-4 pb-2">
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50" />
-          <input
-            type="text"
-            value={sidebarSearch}
-            onChange={(e) => setSidebarSearch(e.target.value)}
-            placeholder="Search menu..."
-            className="w-full rounded-full border border-white/15 bg-[#16153F] py-2 pl-9 pr-3 text-xs text-white placeholder-white/45 outline-none focus:border-[#FFD21F]"
-          />
+      {/* Sidebar Search (hidden when collapsed) */}
+      {!collapsed && (
+        <div className="px-4 pt-4 pb-2">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50" />
+            <input
+              type="text"
+              value={sidebarSearch}
+              onChange={(e) => setSidebarSearch(e.target.value)}
+              placeholder="Search menu..."
+              className="w-full rounded-full border border-white/15 bg-[#16153F] py-2 pl-9 pr-3 text-xs text-white placeholder-white/45 outline-none focus:border-[#FFD21F]"
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Navigation */}
       <nav className="flex-1 space-y-1.5 overflow-y-auto px-3 py-3">
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className={`flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold transition ${
+          title="Dashboard"
+          className={`flex items-center rounded-full py-2.5 text-sm font-semibold transition ${
+            collapsed ? "justify-center px-2" : "gap-3 px-4"
+          } ${
             pathname === "/"
               ? "bg-[#FFD21F] text-[#14132E] shadow-sm"
               : "text-white/80 hover:bg-white/10 hover:text-white"
           }`}
         >
-          <LayoutDashboard className="h-4 w-4" />
-          Dashboard
+          <LayoutDashboard className="h-4 w-4 shrink-0" />
+          {!collapsed && <span>Dashboard</span>}
         </Link>
 
         <Link
           href="/sales"
           onClick={() => setMobileOpen(false)}
-          className={`flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold transition ${
+          title="Sales POS"
+          className={`flex items-center rounded-full py-2.5 text-sm font-semibold transition ${
+            collapsed ? "justify-center px-2" : "gap-3 px-4"
+          } ${
             pathname === "/sales"
               ? "bg-[#FFD21F] text-[#14132E] shadow-sm"
               : "text-white/80 hover:bg-white/10 hover:text-white"
           }`}
         >
-          <ShoppingCart className="h-4 w-4" />
-          Sales POS
+          <ShoppingCart className="h-4 w-4 shrink-0" />
+          {!collapsed && <span>Sales POS</span>}
         </Link>
 
         <div className="my-2 border-t border-white/10" />
@@ -207,44 +221,63 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           return (
             <div key={group.title} className="space-y-1">
               <button
-                onClick={() => toggleGroup(group.title)}
-                className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold tracking-wider text-white/60 uppercase hover:bg-white/5 hover:text-white"
+                onClick={() => {
+                  if (collapsed) {
+                    setSidebarOpen(true);
+                    setOpenGroups((prev) => ({ ...prev, [group.title]: true }));
+                  } else {
+                    toggleGroup(group.title);
+                  }
+                }}
+                title={group.title}
+                className={`flex w-full items-center rounded-xl py-2 text-xs font-bold tracking-wider text-white/60 uppercase transition hover:bg-white/5 hover:text-white ${
+                  collapsed ? "justify-center px-2" : "justify-between px-3"
+                }`}
               >
                 <span className="flex items-center gap-2">
                   {group.icon}
-                  {group.title}
+                  {!collapsed && <span>{group.title}</span>}
                 </span>
-                {isOpen ? (
-                  <ChevronDown className="h-3.5 w-3.5" />
-                ) : (
-                  <ChevronRight className="h-3.5 w-3.5" />
-                )}
+                {!collapsed &&
+                  (isOpen ? (
+                    <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200" />
+                  ) : (
+                    <ChevronRight className="h-3.5 w-3.5 transition-transform duration-200" />
+                  ))}
               </button>
 
-              {isOpen && (
-                <div className="space-y-0.5 pl-2">
-                  {filteredItems.map((item) => {
-                    const active = pathname === item.href;
-                    return (
-                      <Link
-                        key={item.href + item.label}
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className={`flex items-center gap-2.5 rounded-full px-3.5 py-2 text-[13px] font-medium transition ${
-                          active
-                            ? "bg-white text-[#14132E] font-semibold shadow-sm"
-                            : "text-white/75 hover:bg-white/10 hover:text-white"
-                        }`}
-                      >
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            active ? "bg-[#312E7D]" : "bg-[#2287C8]"
-                          }`}
-                        />
-                        {item.label}
-                      </Link>
-                    );
-                  })}
+              {!collapsed && (
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="space-y-0.5 pl-2 pb-1">
+                      {filteredItems.map((item) => {
+                        const active = pathname === item.href;
+                        return (
+                          <Link
+                            key={item.href + item.label}
+                            href={item.href}
+                            onClick={() => setMobileOpen(false)}
+                            className={`flex items-center gap-2.5 rounded-full px-3.5 py-2 text-[13px] font-medium transition ${
+                              active
+                                ? "bg-white text-[#14132E] font-semibold shadow-sm"
+                                : "text-white/75 hover:bg-white/10 hover:text-white"
+                            }`}
+                          >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                active ? "bg-[#312E7D]" : "bg-[#2287C8]"
+                              }`}
+                            />
+                            {item.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -253,17 +286,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       {/* Sidebar Footer */}
-      <div className="border-t border-white/10 p-4">
-        <div className="flex items-center justify-between rounded-2xl bg-[#16153F] px-3.5 py-2.5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#312E7D] text-[#FFD21F]">
-              <User className="h-4 w-4" />
+      <div className="border-t border-white/10 p-3">
+        <div
+          className={`flex items-center rounded-2xl bg-[#16153F] py-2.5 ${
+            collapsed ? "justify-center px-2" : "justify-between px-3.5"
+          }`}
+        >
+          {!collapsed && (
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#312E7D] text-[#FFD21F]">
+                <User className="h-4 w-4" />
+              </div>
+              <div>
+                <div className="text-xs font-bold text-white">{user}</div>
+                <div className="text-[11px] text-white/55">Store Admin</div>
+              </div>
             </div>
-            <div>
-              <div className="text-xs font-bold text-white">{user}</div>
-              <div className="text-[11px] text-white/55">Store Admin</div>
-            </div>
-          </div>
+          )}
           <button
             onClick={() => {
               logout();
@@ -284,10 +323,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Desktop Sidebar */}
       <aside
         className={`no-print hidden shrink-0 overflow-hidden transition-all duration-300 ease-in-out lg:block ${
-          sidebarOpen ? "w-64 opacity-100" : "w-0 opacity-0"
+          sidebarOpen ? "w-64" : "w-20"
         }`}
       >
-        <div className="sticky top-0 h-screen w-64">{sidebarContent}</div>
+        <div className="sticky top-0 h-screen w-full">{sidebarContent}</div>
       </aside>
 
       {/* Mobile Drawer */}
