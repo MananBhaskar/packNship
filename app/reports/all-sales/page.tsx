@@ -465,7 +465,7 @@ export default function AllSalesReportPage() {
                   <tr key={s.id} className={idx % 2 === 1 ? "bg-[#F8F9FC]" : "bg-white"}>
                     <td className="py-1.5 px-2">{idx + 1}</td>
                     <td className="py-1.5 px-2 whitespace-nowrap">{s.date}</td>
-                    <td className="py-1.5 px-2 font-semibold text-[#16153F]">{s.invoiceNo}</td>
+                    <td className="py-1.5 px-2 whitespace-nowrap font-semibold text-[#16153F]">{s.invoiceNo}</td>
                     <td className="py-1.5 px-2">{s.customerName}</td>
                     <td className="py-1.5 px-2">
                       {s.items.map((i) => i.itemName).join(", ")}
@@ -510,7 +510,7 @@ export default function AllSalesReportPage() {
         </section>
 
         {/* 4. Financial Summary & Remarks */}
-        <section className="mb-6 grid grid-cols-2 gap-6 break-inside-avoid">
+        <section className="mb-4 grid grid-cols-2 gap-6 break-inside-avoid">
           <div>
             <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#DFE2EC] pb-1 mb-2">
               3. Financial Summary
@@ -571,19 +571,7 @@ export default function AllSalesReportPage() {
           </div>
         </section>
 
-        {/* 5. Authorization Section */}
-        <section className="mb-6 grid grid-cols-3 gap-6 pt-4 break-inside-avoid">
-          {["Prepared By", "Verified By", "Approved By"].map((role) => (
-            <div key={role} className="border-t border-[#14132E] pt-2 text-[10px]">
-              <div className="font-bold text-[#16153F] uppercase">{role}</div>
-              <div className="mt-4 text-[#5A5D76]">Name: ______________________</div>
-              <div className="mt-2 text-[#5A5D76]">Signature: __________________</div>
-              <div className="mt-2 text-[#5A5D76]">Date: _______________________</div>
-            </div>
-          ))}
-        </section>
-
-        {/* 6. Print Footer */}
+        {/* 5. Print Footer */}
         <footer className="border-t border-[#DFE2EC] pt-2 flex justify-between text-[9px] text-[#5A5D76]">
           <span>Pack &amp; Ship Courier Inc — Official Sales Record Report</span>
           <span>Generated on {reportDate}</span>
