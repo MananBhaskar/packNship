@@ -90,7 +90,7 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
           Pack &amp; Ship
         </div>
         <div className="text-[10px] font-semibold tracking-widest text-[#FFD21F] uppercase">
-          Courier Inc • POS
+          Courier Inc • Admin Portal
         </div>
       </div>
     </div>

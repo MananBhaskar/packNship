@@ -58,7 +58,7 @@ export default function LoginPage() {
               Pack &amp; Ship
             </div>
             <div className="text-[11px] font-semibold tracking-widest text-[#FFD21F] uppercase">
-              Courier Inc • POS
+              Courier Inc • Admin Portal
             </div>
           </div>
         </div>
