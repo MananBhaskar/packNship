@@ -339,7 +339,7 @@ export default function MasterEntityPage() {
                   <tr className="border-b border-[#DFE2EC] text-xs font-bold text-[#5A5D76] uppercase">
                     <th className="pb-3 pr-4">Code</th>
                     <th className="pb-3 pr-4">Name</th>
-                    <th className="pb-3 pr-4">Tax / Rate</th>
+                    {entity === "tax-type" && <th className="pb-3 pr-4">Tax / Rate</th>}
                     <th className="pb-3 pr-4">Details</th>
                     <th className="pb-3 pr-4">Status</th>
                     <th className="pb-3 text-right">Actions</th>
@@ -354,9 +354,11 @@ export default function MasterEntityPage() {
                           {r.code || "—"}
                         </td>
                         <td className="py-3 pr-4 font-semibold text-[#14132E]">{r.name}</td>
-                        <td className="py-3 pr-4 font-bold text-[#312E7D]">
-                          {r.rateOrPct || "—"}
-                        </td>
+                        {entity === "tax-type" && (
+                          <td className="py-3 pr-4 font-bold text-[#312E7D]">
+                            {r.rateOrPct || "—"}
+                          </td>
+                        )}
                         <td className="py-3 pr-4 text-[#5A5D76]">
                           {r.details || "—"}
                         </td>
