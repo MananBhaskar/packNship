@@ -95,9 +95,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const [sidebarSearch, setSidebarSearch] = useState("");
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    Master: true,
-    Reports: true,
-    Transactions: true,
+    Master: false,
+    Reports: false,
+    Transactions: false,
   });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
