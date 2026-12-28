@@ -70,6 +70,47 @@ export default function ReportsPage() {
       ? `${fromDate || "Start"} to ${toDate || "Present"}`
       : "All Available Records";
 
+  const summaryFooter = useMemo(() => {
+    if (type === "payment-summary") {
+      const count = filteredSales.length;
+      const amount = filteredSales.reduce((s, x) => s + x.total, 0);
+      return { countLabel: "Total Invoices", count, amountLabel: "Total Amount", amount: `$${amount.toFixed(2)}` };
+    }
+    if (type === "sale-item-summary") {
+      let qty = 0;
+      let amount = 0;
+      for (const v of itemMap.values()) {
+        qty += v.qty;
+        amount += v.amount;
+      }
+      return { countLabel: "Total Qty Sold", count: qty, amountLabel: "Total Net Sales", amount: `$${amount.toFixed(2)}` };
+    }
+    if (type === "sale-item-detail") {
+      const lineItems = filteredSales.flatMap((s) => s.items);
+      const amount = lineItems.reduce(
+        (sum, it) => sum + it.quantity * it.rate * (1 - it.discountPct / 100),
+        0
+      );
+      return { countLabel: "Total Line Items", count: lineItems.length, amountLabel: "Total Net Amount", amount: `$${amount.toFixed(2)}` };
+    }
+    if (type === "sale-tax-summary") {
+      const tax = filteredSales.reduce((s, x) => s + x.taxTotal, 0);
+      const total = filteredSales.reduce((s, x) => s + x.total, 0);
+      return { countLabel: "Total Invoices", count: filteredSales.length, amountLabel: `Total Tax / Gross`, amount: `$${tax.toFixed(2)} / $${total.toFixed(2)}` };
+    }
+    if (type === "stock-balance" || type === "stock-ledger") {
+      const totalStock = items.reduce((s, x) => s + x.stock, 0);
+      return { countLabel: "Total Catalog Items", count: items.length, amountLabel: "Total Stock Units", amount: String(totalStock) };
+    }
+    const salesTotal = filteredSales.reduce((s, x) => s + x.total, 0);
+    return {
+      countLabel: "Total Entries",
+      count: filteredSales.length + filteredTransactions.length,
+      amountLabel: "Total Sales",
+      amount: `$${salesTotal.toFixed(2)}`,
+    };
+  }, [type, filteredSales, filteredTransactions, itemMap, items]);
+
   const renderTable = (isPrint = false) => {
     const thClass = isPrint
       ? "bg-[#16153F] text-white text-left text-[10px] font-bold uppercase"
@@ -308,6 +349,25 @@ export default function ReportsPage() {
         </div>
 
         <div className="overflow-x-auto">{renderTable(false)}</div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F2F3F8] px-5 py-3.5 text-sm">
+          <div>
+            <span className="text-xs font-semibold text-[#5A5D76] uppercase">
+              {summaryFooter.countLabel}:{" "}
+            </span>
+            <span className="font-display text-base font-extrabold text-[#14132E]">
+              {summaryFooter.count}
+            </span>
+          </div>
+          <div>
+            <span className="text-xs font-semibold text-[#5A5D76] uppercase">
+              {summaryFooter.amountLabel}:{" "}
+            </span>
+            <span className="font-display text-lg font-extrabold text-[#312E7D]">
+              {summaryFooter.amount}
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* Corporate Print-Only Document */}
@@ -341,6 +401,15 @@ export default function ReportsPage() {
         </header>
 
         <section className="mb-4">{renderTable(true)}</section>
+
+        <div className="mb-4 flex justify-between border-t-2 border-[#16153F] bg-[#F2F3F8] px-3 py-2 text-[10px] font-bold text-[#16153F]">
+          <span>
+            {summaryFooter.countLabel}: {summaryFooter.count}
+          </span>
+          <span>
+            {summaryFooter.amountLabel}: {summaryFooter.amount}
+          </span>
+        </div>
 
         <footer className="border-t border-[#DFE2EC] pt-2 flex justify-between text-[9px] text-[#5A5D76]">
           <span>Pack &amp; Ship Courier Inc — {title}</span>
