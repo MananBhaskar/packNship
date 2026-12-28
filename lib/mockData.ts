@@ -145,20 +145,6 @@ export const INITIAL_TAX_TYPES: MasterSimple[] = [
   { id: "tx-intl", code: "INTL", name: "International - No Tax", rateOrPct: "0%", details: "Zero Rated / Exempt", status: "Active" },
   { id: "tx-atl", code: "ATL", name: "NS,NB,NFL,PEI", rateOrPct: "15%", details: "15% HST", status: "Active" },
   { id: "tx-on-nfld", code: "ON-NL", name: "ON,NFLD", rateOrPct: "13%", details: "13% HST", status: "Active" },
-  { id: "tx-on", code: "ON", name: "Ontario (ON)", rateOrPct: "13%", details: "13% HST", status: "Active" },
-  { id: "tx-ab", code: "AB", name: "Alberta (AB)", rateOrPct: "5%", details: "5% GST", status: "Active" },
-  { id: "tx-bc", code: "BC", name: "British Columbia (BC)", rateOrPct: "12%", details: "5% GST + 7% PST", status: "Active" },
-  { id: "tx-mb", code: "MB", name: "Manitoba (MB)", rateOrPct: "12%", details: "5% GST + 7% RST", status: "Active" },
-  { id: "tx-nb", code: "NB", name: "New Brunswick (NB)", rateOrPct: "15%", details: "15% HST", status: "Active" },
-  { id: "tx-nl", code: "NL", name: "Newfoundland & Labrador (NL)", rateOrPct: "15%", details: "15% HST", status: "Active" },
-  { id: "tx-ns", code: "NS", name: "Nova Scotia (NS)", rateOrPct: "15%", details: "15% HST", status: "Active" },
-  { id: "tx-nt", code: "NT", name: "Northwest Territories (NT)", rateOrPct: "5%", details: "5% GST", status: "Active" },
-  { id: "tx-nu", code: "NU", name: "Nunavut (NU)", rateOrPct: "5%", details: "5% GST", status: "Active" },
-  { id: "tx-pe", code: "PE", name: "Prince Edward Island (PE)", rateOrPct: "15%", details: "15% HST", status: "Active" },
-  { id: "tx-qc", code: "QC", name: "Quebec (QC)", rateOrPct: "14.975%", details: "5% GST + 9.975% QST", status: "Active" },
-  { id: "tx-sk", code: "SK", name: "Saskatchewan (SK)", rateOrPct: "11%", details: "5% GST + 6% PST", status: "Active" },
-  { id: "tx-yt", code: "YT", name: "Yukon (YT)", rateOrPct: "5%", details: "5% GST", status: "Active" },
-  { id: "tx-ex", code: "EXEMPT", name: "Zero Rated / Exempt", rateOrPct: "0%", details: "International freight exempt", status: "Active" },
 ];
 
 export const INITIAL_SALES: SaleRecord[] = [
