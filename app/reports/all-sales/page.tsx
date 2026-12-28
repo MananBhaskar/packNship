@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Download, Printer, Search } from "lucide-react";
+import { Download, Pencil, Printer, Search, Trash2, X } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
-import { PAYMENT_MODES } from "@/lib/mockData";
+import { PAYMENT_MODES, PaymentMode, SaleRecord } from "@/lib/mockData";
 
 export default function AllSalesReportPage() {
-  const { sales, user } = useApp();
+  const { sales, updateSale, deleteSale, user } = useApp();
+  const [editSale, setEditSale] = useState<SaleRecord | null>(null);
 
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
@@ -286,7 +287,8 @@ export default function AllSalesReportPage() {
                 <th className="pb-3 pr-4">Receiver</th>
                 <th className="pb-3 pr-4">Tracking</th>
                 <th className="pb-3 pr-4">Payment</th>
-                <th className="pb-3 text-right">Total</th>
+                <th className="pb-3 pr-4 text-right">Total</th>
+                <th className="pb-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E4E7F0]/60">
@@ -310,14 +312,34 @@ export default function AllSalesReportPage() {
                       {s.paymentMode}
                     </span>
                   </td>
-                  <td className="py-3 text-right font-bold text-[#1E2038]">
+                  <td className="py-3 pr-4 text-right font-bold text-[#1E2038]">
                     ${s.total.toFixed(2)}
+                  </td>
+                  <td className="py-3 text-right">
+                    <div className="inline-flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setEditSale(s)}
+                        className="rounded-lg p-1.5 text-[#312E7D] hover:bg-[#312E7D]/10"
+                        title="Edit Sale"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteSale(s.id)}
+                        className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
+                        title="Delete Sale"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
               {filteredSales.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-sm text-[#646A82]">
+                  <td colSpan={9} className="py-8 text-center text-sm text-[#646A82]">
                     No matching sales found.
                   </td>
                 </tr>
@@ -577,6 +599,124 @@ export default function AllSalesReportPage() {
           <span>Generated on {reportDate}</span>
         </footer>
       </div>
+
+      {/* Edit Sale Modal */}
+      {editSale && (
+        <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[24px] bg-white p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E4E7F0] pb-3">
+              <h3 className="font-display text-lg font-bold text-[#1E2038]">
+                Edit Sale — {editSale.invoiceNo}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setEditSale(null)}
+                className="rounded-full p-1.5 text-[#646A82] hover:bg-[#F4F6FA]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!editSale.customerName.trim()) return;
+                updateSale(editSale);
+                setEditSale(null);
+              }}
+              className="space-y-3"
+            >
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                    Date
+                  </label>
+                  <input
+                    type="date"
+                    value={editSale.date}
+                    onChange={(e) => setEditSale({ ...editSale, date: e.target.value })}
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                    Payment Mode
+                  </label>
+                  <select
+                    value={editSale.paymentMode}
+                    onChange={(e) =>
+                      setEditSale({ ...editSale, paymentMode: e.target.value as PaymentMode })
+                    }
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  >
+                    {PAYMENT_MODES.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                  Customer Name *
+                </label>
+                <input
+                  type="text"
+                  value={editSale.customerName}
+                  onChange={(e) =>
+                    setEditSale({ ...editSale, customerName: e.target.value })
+                  }
+                  required
+                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                    Mobile
+                  </label>
+                  <input
+                    type="text"
+                    value={editSale.mobile}
+                    onChange={(e) => setEditSale({ ...editSale, mobile: e.target.value })}
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                    Receiver
+                  </label>
+                  <input
+                    type="text"
+                    value={editSale.receiver}
+                    onChange={(e) => setEditSale({ ...editSale, receiver: e.target.value })}
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setEditSale(null)}
+                  className="rounded-full border border-[#E4E7F0] px-5 py-2 text-xs font-bold text-[#646A82] hover:bg-[#F4F6FA]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#1E2038] shadow-xs hover:bg-[#f0c20d]"
+                >
+                  Update
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

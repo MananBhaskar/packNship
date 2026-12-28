@@ -25,6 +25,7 @@ interface AuthContextType {
   logout: () => void;
   sales: SaleRecord[];
   addSale: (sale: SaleRecord) => void;
+  updateSale: (sale: SaleRecord) => void;
   deleteSale: (id: string) => void;
   companies: MasterSimple[];
   setCompanies: React.Dispatch<React.SetStateAction<MasterSimple[]>>;
@@ -112,6 +113,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const updateSale = (sale: SaleRecord) => {
+    setSales((prev) => prev.map((s) => (s.id === sale.id ? sale : s)));
+  };
+
   const deleteSale = (id: string) => {
     setSales((prev) => prev.filter((s) => s.id !== id));
   };
@@ -137,6 +142,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         logout,
         sales,
         addSale,
+        updateSale,
         deleteSale,
         companies,
         setCompanies,
