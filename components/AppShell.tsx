@@ -338,7 +338,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F2F3F8] print:min-h-0 print:bg-white">
+    <div className="flex min-h-screen bg-[#F2F3F8] lg:h-screen lg:overflow-hidden print:min-h-0 print:h-auto print:overflow-visible print:bg-white">
       {/* Desktop Sidebar */}
       <aside
         className={`no-print hidden shrink-0 overflow-hidden transition-all duration-300 ease-in-out lg:sticky lg:top-0 lg:block lg:h-screen ${
@@ -360,7 +360,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col lg:h-screen lg:overflow-y-auto print:h-auto print:overflow-visible">
         <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-[#DFE2EC] bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
