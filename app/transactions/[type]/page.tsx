@@ -8,7 +8,6 @@ import { PAYMENT_MODES, PaymentMode, TransactionRecord } from "@/lib/mockData";
 
 const TX_TITLES: Record<string, TransactionRecord["type"]> = {
   expenses: "Expenses",
-  "expenses-2": "Expenses 2",
   purchase: "Purchase",
   "store-account-receive": "Store Account Receive",
 };

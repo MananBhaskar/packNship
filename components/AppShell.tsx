@@ -66,7 +66,6 @@ const NAV_GROUPS: NavGroup[] = [
     icon: <CreditCard className="h-4 w-4" />,
     items: [
       { label: "Expenses", href: "/transactions/expenses" },
-      { label: "Expenses 2", href: "/transactions/expenses-2" },
       { label: "Purchase", href: "/transactions/purchase" },
       { label: "Sales", href: "/sales" },
       { label: "Store Account Receive", href: "/transactions/store-account-receive" },

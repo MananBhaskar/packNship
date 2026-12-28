@@ -69,7 +69,7 @@ export interface TransactionRecord {
   id: string;
   voucherNo: string;
   date: string;
-  type: "Expenses" | "Expenses 2" | "Purchase" | "Store Account Receive";
+  type: "Expenses" | "Purchase" | "Store Account Receive";
   partyOrHead: string;
   paymentMode: PaymentMode;
   amount: number;
