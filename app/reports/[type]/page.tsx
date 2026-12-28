@@ -98,9 +98,14 @@ export default function ReportsPage() {
       const total = filteredSales.reduce((s, x) => s + x.total, 0);
       return { countLabel: "Total Invoices", count: filteredSales.length, amountLabel: `Total Tax / Gross`, amount: `$${tax.toFixed(2)} / $${total.toFixed(2)}` };
     }
-    if (type === "stock-balance" || type === "stock-ledger") {
+    if (type === "stock-balance") {
       const totalStock = items.reduce((s, x) => s + x.stock, 0);
       return { countLabel: "Total Catalog Items", count: items.length, amountLabel: "Total Stock Units", amount: String(totalStock) };
+    }
+    if (type === "stock-ledger") {
+      const movements = filteredSales.flatMap((s) => s.items);
+      const totalOut = movements.reduce((sum, it) => sum + it.quantity, 0);
+      return { countLabel: "Total Movements", count: movements.length, amountLabel: "Total Qty Out", amount: String(totalOut) };
     }
     const salesTotal = filteredSales.reduce((s, x) => s + x.total, 0);
     return {
@@ -237,7 +242,7 @@ export default function ReportsPage() {
       );
     }
 
-    if (type === "stock-balance" || type === "stock-ledger") {
+    if (type === "stock-balance") {
       return (
         <table className={`w-full text-left text-sm ${isPrint ? "print-table border-collapse" : ""}`}>
           <thead>
@@ -259,6 +264,43 @@ export default function ReportsPage() {
                 <td className={`${cellPy} text-right font-bold text-[#2287C8]`}>{it.stock}</td>
               </tr>
             ))}
+          </tbody>
+        </table>
+      );
+    }
+
+    if (type === "stock-ledger") {
+      return (
+        <table className={`w-full text-left text-sm ${isPrint ? "print-table border-collapse" : ""}`}>
+          <thead>
+            <tr className={thClass}>
+              <th className={cellPy}>Date</th>
+              <th className={cellPy}>Invoice No.</th>
+              <th className={cellPy}>Type</th>
+              <th className={cellPy}>Item Name</th>
+              <th className={cellPy}>Tracking</th>
+              <th className={`${cellPy} text-right`}>Qty Out</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#DFE2EC]/60">
+            {filteredSales.flatMap((s) =>
+              s.items.map((it) => (
+                <tr key={`sl-${s.id}-${it.id}`}>
+                  <td className={`${cellPy} whitespace-nowrap text-[#5A5D76]`}>{s.date}</td>
+                  <td className={`${cellPy} whitespace-nowrap font-semibold text-[#312E7D]`}>
+                    {s.invoiceNo}
+                  </td>
+                  <td className={cellPy}>Sale (Out)</td>
+                  <td className={`${cellPy} font-medium text-[#14132E]`}>{it.itemName}</td>
+                  <td className={`${cellPy} font-mono text-xs text-[#2287C8]`}>
+                    {it.trackingNumber || "—"}
+                  </td>
+                  <td className={`${cellPy} text-right font-bold text-red-600`}>
+                    -{it.quantity}
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       );
