@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useParams } from "next/navigation";
-import { Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
 
 const ENTITY_TITLES: Record<string, string> = {
@@ -38,11 +38,19 @@ export default function MasterEntityPage() {
   } = useApp();
 
   const [search, setSearch] = useState("");
-  const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [codeOrMobile, setCodeOrMobile] = useState("");
   const [extra, setExtra] = useState("");
   const [rateOrPct, setRateOrPct] = useState("");
+
+  // Edit modal state
+  const [editModal, setEditModal] = useState<{
+    id: string;
+    name: string;
+    code: string;
+    details: string;
+    rateOrPct: string;
+  } | null>(null);
 
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,34 +95,17 @@ export default function MasterEntityPage() {
           ? setSuppliers
           : setTaxTypes;
 
-      if (editingId) {
-        setter((prev) =>
-          prev.map((item) =>
-            item.id === editingId
-              ? {
-                  ...item,
-                  code: codeOrMobile || undefined,
-                  name: name.trim(),
-                  details: extra || undefined,
-                  rateOrPct: rateOrPct || undefined,
-                }
-              : item
-          )
-        );
-        setEditingId(null);
-      } else {
-        setter((prev) => [
-          {
-            id,
-            code: codeOrMobile || undefined,
-            name: name.trim(),
-            details: extra || undefined,
-            rateOrPct: rateOrPct || undefined,
-            status: "Active",
-          },
-          ...prev,
-        ]);
-      }
+      setter((prev) => [
+        {
+          id,
+          code: codeOrMobile || undefined,
+          name: name.trim(),
+          details: extra || undefined,
+          rateOrPct: rateOrPct || undefined,
+          status: "Active",
+        },
+        ...prev,
+      ]);
     }
 
     setName("");
@@ -199,7 +190,7 @@ export default function MasterEntityPage() {
           className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FFD21F] px-4 py-2 font-display text-xs font-bold text-[#14132E] shadow-xs hover:bg-[#f0c20d]"
         >
           <Plus className="h-4 w-4" />
-          {editingId ? "Update Record" : "Add Record"}
+          Add Record
         </button>
       </form>
 
@@ -373,13 +364,15 @@ export default function MasterEntityPage() {
                           <div className="inline-flex items-center gap-1">
                             <button
                               type="button"
-                              onClick={() => {
-                                setEditingId(r.id);
-                                setName(r.name);
-                                setCodeOrMobile(r.code || "");
-                                setExtra(r.details || "");
-                                setRateOrPct(r.rateOrPct || "");
-                              }}
+                              onClick={() =>
+                                setEditModal({
+                                  id: r.id,
+                                  name: r.name,
+                                  code: r.code || "",
+                                  details: r.details || "",
+                                  rateOrPct: r.rateOrPct || "",
+                                })
+                              }
                               className="rounded-lg p-1.5 text-[#312E7D] hover:bg-[#312E7D]/10"
                               title="Edit"
                             >
@@ -403,6 +396,126 @@ export default function MasterEntityPage() {
           })()
         )}
       </div>
+
+      {/* Edit Modal */}
+      {editModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-[24px] bg-white p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-[#DFE2EC] pb-3">
+              <h3 className="font-display text-lg font-bold text-[#14132E]">
+                Edit {title.replace(" Master", "")}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setEditModal(null)}
+                className="rounded-full p-1.5 text-[#5A5D76] hover:bg-[#F2F3F8]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!editModal.name.trim()) return;
+                const setter =
+                  entity === "company"
+                    ? setCompanies
+                    : entity === "expenses-head"
+                    ? setExpenseHeads
+                    : entity === "item-category"
+                    ? setCategories
+                    : entity === "supplier"
+                    ? setSuppliers
+                    : setTaxTypes;
+
+                setter((prev) =>
+                  prev.map((item) =>
+                    item.id === editModal.id
+                      ? {
+                          ...item,
+                          name: editModal.name.trim(),
+                          code: editModal.code.trim() || undefined,
+                          details: editModal.details.trim() || undefined,
+                          rateOrPct: editModal.rateOrPct.trim() || undefined,
+                        }
+                      : item
+                  )
+                );
+                setEditModal(null);
+              }}
+              className="space-y-4"
+            >
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  Name *
+                </label>
+                <input
+                  type="text"
+                  value={editModal.name}
+                  onChange={(e) => setEditModal({ ...editModal, name: e.target.value })}
+                  required
+                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  Code
+                </label>
+                <input
+                  type="text"
+                  value={editModal.code}
+                  onChange={(e) => setEditModal({ ...editModal, code: e.target.value })}
+                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  {entity === "tax-type" ? "Tax % (e.g. 13%)" : "Rate / Notes"}
+                </label>
+                <input
+                  type="text"
+                  value={editModal.rateOrPct}
+                  onChange={(e) =>
+                    setEditModal({ ...editModal, rateOrPct: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+                  Details
+                </label>
+                <input
+                  type="text"
+                  value={editModal.details}
+                  onChange={(e) => setEditModal({ ...editModal, details: e.target.value })}
+                  className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                />
+              </div>
+
+              <div className="flex justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setEditModal(null)}
+                  className="rounded-full border border-[#DFE2EC] px-5 py-2 text-xs font-bold text-[#5A5D76] hover:bg-[#F2F3F8]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#FFD21F] px-6 py-2 font-display text-xs font-bold text-[#14132E] shadow-xs hover:bg-[#f0c20d]"
+                >
+                  Update
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
