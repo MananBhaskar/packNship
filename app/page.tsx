@@ -132,16 +132,16 @@ export default function DashboardPage() {
 
       {/* KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#312E7D]/30 hover:shadow-md">
+        <div className="rounded-[24px] border border-[#E4E7F0] border-t-4 border-t-[#312E7D] bg-gradient-to-br from-white to-[#312E7D]/[0.04] p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wider text-[#646A82] uppercase">
               Total Sales
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#312E7D]/10 text-[#312E7D]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#312E7D] text-white shadow-xs">
               <DollarSign className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3 font-display text-2xl font-extrabold text-[#1E2038]">
+          <div className="mt-3 font-display text-2xl font-extrabold text-[#312E7D]">
             ${totalRevenue.toFixed(2)}
           </div>
           <div className="mt-1 text-xs text-[#646A82]">
@@ -149,12 +149,12 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#2287C8]/40 hover:shadow-md">
+        <div className="rounded-[24px] border border-[#E4E7F0] border-t-4 border-t-[#2287C8] bg-gradient-to-br from-white to-[#2287C8]/[0.05] p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wider text-[#646A82] uppercase">
               Items / Parcels Sold
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2287C8]/15 text-[#2287C8]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#2287C8] text-white shadow-xs">
               <Package className="h-4 w-4" />
             </span>
           </div>
@@ -166,12 +166,12 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#FFD21F] hover:shadow-md">
+        <div className="rounded-[24px] border border-[#E4E7F0] border-t-4 border-t-[#FFD21F] bg-gradient-to-br from-white to-[#FFD21F]/[0.08] p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wider text-[#646A82] uppercase">
               Store Receivables
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFD21F]/30 text-[#1E2038]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#FFD21F] text-[#1E2038] shadow-xs">
               <TrendingUp className="h-4 w-4" />
             </span>
           </div>
@@ -181,12 +181,12 @@ export default function DashboardPage() {
           <div className="mt-1 text-xs text-[#646A82]">Open customer balances</div>
         </div>
 
-        <div className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#312E7D]/30 hover:shadow-md">
+        <div className="rounded-[24px] border border-[#E4E7F0] border-t-4 border-t-[#16153F] bg-gradient-to-br from-white to-[#16153F]/[0.04] p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wider text-[#646A82] uppercase">
               Customers
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#312E7D]/10 text-[#312E7D]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#16153F] text-[#FFD21F] shadow-xs">
               <Users className="h-4 w-4" />
             </span>
           </div>
