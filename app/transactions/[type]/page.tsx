@@ -25,6 +25,8 @@ export default function TransactionsPage() {
   const [paymentMode, setPaymentMode] = useState<PaymentMode>("Cash");
   const [amount, setAmount] = useState("");
   const [notes, setNotes] = useState("");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
 
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,7 +48,12 @@ export default function TransactionsPage() {
     setNotes("");
   };
 
-  const filtered = transactions.filter((t) => t.type === txType);
+  const filtered = transactions.filter((t) => {
+    if (t.type !== txType) return false;
+    if (fromDate && t.date < fromDate) return false;
+    if (toDate && t.date > toDate) return false;
+    return true;
+  });
 
   return (
     <div className="space-y-6">
@@ -110,6 +117,24 @@ export default function TransactionsPage() {
       </form>
 
       <div className="overflow-x-auto rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <span className="text-xs font-bold text-[#312E7D]">Filter by Date:</span>
+          <input
+            type="date"
+            value={fromDate}
+            onChange={(e) => setFromDate(e.target.value)}
+            title="From Date"
+            className="rounded-xl border border-[#DFE2EC] px-3 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+          />
+          <span className="text-xs text-[#5A5D76]">to</span>
+          <input
+            type="date"
+            value={toDate}
+            onChange={(e) => setToDate(e.target.value)}
+            title="To Date"
+            className="rounded-xl border border-[#DFE2EC] px-3 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+          />
+        </div>
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-[#DFE2EC] text-xs font-bold text-[#5A5D76] uppercase">
