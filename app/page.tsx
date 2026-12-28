@@ -1,14 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
   BarChart3,
-  CreditCard,
   DollarSign,
   FileText,
   Package,
+  Plus,
   Receipt,
   ShoppingCart,
   TrendingUp,
@@ -22,7 +22,7 @@ const QUICK_LINKS = [
     subtitle: "Create new POS invoice & tracking",
     href: "/sales",
     icon: <ShoppingCart className="h-5 w-5" />,
-    accent: "bg-[#FFD21F] text-[#14132E]",
+    accent: "bg-[#FFD21F] text-[#1E2038]",
   },
   {
     title: "Sale Item Detail",
@@ -56,32 +56,75 @@ const QUICK_LINKS = [
 
 export default function DashboardPage() {
   const { sales, customers, items } = useApp();
+  const [period, setPeriod] = useState<"All" | "Month" | "Week">("All");
 
-  const totalRevenue = sales.reduce((sum, s) => sum + s.total, 0);
-  const totalShipments = sales.reduce((sum, s) => sum + s.totalQuantity, 0);
+  const filteredSales = useMemo(() => {
+    if (period === "All") return sales;
+    const now = new Date("2026-12-28");
+    const days = period === "Week" ? 7 : 30;
+    const cutoff = new Date(now.getTime() - days * 86400000).toISOString().slice(0, 10);
+    return sales.filter((s) => s.date >= cutoff);
+  }, [sales, period]);
+
+  const totalRevenue = filteredSales.reduce((sum, s) => sum + s.total, 0);
+  const totalShipments = filteredSales.reduce((sum, s) => sum + s.totalQuantity, 0);
   const totalReceivable = customers.reduce((sum, c) => sum + c.balance, 0);
+
+  const itemBreakdown = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const s of filteredSales) {
+      for (const it of s.items) {
+        map.set(it.itemName, (map.get(it.itemName) || 0) + it.quantity);
+      }
+    }
+    const entries = Array.from(map.entries())
+      .map(([name, qty]) => ({ name, qty }))
+      .sort((a, b) => b.qty - a.qty)
+      .slice(0, 5);
+    const maxQty = Math.max(1, ...entries.map((e) => e.qty));
+    return entries.map((e) => ({
+      ...e,
+      pct: Math.round((e.qty / Math.max(1, totalShipments)) * 100),
+      barPct: Math.round((e.qty / maxQty) * 100),
+    }));
+  }, [filteredSales, totalShipments]);
 
   return (
     <div className="animate-fade-in-up space-y-6">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-r from-[#0C0B26] via-[#16153F] to-[#312E7D] p-6 text-white shadow-lg sm:p-8">
-        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <span className="inline-block rounded-full bg-[#FFD21F]/20 px-3 py-1 text-xs font-bold tracking-wider text-[#FFD21F] uppercase">
-              Pack &amp; Ship Courier Inc • 2026
-            </span>
-            <h1 className="mt-3 font-display text-2xl font-extrabold sm:text-3xl">
-              Welcome back, <span className="text-[#FFD21F]">Pack &amp; Ship</span>
-            </h1>
-            <p className="mt-1 max-w-xl text-sm text-white/75">
-              Manage courier sales, tracking numbers, customer accounts, inventory, and tax reports from one unified portal.
-            </p>
+      {/* Top Greeting & Period Controls */}
+      <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <div className="text-xs font-semibold text-[#646A82]">
+            Pack &amp; Ship Courier Inc • POS &amp; Admin Portal
           </div>
+          <h1 className="mt-0.5 font-display text-2xl font-extrabold text-[#1E2038] sm:text-3xl">
+            Welcome back, <span className="text-[#312E7D]">Pack &amp; Ship</span>
+          </h1>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex rounded-full border border-[#E4E7F0] bg-white p-1 shadow-2xs">
+            {(["All", "Month", "Week"] as const).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setPeriod(p)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  period === p
+                    ? "bg-[#312E7D] text-white shadow-xs"
+                    : "text-[#646A82] hover:text-[#1E2038]"
+                }`}
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+
           <Link
             href="/sales"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#FFD21F] px-6 py-3 font-display text-sm font-bold text-[#14132E] shadow-md transition hover:bg-[#f0c20d]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFD21F] px-5 py-2.5 font-display text-xs font-bold text-[#1E2038] shadow-sm transition hover:bg-[#f0c20d]"
           >
-            <ShoppingCart className="h-4 w-4" />
+            <Plus className="h-4 w-4" />
             New Sale Entry
           </Link>
         </div>
@@ -89,79 +132,187 @@ export default function DashboardPage() {
 
       {/* KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#312E7D]/30 hover:shadow-md">
+        <div className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#312E7D]/30 hover:shadow-md">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold tracking-wider text-[#5A5D76] uppercase">
+            <span className="text-xs font-semibold tracking-wider text-[#646A82] uppercase">
               Total Sales
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#312E7D]/10 text-[#312E7D]">
               <DollarSign className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3 font-display text-2xl font-extrabold text-[#14132E]">
+          <div className="mt-3 font-display text-2xl font-extrabold text-[#1E2038]">
             ${totalRevenue.toFixed(2)}
           </div>
-          <div className="mt-1 text-xs text-[#5A5D76]">{sales.length} invoices recorded</div>
+          <div className="mt-1 text-xs text-[#646A82]">
+            {filteredSales.length} invoices recorded
+          </div>
         </div>
 
-        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#2287C8]/40 hover:shadow-md">
+        <div className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#2287C8]/40 hover:shadow-md">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold tracking-wider text-[#5A5D76] uppercase">
+            <span className="text-xs font-semibold tracking-wider text-[#646A82] uppercase">
               Items / Parcels Sold
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2287C8]/15 text-[#2287C8]">
               <Package className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3 font-display text-2xl font-extrabold text-[#14132E]">
+          <div className="mt-3 font-display text-2xl font-extrabold text-[#1E2038]">
             {totalShipments}
           </div>
-          <div className="mt-1 text-xs text-[#5A5D76]">{items.length} active catalog items</div>
+          <div className="mt-1 text-xs text-[#646A82]">
+            {items.length} active catalog items
+          </div>
         </div>
 
-        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#FFD21F] hover:shadow-md">
+        <div className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#FFD21F] hover:shadow-md">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold tracking-wider text-[#5A5D76] uppercase">
+            <span className="text-xs font-semibold tracking-wider text-[#646A82] uppercase">
               Store Receivables
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFD21F]/30 text-[#14132E]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFD21F]/30 text-[#1E2038]">
               <TrendingUp className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3 font-display text-2xl font-extrabold text-[#14132E]">
+          <div className="mt-3 font-display text-2xl font-extrabold text-[#1E2038]">
             ${totalReceivable.toFixed(2)}
           </div>
-          <div className="mt-1 text-xs text-[#5A5D76]">Open customer balances</div>
+          <div className="mt-1 text-xs text-[#646A82]">Open customer balances</div>
         </div>
 
-        <div className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#312E7D]/30 hover:shadow-md">
+        <div className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#312E7D]/30 hover:shadow-md">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold tracking-wider text-[#5A5D76] uppercase">
+            <span className="text-xs font-semibold tracking-wider text-[#646A82] uppercase">
               Customers
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#312E7D]/10 text-[#312E7D]">
               <Users className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3 font-display text-2xl font-extrabold text-[#14132E]">
+          <div className="mt-3 font-display text-2xl font-extrabold text-[#1E2038]">
             {customers.length}
           </div>
-          <div className="mt-1 text-xs text-[#5A5D76]">Registered accounts</div>
+          <div className="mt-1 text-xs text-[#646A82]">Registered accounts</div>
+        </div>
+      </section>
+
+      {/* Main Split: Recent Sales + Shipments by Item */}
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs lg:col-span-2">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="font-display text-lg font-bold text-[#1E2038]">Recent Sales</h2>
+            <Link
+              href="/sales"
+              className="text-xs font-semibold text-[#2287C8] hover:underline"
+            >
+              All sales →
+            </Link>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#E4E7F0] text-xs font-bold tracking-wider text-[#646A82] uppercase">
+                  <th className="pb-3 pr-4">Invoice</th>
+                  <th className="pb-3 pr-4">Date</th>
+                  <th className="pb-3 pr-4">Customer</th>
+                  <th className="pb-3 pr-4">Payment</th>
+                  <th className="pb-3 pr-4">Qty</th>
+                  <th className="pb-3 text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E4E7F0]/60">
+                {filteredSales.slice(0, 5).map((sale) => (
+                  <tr
+                    key={sale.id}
+                    className="transition-colors duration-200 hover:bg-[#F4F6FA]/80"
+                  >
+                    <td className="py-3 pr-4 font-semibold text-[#312E7D]">
+                      {sale.invoiceNo}
+                    </td>
+                    <td className="py-3 pr-4 text-[#646A82]">{sale.date}</td>
+                    <td className="py-3 pr-4 font-medium text-[#1E2038]">
+                      {sale.customerName}
+                    </td>
+                    <td className="py-3 pr-4">
+                      <span className="rounded-full bg-[#F4F6FA] px-2.5 py-1 text-xs font-semibold text-[#1E2038]">
+                        {sale.paymentMode}
+                      </span>
+                    </td>
+                    <td className="py-3 pr-4 text-[#646A82]">{sale.totalQuantity}</td>
+                    <td className="py-3 text-right font-bold text-[#1E2038]">
+                      ${sale.total.toFixed(2)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Shipments by Item */}
+        <div className="flex flex-col justify-between rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs">
+          <div>
+            <div className="mb-1 flex items-center justify-between">
+              <h2 className="font-display text-lg font-bold text-[#1E2038]">
+                Shipments by Item
+              </h2>
+              <span className="rounded-full bg-[#F4F6FA] px-2.5 py-1 text-[11px] font-semibold text-[#646A82]">
+                {period}
+              </span>
+            </div>
+            <p className="mb-4 text-xs text-[#646A82]">
+              {totalShipments} total units across {filteredSales.length} sales
+            </p>
+
+            <div className="space-y-3">
+              {itemBreakdown.map((row) => (
+                <div key={row.name} className="space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="truncate pr-2 font-medium text-[#1E2038]">
+                      {row.name}
+                    </span>
+                    <span className="shrink-0 font-bold text-[#312E7D]">
+                      {row.qty} ({row.pct}%)
+                    </span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F4F6FA]">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#312E7D] to-[#2287C8] transition-all duration-500"
+                      style={{ width: `${row.barPct}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+              {itemBreakdown.length === 0 && (
+                <p className="py-6 text-center text-xs text-[#646A82]">
+                  No shipments in this period.
+                </p>
+              )}
+            </div>
+          </div>
+
+          <Link
+            href="/reports/sale-item-summary"
+            className="mt-5 block rounded-full border border-[#E4E7F0] py-2 text-center text-xs font-bold text-[#312E7D] transition hover:bg-[#F4F6FA]"
+          >
+            View details →
+          </Link>
         </div>
       </section>
 
       {/* Quick Links */}
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-[#14132E]">Quick Links</h2>
-          <span className="text-xs text-[#5A5D76]">Most-used POS &amp; Report workflows</span>
+          <h2 className="font-display text-lg font-bold text-[#1E2038]">Quick Links</h2>
+          <span className="text-xs text-[#646A82]">Most-used POS &amp; Report workflows</span>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {QUICK_LINKS.map((link) => (
             <Link
               key={link.title}
               href={link.href}
-              className="group flex items-center justify-between rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#312E7D]/40 hover:shadow-md"
+              className="group flex items-center justify-between rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#312E7D]/40 hover:shadow-md"
             >
               <div className="flex items-center gap-4">
                 <div
@@ -170,60 +321,15 @@ export default function DashboardPage() {
                   {link.icon}
                 </div>
                 <div>
-                  <div className="font-display text-base font-bold text-[#14132E] group-hover:text-[#312E7D]">
+                  <div className="font-display text-base font-bold text-[#1E2038] group-hover:text-[#312E7D]">
                     {link.title}
                   </div>
-                  <div className="text-xs text-[#5A5D76]">{link.subtitle}</div>
+                  <div className="text-xs text-[#646A82]">{link.subtitle}</div>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-[#5A5D76] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#312E7D]" />
+              <ArrowUpRight className="h-4 w-4 text-[#646A82] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#312E7D]" />
             </Link>
           ))}
-        </div>
-      </section>
-
-      {/* Recent Sales */}
-      <section className="rounded-[24px] border border-[#DFE2EC] bg-white p-5 shadow-xs">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-[#14132E]">Recent Sales</h2>
-          <Link
-            href="/sales"
-            className="text-xs font-semibold text-[#2287C8] hover:underline"
-          >
-            View all in Sales POS →
-          </Link>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-[#DFE2EC] text-xs font-bold tracking-wider text-[#5A5D76] uppercase">
-                <th className="pb-3 pr-4">Invoice</th>
-                <th className="pb-3 pr-4">Date</th>
-                <th className="pb-3 pr-4">Customer</th>
-                <th className="pb-3 pr-4">Payment</th>
-                <th className="pb-3 pr-4">Qty</th>
-                <th className="pb-3 text-right">Total</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#DFE2EC]/60">
-              {sales.slice(0, 5).map((sale) => (
-                <tr key={sale.id} className="transition-colors duration-200 hover:bg-[#F2F3F8]/80">
-                  <td className="py-3 pr-4 font-semibold text-[#312E7D]">{sale.invoiceNo}</td>
-                  <td className="py-3 pr-4 text-[#5A5D76]">{sale.date}</td>
-                  <td className="py-3 pr-4 font-medium text-[#14132E]">{sale.customerName}</td>
-                  <td className="py-3 pr-4">
-                    <span className="rounded-full bg-[#F2F3F8] px-2.5 py-1 text-xs font-semibold text-[#14132E]">
-                      {sale.paymentMode}
-                    </span>
-                  </td>
-                  <td className="py-3 pr-4 text-[#5A5D76]">{sale.totalQuantity}</td>
-                  <td className="py-3 text-right font-bold text-[#14132E]">
-                    ${sale.total.toFixed(2)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
       </section>
     </div>
