@@ -88,7 +88,17 @@ export const PAYMENT_MODES: PaymentMode[] = [
 ];
 
 export const INITIAL_COMPANIES: MasterSimple[] = [
-  { id: "c1", code: "DHL", name: "DHL Express", details: "International Air Courier", status: "Active" },
+  { id: "c6", code: "BOX", name: "BOX", details: "Packaging Box", status: "Active" },
+  { id: "c7", code: "BWR", name: "BUBBLE WRAP", details: "Protective Packaging", status: "Active" },
+  { id: "c8", code: "CAN", name: "Canpar", details: "Canpar Courier", status: "Active" },
+  { id: "c9", code: "DHL", name: "DHL", details: "DHL International", status: "Active" },
+  { id: "c10", code: "FDXE", name: "FedEx Express", details: "FedEx Priority & Express", status: "Active" },
+  { id: "c11", code: "FDXG", name: "FedEx Ground", details: "FedEx Ground", status: "Active" },
+  { id: "c12", code: "LOO", name: "Loomis", details: "Loomis Express", status: "Active" },
+  { id: "c13", code: "PNS", name: "PackNShip", details: "In-house PackNShip", status: "Active" },
+  { id: "c14", code: "PURE", name: "Purolator Express", details: "Purolator Express", status: "Active" },
+  { id: "c15", code: "PURG", name: "Purolator Ground", details: "Purolator Ground", status: "Active" },
+  { id: "c1", code: "DHLX", name: "DHL Express", details: "International Air Courier", status: "Active" },
   { id: "c2", code: "FDX", name: "FedEx", details: "Priority & Ground", status: "Active" },
   { id: "c3", code: "UPS", name: "UPS", details: "Standard & Express", status: "Active" },
   { id: "c4", code: "PUR", name: "Purolator", details: "Domestic Canada", status: "Active" },
