@@ -96,7 +96,7 @@ export default function LoginPage() {
           backgroundSize: "20px 20px",
         }}
       >
-        <div className="w-full max-w-md overflow-hidden rounded-[28px] border border-[#E4E7F0] bg-white shadow-xl">
+        <div className="animate-fade-in-up w-full max-w-md overflow-hidden rounded-[28px] border border-[#E4E7F0] bg-white shadow-2xl">
           {/* Top Accent Bar */}
           <div className="flex h-1.5 w-full">
             <div className="w-2/3 bg-[#312E7D]" />
@@ -185,7 +185,7 @@ export default function LoginPage() {
 
               <button
                 type="submit"
-                className="mt-2 w-full rounded-2xl bg-[#312E7D] py-3.5 font-display text-sm font-bold text-white shadow-md transition hover:bg-[#16153F] active:scale-[0.99]"
+                className="mt-2 w-full rounded-2xl bg-gradient-to-r from-[#312E7D] to-[#16153F] py-3.5 font-display text-sm font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0"
               >
                 Sign In to Portal
               </button>
