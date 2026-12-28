@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { Plus, Printer, Search, Trash2, X } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
 import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
@@ -629,9 +630,17 @@ export default function SalesPage() {
 
       {/* Search & History Table */}
       <section className="no-print rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:p-6">
-        <div className="mb-4 flex items-center gap-2">
-          <Search className="h-4 w-4 text-[#312E7D]" />
-          <h2 className="font-display text-lg font-bold text-[#1E2038]">Sales History &amp; Search</h2>
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Search className="h-4 w-4 text-[#312E7D]" />
+            <h2 className="font-display text-lg font-bold text-[#1E2038]">Sales History &amp; Search</h2>
+          </div>
+          <Link
+            href="/reports/all-sales"
+            className="rounded-full border border-[#E4E7F0] px-4 py-1.5 text-xs font-bold text-[#312E7D] transition hover:bg-[#F4F6FA]"
+          >
+            View all sales →
+          </Link>
         </div>
 
         <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
