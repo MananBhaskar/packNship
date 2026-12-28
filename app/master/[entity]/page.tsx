@@ -332,6 +332,8 @@ export default function MasterEntityPage() {
                         <td className="py-3 pr-4">
                           <button
                             type="button"
+                            role="switch"
+                            aria-checked={r.status === "Active"}
                             onClick={() =>
                               setter((prev) =>
                                 prev.map((x) =>
@@ -345,13 +347,26 @@ export default function MasterEntityPage() {
                               )
                             }
                             title="Click to toggle Active / Inactive"
-                            className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                              r.status === "Active"
-                                ? "bg-[#2287C8]/15 text-[#2287C8] hover:bg-[#2287C8]/25"
-                                : "bg-red-100 text-red-600 hover:bg-red-200"
-                            }`}
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFE2EC] bg-white px-2.5 py-1 text-xs font-semibold shadow-2xs transition hover:border-[#312E7D]/40"
                           >
-                            {r.status}
+                            <span
+                              className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                                r.status === "Active" ? "bg-[#2287C8]" : "bg-slate-300"
+                              }`}
+                            >
+                              <span
+                                className={`inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform ${
+                                  r.status === "Active" ? "translate-x-3.5" : "translate-x-0.5"
+                                }`}
+                              />
+                            </span>
+                            <span
+                              className={
+                                r.status === "Active" ? "text-[#14132E]" : "text-[#5A5D76]"
+                              }
+                            >
+                              {r.status}
+                            </span>
                           </button>
                         </td>
                         <td className="py-3 text-right">
