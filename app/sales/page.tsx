@@ -178,7 +178,7 @@ export default function SalesPage() {
   return (
     <div className="animate-fade-in-up space-y-6">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+      <div className="no-print flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <h1 className="font-display text-2xl font-extrabold text-[#1E2038]">Sales POS</h1>
           <p className="text-xs text-[#646A82]">
@@ -195,7 +195,7 @@ export default function SalesPage() {
       {/* Sales Entry Form */}
       <form
         onSubmit={handleSave}
-        className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:p-6"
+        className="no-print rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:p-6"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
@@ -628,7 +628,7 @@ export default function SalesPage() {
       </form>
 
       {/* Search & History Table */}
-      <section className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:p-6">
+      <section className="no-print rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs sm:p-6">
         <div className="mb-4 flex items-center gap-2">
           <Search className="h-4 w-4 text-[#312E7D]" />
           <h2 className="font-display text-lg font-bold text-[#1E2038]">Sales History &amp; Search</h2>
@@ -760,8 +760,8 @@ export default function SalesPage() {
 
       {/* Print Tax Invoice Modal */}
       {printSale && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs print:static print:block print:bg-white print:p-0">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white p-6 shadow-2xl print:max-h-none print:max-w-none print:overflow-visible print:rounded-none print:p-0 print:shadow-none">
             <div className="no-print mb-4 flex items-center justify-between border-b border-[#E4E7F0] pb-3">
               <h3 className="font-display text-lg font-bold text-[#1E2038]">
                 Tax Invoice — {printSale.invoiceNo}
