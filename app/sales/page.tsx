@@ -20,7 +20,7 @@ function createEmptyRow(): SaleLineItem {
 }
 
 export default function SalesPage() {
-  const { sales, addSale, deleteSale, items, companies, customers } = useApp();
+  const { sales, addSale, deleteSale, items, companies, customers, taxTypes } = useApp();
 
   // Entry form state
   const [date, setDate] = useState("2026-12-14");
@@ -29,6 +29,7 @@ export default function SalesPage() {
   const [email, setEmail] = useState("");
   const [paymentMode, setPaymentMode] = useState<PaymentMode>("Cash");
   const [receiver, setReceiver] = useState("");
+  const [taxRegion, setTaxRegion] = useState("Ontario (ON)");
   const [rows, setRows] = useState<SaleLineItem[]>([createEmptyRow()]);
   const [savedBanner, setSavedBanner] = useState("");
 
@@ -68,6 +69,24 @@ export default function SalesPage() {
       total: subTotal + taxTotal,
     };
   }, [rows]);
+
+  const applyTaxRate = (regionNameOrCode: string) => {
+    const q = regionNameOrCode.trim().toLowerCase();
+    if (!q) return;
+    const match = taxTypes.find(
+      (t) =>
+        t.name.toLowerCase() === q ||
+        (t.code && t.code.toLowerCase() === q) ||
+        t.name.toLowerCase().includes(q)
+    );
+    if (match && match.rateOrPct) {
+      const pct = parseFloat(match.rateOrPct.replace("%", ""));
+      if (!Number.isNaN(pct)) {
+        setTaxRegion(match.name);
+        setRows((prev) => prev.map((r) => ({ ...r, gstPct: pct })));
+      }
+    }
+  };
 
   const handleCustomerSelect = (name: string) => {
     setCustomerName(name);
@@ -253,10 +272,30 @@ export default function SalesPage() {
             <input
               type="text"
               value={receiver}
-              onChange={(e) => setReceiver(e.target.value)}
-              placeholder="Receiver name & city"
+              onChange={(e) => {
+                setReceiver(e.target.value);
+                applyTaxRate(e.target.value);
+              }}
+              placeholder="Receiver name & city/province (e.g. ON, BC)"
               className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
             />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-bold text-[#5A5D76] uppercase">
+              Tax Region
+            </label>
+            <select
+              value={taxRegion}
+              onChange={(e) => applyTaxRate(e.target.value)}
+              className="w-full rounded-xl border border-[#DFE2EC] bg-[#F2F3F8]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+            >
+              {taxTypes.map((t) => (
+                <option key={t.id} value={t.name}>
+                  {t.name} ({t.rateOrPct || "0%"})
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useParams } from "next/navigation";
-import { Plus, Search, Trash2 } from "lucide-react";
+import { Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
 
 const ENTITY_TITLES: Record<string, string> = {
@@ -38,6 +38,7 @@ export default function MasterEntityPage() {
   } = useApp();
 
   const [search, setSearch] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [codeOrMobile, setCodeOrMobile] = useState("");
   const [extra, setExtra] = useState("");
@@ -86,17 +87,34 @@ export default function MasterEntityPage() {
           ? setSuppliers
           : setTaxTypes;
 
-      setter((prev) => [
-        {
-          id,
-          code: codeOrMobile || undefined,
-          name: name.trim(),
-          details: extra || undefined,
-          rateOrPct: rateOrPct || undefined,
-          status: "Active",
-        },
-        ...prev,
-      ]);
+      if (editingId) {
+        setter((prev) =>
+          prev.map((item) =>
+            item.id === editingId
+              ? {
+                  ...item,
+                  code: codeOrMobile || undefined,
+                  name: name.trim(),
+                  details: extra || undefined,
+                  rateOrPct: rateOrPct || undefined,
+                }
+              : item
+          )
+        );
+        setEditingId(null);
+      } else {
+        setter((prev) => [
+          {
+            id,
+            code: codeOrMobile || undefined,
+            name: name.trim(),
+            details: extra || undefined,
+            rateOrPct: rateOrPct || undefined,
+            status: "Active",
+          },
+          ...prev,
+        ]);
+      }
     }
 
     setName("");
@@ -181,7 +199,7 @@ export default function MasterEntityPage() {
           className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FFD21F] px-4 py-2 font-display text-xs font-bold text-[#14132E] shadow-xs hover:bg-[#f0c20d]"
         >
           <Plus className="h-4 w-4" />
-          Add Record
+          {editingId ? "Update Record" : "Add Record"}
         </button>
       </form>
 
@@ -290,22 +308,26 @@ export default function MasterEntityPage() {
                   <tr className="border-b border-[#DFE2EC] text-xs font-bold text-[#5A5D76] uppercase">
                     <th className="pb-3 pr-4">Code</th>
                     <th className="pb-3 pr-4">Name</th>
+                    <th className="pb-3 pr-4">Tax / Rate</th>
                     <th className="pb-3 pr-4">Details</th>
                     <th className="pb-3 pr-4">Status</th>
-                    <th className="pb-3 text-right">Del</th>
+                    <th className="pb-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#DFE2EC]/60">
                   {list
-                    .filter((r) => r.name.toLowerCase().includes(q))
+                    .filter((r) => r.name.toLowerCase().includes(q) || (r.code || "").toLowerCase().includes(q))
                     .map((r) => (
                       <tr key={r.id} className="hover:bg-[#F2F3F8]/60">
                         <td className="py-3 pr-4 font-mono text-xs text-[#312E7D]">
                           {r.code || "—"}
                         </td>
                         <td className="py-3 pr-4 font-semibold text-[#14132E]">{r.name}</td>
+                        <td className="py-3 pr-4 font-bold text-[#312E7D]">
+                          {r.rateOrPct || "—"}
+                        </td>
                         <td className="py-3 pr-4 text-[#5A5D76]">
-                          {r.details || r.rateOrPct || "—"}
+                          {r.details || "—"}
                         </td>
                         <td className="py-3 pr-4">
                           <span className="rounded-full bg-[#2287C8]/15 px-2.5 py-1 text-xs font-semibold text-[#2287C8]">
@@ -313,12 +335,30 @@ export default function MasterEntityPage() {
                           </span>
                         </td>
                         <td className="py-3 text-right">
-                          <button
-                            onClick={() => setter((p) => p.filter((x) => x.id !== r.id))}
-                            className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
+                          <div className="inline-flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingId(r.id);
+                                setName(r.name);
+                                setCodeOrMobile(r.code || "");
+                                setExtra(r.details || "");
+                                setRateOrPct(r.rateOrPct || "");
+                              }}
+                              className="rounded-lg p-1.5 text-[#312E7D] hover:bg-[#312E7D]/10"
+                              title="Edit"
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setter((p) => p.filter((x) => x.id !== r.id))}
+                              className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
+                              title="Delete"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))}
