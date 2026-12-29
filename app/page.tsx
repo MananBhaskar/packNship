@@ -203,6 +203,9 @@ export default function DashboardPage() {
           <div>
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-display text-lg font-bold text-[#1E2038]">Recent Sales</h2>
+              <span className="rounded-full bg-[#F4F6FA] px-2.5 py-1 text-[11px] font-semibold text-[#646A82]">
+                {period}
+              </span>
             </div>
             <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
