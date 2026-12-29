@@ -152,7 +152,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     fetch(`/api/sales/${id}`, { method: "DELETE" })
       .then((res) => {
         if (!res.ok) throw new Error();
-        showToast("Sale deleted");
+        showToast("Sale deleted", "error");
       })
       .catch(() => showToast("Failed to delete sale", "error"));
   };
@@ -191,7 +191,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     fetch(`/api/transactions/${id}`, { method: "DELETE" })
       .then((res) => {
         if (!res.ok) throw new Error();
-        showToast("Voucher deleted");
+        showToast("Voucher deleted", "error");
       })
       .catch(() => showToast("Failed to delete voucher", "error"));
   };
