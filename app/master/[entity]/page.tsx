@@ -289,7 +289,7 @@ export default function MasterEntityPage() {
                 <th className="pb-3 pr-4 text-right">Rate</th>
                 <th className="pb-3 pr-4 text-right">GST %</th>
                 <th className="pb-3 pr-4 text-right">Stock</th>
-                <th className="pb-3 pr-4">Status</th>
+                <th className="pb-3 pl-4 pr-4">Status</th>
                 <th className="pb-3 text-right">Actions</th>
               </tr>
             </thead>
@@ -305,7 +305,7 @@ export default function MasterEntityPage() {
                     <td className="py-3 pr-4 text-right font-bold">${it.rate.toFixed(2)}</td>
                     <td className="py-3 pr-4 text-right text-[#646A82]">{it.gstPct}%</td>
                     <td className="py-3 pr-4 text-right text-[#646A82]">{it.stock}</td>
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pl-4 pr-4">
                       <button
                         type="button"
                         role="switch"
