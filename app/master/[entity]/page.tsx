@@ -775,19 +775,23 @@ export default function MasterEntityPage() {
                 />
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
-                  {entity === "tax-type" ? "Tax % (e.g. 13%)" : "Rate / Notes"}
-                </label>
-                <input
-                  type="text"
-                  value={editModal.rateOrPct}
-                  onChange={(e) =>
-                    setEditModal({ ...editModal, rateOrPct: e.target.value })
-                  }
-                  className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
-                />
-              </div>
+              {(entity === "tax-type" || entity === "expenses-head") && (
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
+                    {entity === "tax-type" ? "Tax % (e.g. 13%)" : "Amount ($)"}
+                  </label>
+                  <input
+                    type={entity === "expenses-head" ? "number" : "text"}
+                    step={entity === "expenses-head" ? "0.01" : undefined}
+                    min={entity === "expenses-head" ? 0 : undefined}
+                    value={editModal.rateOrPct}
+                    onChange={(e) =>
+                      setEditModal({ ...editModal, rateOrPct: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
+                  />
+                </div>
+              )}
 
               <div>
                 <label className="mb-1 block text-xs font-bold text-[#646A82] uppercase">
