@@ -5,7 +5,7 @@ import { Check, Eye, EyeOff, KeyRound, Shield } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
 
 export default function AdminProfilePage() {
-  const { user } = useApp();
+  const { user, showToast } = useApp();
 
   const [newUsername, setNewUsername] = useState(user || "packnship");
   const [currentPassword, setCurrentPassword] = useState("");
@@ -28,8 +28,16 @@ export default function AdminProfilePage() {
       setError("Please enter your current password.");
       return;
     }
+    if (newPassword && newPassword === currentPassword) {
+      const msg = "New password cannot be the same as your current password.";
+      setError(msg);
+      showToast(msg, "error");
+      return;
+    }
     if (newPassword && newPassword !== confirmPassword) {
-      setError("New password and confirm password do not match.");
+      const msg = "New password and confirm password do not match.";
+      setError(msg);
+      showToast(msg, "error");
       return;
     }
 
@@ -46,7 +54,9 @@ export default function AdminProfilePage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Failed to update credentials.");
+        const msg = data.error || "Failed to update credentials.";
+        setError(msg);
+        showToast(msg, "error");
         return;
       }
 
@@ -58,6 +68,7 @@ export default function AdminProfilePage() {
       setNewPassword("");
       setConfirmPassword("");
       setSaved(true);
+      showToast("Login credentials updated successfully");
       setTimeout(() => setSaved(false), 3000);
     } catch {
       setError("Network error while updating credentials.");

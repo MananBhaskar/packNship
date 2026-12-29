@@ -46,6 +46,7 @@ interface AuthContextType {
   updateTransaction: (tx: TransactionRecord) => void;
   deleteTransaction: (id: string) => void;
   refreshFromDb: () => Promise<void>;
+  showToast: (message: string, type?: "success" | "error") => void;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -63,6 +64,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [suppliers, setSuppliers] = useState<MasterSimple[]>(INITIAL_SUPPLIERS);
   const [taxTypes, setTaxTypes] = useState<MasterSimple[]>(INITIAL_TAX_TYPES);
   const [transactions, setTransactions] = useState<TransactionRecord[]>(INITIAL_TRANSACTIONS);
+  const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
+
+  const showToast = (message: string, type: "success" | "error" = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3500);
+  };
 
   const refreshFromDb = async () => {
     try {
@@ -117,8 +124,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(sale),
     })
-      .then(() => refreshFromDb())
-      .catch(() => {});
+      .then((res) => {
+        if (!res.ok) throw new Error();
+        showToast(`Sale ${sale.invoiceNo} saved`);
+        return refreshFromDb();
+      })
+      .catch(() => showToast("Failed to save sale to database", "error"));
   };
 
   const updateSale = (sale: SaleRecord) => {
@@ -127,12 +138,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(sale),
-    }).catch(() => {});
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error();
+        showToast(`Sale ${sale.invoiceNo} updated`);
+      })
+      .catch(() => showToast("Failed to update sale", "error"));
   };
 
   const deleteSale = (id: string) => {
     setSales((prev) => prev.filter((s) => s.id !== id));
-    fetch(`/api/sales/${id}`, { method: "DELETE" }).catch(() => {});
+    fetch(`/api/sales/${id}`, { method: "DELETE" })
+      .then((res) => {
+        if (!res.ok) throw new Error();
+        showToast("Sale deleted");
+      })
+      .catch(() => showToast("Failed to delete sale", "error"));
   };
 
   const addTransaction = (tx: TransactionRecord) => {
@@ -142,8 +163,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(tx),
     })
-      .then(() => refreshFromDb())
-      .catch(() => {});
+      .then((res) => {
+        if (!res.ok) throw new Error();
+        showToast(`${tx.type} voucher ${tx.voucherNo} saved`);
+        return refreshFromDb();
+      })
+      .catch(() => showToast("Failed to save voucher", "error"));
   };
 
   const updateTransaction = (tx: TransactionRecord) => {
@@ -152,12 +177,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(tx),
-    }).catch(() => {});
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error();
+        showToast(`Voucher ${tx.voucherNo} updated`);
+      })
+      .catch(() => showToast("Failed to update voucher", "error"));
   };
 
   const deleteTransaction = (id: string) => {
     setTransactions((prev) => prev.filter((t) => t.id !== id));
-    fetch(`/api/transactions/${id}`, { method: "DELETE" }).catch(() => {});
+    fetch(`/api/transactions/${id}`, { method: "DELETE" })
+      .then((res) => {
+        if (!res.ok) throw new Error();
+        showToast("Voucher deleted");
+      })
+      .catch(() => showToast("Failed to delete voucher", "error"));
   };
 
   return (
@@ -190,9 +225,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         updateTransaction,
         deleteTransaction,
         refreshFromDb,
+        showToast,
       }}
     >
       {children}
+      {toast && (
+        <div
+          className={`no-print fixed bottom-5 right-5 z-50 rounded-2xl px-4 py-3 text-xs font-bold shadow-xl transition-all ${
+            toast.type === "error"
+              ? "bg-red-600 text-white"
+              : "bg-[#16153F] text-[#FFD21F] ring-1 ring-white/15"
+          }`}
+        >
+          {toast.message}
+        </div>
+      )}
     </AuthContext.Provider>
   );
 }
