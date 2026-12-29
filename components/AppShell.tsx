@@ -114,7 +114,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const [mounted, setMounted] = useState(false);
+
+  const handleLogout = () => {
+    setProfileMenuOpen(false);
+    setSigningOut(true);
+    setTimeout(() => {
+      logout();
+      router.push("/login");
+      setSigningOut(false);
+    }, 350);
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -129,8 +140,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
   }, [isReady, user, pathname, router]);
 
-  if (!mounted || !isReady) {
-    return null;
+  if (!mounted || !isReady || signingOut) {
+    return (
+      <div className="flex min-h-dvh flex-col items-center justify-center bg-[#0C0B26] text-white">
+        <img
+          src="/logo-dark.webp"
+          alt="Pack & Ship Courier"
+          className="h-14 w-auto animate-pulse object-contain"
+        />
+        <div className="mt-4 h-1 w-24 overflow-hidden rounded-full bg-white/15">
+          <div className="h-full w-1/2 animate-pulse rounded-full bg-[#FFD21F]" />
+        </div>
+      </div>
+    );
   }
 
   if (pathname === "/login") {
@@ -332,10 +354,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           )}
           <button
-            onClick={() => {
-              logout();
-              router.push("/login");
-            }}
+            onClick={handleLogout}
             title="Sign out"
             className="rounded-lg p-1.5 text-white/60 hover:bg-white/10 hover:text-[#FFD21F]"
           >
@@ -429,11 +448,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Link>
                 <button
                   type="button"
-                  onClick={() => {
-                    setProfileMenuOpen(false);
-                    logout();
-                    router.push("/login");
-                  }}
+                  onClick={handleLogout}
                   className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-xs font-semibold text-red-600 hover:bg-red-50"
                 >
                   <LogOut className="h-4 w-4" />

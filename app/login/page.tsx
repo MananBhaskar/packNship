@@ -11,13 +11,17 @@ export default function LoginPage() {
   const [username, setUsername] = useState("packnship");
   const [password, setPassword] = useState("packnship");
   const [showPassword, setShowPassword] = useState(false);
+  const [isSigningIn, setIsSigningIn] = useState(false);
   const [error, setError] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     if (login(username, password)) {
-      router.push("/");
+      setIsSigningIn(true);
+      setTimeout(() => {
+        router.push("/");
+      }, 350);
     } else {
       setError("Invalid Username or Password. Use packnship / packnship.");
     }
@@ -193,9 +197,10 @@ export default function LoginPage() {
 
               <button
                 type="submit"
-                className="mt-2 w-full rounded-2xl bg-gradient-to-r from-[#312E7D] to-[#16153F] py-3.5 font-display text-sm font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0"
+                disabled={isSigningIn}
+                className="mt-2 w-full rounded-2xl bg-gradient-to-r from-[#312E7D] to-[#16153F] py-3.5 font-display text-sm font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 disabled:opacity-75"
               >
-                Sign In to Portal
+                {isSigningIn ? "Signing in..." : "Sign In to Portal"}
               </button>
             </form>
 
