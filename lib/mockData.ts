@@ -146,6 +146,7 @@ export const INITIAL_TAX_TYPES: MasterSimple[] = [
   { id: "tx-intl", code: "INTL", name: "International - No Tax", rateOrPct: "0%", details: "Zero Rated / Exempt", status: "Active" },
   { id: "tx-atl", code: "ATL", name: "NS,NB,NFL,PEI", rateOrPct: "15%", details: "15% HST", status: "Active" },
   { id: "tx-on-nfld", code: "ON-NL", name: "ON,NFLD", rateOrPct: "13%", details: "13% HST", status: "Active" },
+  { id: "tx-std", code: "STD13", name: "Standard Packaging & Services", rateOrPct: "13%", details: "13% HST (Boxes, Supplies, Misc)", status: "Active" },
 ];
 
 export const INITIAL_SALES: SaleRecord[] = [
