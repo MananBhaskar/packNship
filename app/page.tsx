@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
 
+export const instant = false;
+
 const QUICK_LINKS = [
   {
     title: "Sales",
