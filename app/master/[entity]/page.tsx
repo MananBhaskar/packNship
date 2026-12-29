@@ -76,37 +76,65 @@ export default function MasterEntityPage() {
     stock: string;
   } | null>(null);
 
+  const persistMaster = (
+    method: "POST" | "PATCH" | "DELETE",
+    payload?: Record<string, unknown>,
+    id?: string
+  ) => {
+    const url =
+      method === "DELETE" && id
+        ? `/api/master/${entity}?id=${encodeURIComponent(id)}`
+        : `/api/master/${entity}`;
+    fetch(url, {
+      method,
+      headers: method === "DELETE" ? undefined : { "Content-Type": "application/json" },
+      body: method === "DELETE" ? undefined : JSON.stringify(payload),
+    }).catch(() => {});
+  };
+
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
     const id = Math.random().toString(36).slice(2, 9);
 
     if (entity === "customers") {
-      setCustomers((prev) => [
-        {
-          id,
-          name: name.trim(),
-          mobile: codeOrMobile || "—",
-          email: extra || "—",
-          city: rateOrPct || "Toronto",
-          balance: 0,
-        },
-        ...prev,
-      ]);
+      const rec = {
+        id,
+        name: name.trim(),
+        mobile: codeOrMobile || "—",
+        email: extra || "—",
+        city: rateOrPct || "Toronto",
+        balance: 0,
+      };
+      setCustomers((prev) => [rec, ...prev]);
+      persistMaster("POST", {
+        name: rec.name,
+        mobile: rec.mobile,
+        email: rec.email,
+        city: rec.city,
+        balance: rec.balance,
+      });
     } else if (entity === "items") {
-      setItems((prev) => [
-        {
-          id,
-          code: codeOrMobile || "ITEM",
-          name: name.trim(),
-          category: extra || "Courier",
-          company: "DHL Express",
-          rate: Number(rateOrPct) || 0,
-          gstPct: 13,
-          stock: 100,
-        },
-        ...prev,
-      ]);
+      const rec = {
+        id,
+        code: codeOrMobile || "ITEM",
+        name: name.trim(),
+        category: extra || "Courier",
+        company: "DHL Express",
+        rate: Number(rateOrPct) || 0,
+        gstPct: 13,
+        stock: 100,
+      };
+      setItems((prev) => [rec, ...prev]);
+      persistMaster("POST", {
+        code: rec.code,
+        name: rec.name,
+        category: rec.category,
+        company: rec.company,
+        rate: rec.rate,
+        gstPct: rec.gstPct,
+        stock: rec.stock,
+      });
     } else {
       const setter =
         entity === "company"
@@ -119,17 +147,22 @@ export default function MasterEntityPage() {
           ? setSuppliers
           : setTaxTypes;
 
-      setter((prev) => [
-        {
-          id,
-          code: codeOrMobile || undefined,
-          name: name.trim(),
-          details: extra || undefined,
-          rateOrPct: rateOrPct || undefined,
-          status: "Active",
-        },
-        ...prev,
-      ]);
+      const rec = {
+        id,
+        code: codeOrMobile || undefined,
+        name: name.trim(),
+        details: extra || undefined,
+        rateOrPct: rateOrPct || undefined,
+        status: "Active" as const,
+      };
+      setter((prev) => [rec, ...prev]);
+      persistMaster("POST", {
+        code: rec.code ?? null,
+        name: rec.name,
+        details: rec.details ?? null,
+        ...(entity === "tax-type" ? { rateOrPct: rec.rateOrPct ?? null } : {}),
+        status: rec.status,
+      });
     }
 
     setName("");
@@ -228,9 +261,10 @@ export default function MasterEntityPage() {
                           <button
                             type="button"
                             onClick={() =>
-                              setPendingDelete(() => () =>
-                                setCustomers((p) => p.filter((x) => x.id !== c.id))
-                              )
+                              setPendingDelete(() => () => {
+                                setCustomers((p) => p.filter((x) => x.id !== c.id));
+                                persistMaster("DELETE", undefined, c.id);
+                              })
                             }
                             className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
                             title="Delete"
@@ -294,9 +328,10 @@ export default function MasterEntityPage() {
                         <button
                           type="button"
                           onClick={() =>
-                            setPendingDelete(() => () =>
-                              setItems((p) => p.filter((x) => x.id !== it.id))
-                            )
+                            setPendingDelete(() => () => {
+                              setItems((p) => p.filter((x) => x.id !== it.id));
+                              persistMaster("DELETE", undefined, it.id);
+                            })
                           }
                           className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
                           title="Delete"
@@ -366,18 +401,20 @@ export default function MasterEntityPage() {
                             type="button"
                             role="switch"
                             aria-checked={r.status === "Active"}
-                            onClick={() =>
+                            onClick={() => {
+                              const nextStatus = r.status === "Active" ? "Inactive" : "Active";
                               setter((prev) =>
                                 prev.map((x) =>
                                   x.id === r.id
                                     ? {
                                         ...x,
-                                        status: x.status === "Active" ? "Inactive" : "Active",
+                                        status: nextStatus,
                                       }
                                     : x
                                 )
-                              )
-                            }
+                              );
+                              persistMaster("PATCH", { id: r.id, status: nextStatus });
+                            }}
                             title="Click to toggle Active / Inactive"
                             className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E4E7F0] bg-white px-2.5 py-1 text-xs font-semibold shadow-2xs transition hover:border-[#312E7D]/40"
                           >
@@ -422,9 +459,10 @@ export default function MasterEntityPage() {
                             <button
                               type="button"
                               onClick={() =>
-                                setPendingDelete(() => () =>
-                                  setter((p) => p.filter((x) => x.id !== r.id))
-                                )
+                                setPendingDelete(() => () => {
+                                  setter((p) => p.filter((x) => x.id !== r.id));
+                                  persistMaster("DELETE", undefined, r.id);
+                                })
                               }
                               className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
                               title="Delete"
@@ -593,6 +631,15 @@ export default function MasterEntityPage() {
                       : item
                   )
                 );
+                persistMaster("PATCH", {
+                  id: editModal.id,
+                  name: editModal.name.trim(),
+                  code: editModal.code.trim() || null,
+                  details: editModal.details.trim() || null,
+                  ...(entity === "tax-type"
+                    ? { rateOrPct: editModal.rateOrPct.trim() || null }
+                    : {}),
+                });
                 setEditModal(null);
               }}
               className="space-y-4"
@@ -702,6 +749,14 @@ export default function MasterEntityPage() {
                       : c
                   )
                 );
+                persistMaster("PATCH", {
+                  id: editCustomerModal.id,
+                  name: editCustomerModal.name.trim(),
+                  mobile: editCustomerModal.mobile.trim() || "—",
+                  email: editCustomerModal.email.trim() || "—",
+                  city: editCustomerModal.city.trim() || "—",
+                  balance: Number(editCustomerModal.balance) || 0,
+                });
                 setEditCustomerModal(null);
               }}
               className="space-y-3"
@@ -842,6 +897,16 @@ export default function MasterEntityPage() {
                       : it
                   )
                 );
+                persistMaster("PATCH", {
+                  id: editItemModal.id,
+                  code: editItemModal.code.trim() || "ITEM",
+                  name: editItemModal.name.trim(),
+                  category: editItemModal.category.trim() || "Courier",
+                  company: editItemModal.company.trim() || "DHL",
+                  rate: Number(editItemModal.rate) || 0,
+                  gstPct: Number(editItemModal.gstPct) || 0,
+                  stock: Number(editItemModal.stock) || 0,
+                });
                 setEditItemModal(null);
               }}
               className="space-y-3"

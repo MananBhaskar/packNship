@@ -14,8 +14,17 @@ export default function AdminProfilePage() {
   const [address, setAddress] = useState("Toronto, ON, Canada");
   const [saved, setSaved] = useState(false);
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      await fetch("/api/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ storeName, adminName, email, phone, address }),
+      });
+    } catch {
+      // ignore
+    }
     setSaved(true);
     setTimeout(() => setSaved(false), 3000);
   };
