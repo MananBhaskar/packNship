@@ -76,7 +76,9 @@ export default function SalesPage() {
   const applyTaxRate = (regionNameOrCode: string) => {
     const q = regionNameOrCode.trim().toLowerCase();
     if (!q) return;
-    const match = taxTypes.find(
+    const match = taxTypes
+      .filter((t) => t.status === "Active")
+      .find(
       (t) =>
         t.name.toLowerCase() === q ||
         (t.code && t.code.toLowerCase() === q) ||
@@ -297,7 +299,9 @@ export default function SalesPage() {
               onChange={(e) => applyTaxRate(e.target.value)}
               className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
             >
-              {taxTypes.map((t) => (
+              {taxTypes
+                .filter((t) => t.status === "Active")
+                .map((t) => (
                 <option key={t.id} value={t.name}>
                   {t.name} ({t.rateOrPct || "0%"})
                 </option>
@@ -357,7 +361,9 @@ export default function SalesPage() {
                       onChange={(e) => updateRow(idx, { company: e.target.value })}
                       className="w-full rounded-lg border border-[#E4E7F0] bg-white px-2.5 py-2 text-xs outline-none focus:border-[#312E7D]"
                     >
-                      {companies.map((c) => (
+                      {companies
+                        .filter((c) => c.status === "Active")
+                        .map((c) => (
                         <option key={c.id} value={c.name}>
                           {c.name}
                         </option>
@@ -488,7 +494,9 @@ export default function SalesPage() {
                         onChange={(e) => updateRow(idx, { company: e.target.value })}
                         className="w-full rounded-lg border border-[#E4E7F0] px-2 py-1.5 text-xs outline-none focus:border-[#312E7D]"
                       >
-                        {companies.map((c) => (
+                        {companies
+                        .filter((c) => c.status === "Active")
+                        .map((c) => (
                           <option key={c.id} value={c.name}>
                             {c.name}
                           </option>
