@@ -215,7 +215,7 @@ export default function AllSalesReportPage() {
         </div>
 
         <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          <div>
+          <div className="min-w-0">
             <label className="mb-1 block text-[10px] font-bold text-[#646A82] uppercase">
               From Date
             </label>
@@ -224,10 +224,10 @@ export default function AllSalesReportPage() {
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
               title="From Date"
-              className="w-full rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+              className="w-full min-w-0 max-w-full rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
             />
           </div>
-          <div>
+          <div className="min-w-0">
             <label className="mb-1 block text-[10px] font-bold text-[#646A82] uppercase">
               To Date
             </label>
@@ -236,7 +236,7 @@ export default function AllSalesReportPage() {
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
               title="To Date"
-              className="w-full rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
+              className="w-full min-w-0 max-w-full rounded-xl border border-[#E4E7F0] px-3 py-2 text-xs outline-none focus:border-[#312E7D]"
             />
           </div>
           <input
