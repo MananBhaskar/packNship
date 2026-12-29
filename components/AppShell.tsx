@@ -377,15 +377,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="no-print fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="relative z-10 w-64">{sidebarContent}</div>
+      <div
+        className={`no-print fixed inset-0 z-50 flex transition-opacity duration-300 ease-in-out lg:hidden ${
+          mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+          onClick={() => setMobileOpen(false)}
+        />
+        <div
+          className={`relative z-10 w-64 transform transition-transform duration-300 ease-in-out ${
+            mobileOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          {sidebarContent}
         </div>
-      )}
+      </div>
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col scroll-smooth lg:h-screen lg:overflow-y-auto print:h-auto print:overflow-visible">
@@ -436,26 +444,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <ChevronDown className="h-3.5 w-3.5 text-[#646A82]" />
             </button>
 
-            {profileMenuOpen && (
-              <div className="absolute right-0 mt-2 w-48 overflow-hidden rounded-2xl border border-[#E4E7F0] bg-white py-1.5 shadow-xl">
-                <Link
-                  href="/profile"
-                  onClick={() => setProfileMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-[#1E2038] hover:bg-[#F4F6FA]"
-                >
-                  <User className="h-4 w-4 text-[#312E7D]" />
-                  Admin Profile
-                </Link>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-xs font-semibold text-red-600 hover:bg-red-50"
-                >
-                  <LogOut className="h-4 w-4" />
-                  Sign Out
-                </button>
-              </div>
-            )}
+            <div
+              className={`absolute right-0 mt-2 w-48 origin-top-right overflow-hidden rounded-2xl border border-[#E4E7F0] bg-white py-1.5 shadow-xl transition-all duration-200 ease-out ${
+                profileMenuOpen
+                  ? "pointer-events-auto scale-100 opacity-100"
+                  : "pointer-events-none scale-95 opacity-0"
+              }`}
+            >
+              <Link
+                href="/profile"
+                onClick={() => setProfileMenuOpen(false)}
+                className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-[#1E2038] hover:bg-[#F4F6FA]"
+              >
+                <User className="h-4 w-4 text-[#312E7D]" />
+                Admin Profile
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-xs font-semibold text-red-600 hover:bg-red-50"
+              >
+                <LogOut className="h-4 w-4" />
+                Sign Out
+              </button>
+            </div>
           </div>
         </header>
 
