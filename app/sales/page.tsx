@@ -112,7 +112,17 @@ export default function SalesPage() {
           if (catalogItem) {
             updated.company = catalogItem.company;
             updated.rate = catalogItem.rate;
-            updated.gstPct = catalogItem.gstPct;
+          }
+          // Read GST % from Tax Type Master
+          const itemLower = patch.itemName.toLowerCase();
+          const matchedTax = taxTypes.find(
+            (t) =>
+              itemLower.includes(t.name.toLowerCase()) ||
+              (t.code && itemLower.includes(t.code.toLowerCase()))
+          );
+          if (matchedTax && matchedTax.rateOrPct) {
+            const pct = parseFloat(matchedTax.rateOrPct.replace("%", ""));
+            if (!Number.isNaN(pct)) updated.gstPct = pct;
           }
         }
         return updated;
@@ -299,9 +309,7 @@ export default function SalesPage() {
               onChange={(e) => applyTaxRate(e.target.value)}
               className="w-full rounded-xl border border-[#E4E7F0] bg-[#F4F6FA]/60 px-3 py-2 text-sm outline-none focus:border-[#312E7D]"
             >
-              {taxTypes
-                .filter((t) => t.status === "Active")
-                .map((t) => (
+              {taxTypes.map((t) => (
                 <option key={t.id} value={t.name}>
                   {t.name} ({t.rateOrPct || "0%"})
                 </option>

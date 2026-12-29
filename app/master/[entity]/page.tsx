@@ -287,7 +287,6 @@ export default function MasterEntityPage() {
                 <th className="pb-3 pr-4">Category</th>
                 <th className="pb-3 pr-4">Company</th>
                 <th className="pb-3 pr-4 text-right">Rate</th>
-                <th className="pb-3 pr-4 text-right">GST %</th>
                 <th className="pb-3 pr-4 text-right">Stock</th>
                 <th className="pb-3 pl-4 pr-4">Status</th>
                 <th className="pb-3 text-right">Actions</th>
@@ -303,7 +302,6 @@ export default function MasterEntityPage() {
                     <td className="py-3 pr-4 text-[#646A82]">{it.category}</td>
                     <td className="py-3 pr-4 text-[#646A82]">{it.company}</td>
                     <td className="py-3 pr-4 text-right font-bold">${it.rate.toFixed(2)}</td>
-                    <td className="py-3 pr-4 text-right text-[#646A82]">{it.gstPct}%</td>
                     <td className="py-3 pr-4 text-right text-[#646A82]">{it.stock}</td>
                     <td className="py-3 pl-4 pr-4">
                       <button
@@ -414,7 +412,7 @@ export default function MasterEntityPage() {
                     <th className="pb-3 pr-4">Name</th>
                     {entity === "tax-type" && <th className="pb-3 pr-4">Tax / Rate</th>}
                     <th className="pb-3 pr-4">Details</th>
-                    <th className="pb-3 pr-4">Status</th>
+                    {entity !== "tax-type" && <th className="pb-3 pr-4">Status</th>}
                     <th className="pb-3 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -435,48 +433,50 @@ export default function MasterEntityPage() {
                         <td className="py-3 pr-4 text-[#646A82]">
                           {r.details || "—"}
                         </td>
-                        <td className="py-3 pr-4">
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked={r.status === "Active"}
-                            onClick={() => {
-                              const nextStatus = r.status === "Active" ? "Inactive" : "Active";
-                              setter((prev) =>
-                                prev.map((x) =>
-                                  x.id === r.id
-                                    ? {
-                                        ...x,
-                                        status: nextStatus,
-                                      }
-                                    : x
-                                )
-                              );
-                              persistMaster("PATCH", { id: r.id, status: nextStatus });
-                            }}
-                            title="Click to toggle Active / Inactive"
-                            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E4E7F0] bg-white px-2.5 py-1 text-xs font-semibold shadow-2xs transition hover:border-[#312E7D]/40"
-                          >
-                            <span
-                              className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                                r.status === "Active" ? "bg-emerald-500" : "bg-red-500"
-                              }`}
+                        {entity !== "tax-type" && (
+                          <td className="py-3 pr-4">
+                            <button
+                              type="button"
+                              role="switch"
+                              aria-checked={r.status === "Active"}
+                              onClick={() => {
+                                const nextStatus = r.status === "Active" ? "Inactive" : "Active";
+                                setter((prev) =>
+                                  prev.map((x) =>
+                                    x.id === r.id
+                                      ? {
+                                          ...x,
+                                          status: nextStatus,
+                                        }
+                                      : x
+                                  )
+                                );
+                                persistMaster("PATCH", { id: r.id, status: nextStatus });
+                              }}
+                              title="Click to toggle Active / Inactive"
+                              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E4E7F0] bg-white px-2.5 py-1 text-xs font-semibold shadow-2xs transition hover:border-[#312E7D]/40"
                             >
                               <span
-                                className={`inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform ${
-                                  r.status === "Active" ? "translate-x-3.5" : "translate-x-0.5"
+                                className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                                  r.status === "Active" ? "bg-emerald-500" : "bg-red-500"
                                 }`}
-                              />
-                            </span>
-                            <span
-                              className={
-                                r.status === "Active" ? "text-emerald-700" : "text-red-600"
-                              }
-                            >
-                              {r.status}
-                            </span>
-                          </button>
-                        </td>
+                              >
+                                <span
+                                  className={`inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform ${
+                                    r.status === "Active" ? "translate-x-3.5" : "translate-x-0.5"
+                                  }`}
+                                />
+                              </span>
+                              <span
+                                className={
+                                  r.status === "Active" ? "text-emerald-700" : "text-red-600"
+                                }
+                              >
+                                {r.status}
+                              </span>
+                            </button>
+                          </td>
+                        )}
                         <td className="py-3 text-right">
                           <div className="inline-flex items-center gap-1">
                             <button
