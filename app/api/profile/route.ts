@@ -3,28 +3,53 @@ import { prisma } from "@/lib/prisma";
 
 export async function PATCH(req: Request) {
   try {
-    const body = await req.json();
-    const updated = await prisma.storeProfile.upsert({
-      where: { id: "default" },
-      update: {
-        storeName: body.storeName,
-        adminName: body.adminName,
-        email: body.email,
-        phone: body.phone,
-        address: body.address,
-      },
-      create: {
-        id: "default",
-        storeName: body.storeName,
-        adminName: body.adminName,
-        email: body.email,
-        phone: body.phone,
-        address: body.address,
+    const { currentUsername, newUsername, currentPassword, newPassword } =
+      await req.json();
+
+    const lookup = String(currentUsername || "packnship")
+      .trim()
+      .toLowerCase();
+
+    const user = await prisma.user.findUnique({
+      where: { username: lookup },
+    });
+
+    if (!user) {
+      return NextResponse.json({ error: "User not found" }, { status: 404 });
+    }
+
+    if (!currentPassword || user.password !== currentPassword) {
+      return NextResponse.json(
+        { error: "Current password is incorrect" },
+        { status: 401 }
+      );
+    }
+
+    const nextUsername = String(newUsername || user.username)
+      .trim()
+      .toLowerCase();
+    const nextPassword =
+      newPassword && String(newPassword).trim().length > 0
+        ? String(newPassword)
+        : user.password;
+
+    const updated = await prisma.user.update({
+      where: { id: user.id },
+      data: {
+        username: nextUsername,
+        password: nextPassword,
       },
     });
-    return NextResponse.json(updated);
+
+    return NextResponse.json({
+      username: updated.username,
+      role: updated.role,
+    });
   } catch (err) {
-    console.error("Update profile error:", err);
-    return NextResponse.json({ error: "Failed to update profile" }, { status: 500 });
+    console.error("Update credentials error:", err);
+    return NextResponse.json(
+      { error: "Failed to update login credentials" },
+      { status: 500 }
+    );
   }
 }
