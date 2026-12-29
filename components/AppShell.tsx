@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "./AuthProvider";
+import { LoadingScreen } from "./LoadingScreen";
 
 interface NavItem {
   label: string;
@@ -141,18 +142,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [isReady, user, pathname, router]);
 
   if (!mounted || !isReady || signingOut) {
-    return (
-      <div className="flex min-h-dvh flex-col items-center justify-center bg-[#0C0B26] text-white">
-        <img
-          src="/logo-dark.webp"
-          alt="Pack & Ship Courier"
-          className="h-14 w-auto animate-pulse object-contain"
-        />
-        <div className="mt-4 h-1 w-24 overflow-hidden rounded-full bg-white/15">
-          <div className="h-full w-1/2 animate-pulse rounded-full bg-[#FFD21F]" />
-        </div>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (pathname === "/login") {
