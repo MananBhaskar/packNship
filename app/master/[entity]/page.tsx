@@ -474,14 +474,16 @@ export default function MasterEntityPage() {
                         {entity === "expenses-head" && (
                           <td className="py-3 pr-4 whitespace-nowrap text-right font-bold text-red-600">
                             -$
-                            {transactions
-                              .filter(
-                                (t) =>
-                                  t.type === "Expenses" &&
-                                  t.partyOrHead.toLowerCase() === r.name.toLowerCase()
-                              )
-                              .reduce((sum, t) => sum + t.amount, 0)
-                              .toFixed(2)}
+                            {(
+                              (Number(r.rateOrPct) || 0) +
+                              transactions
+                                .filter(
+                                  (t) =>
+                                    t.type === "Expenses" &&
+                                    t.partyOrHead.toLowerCase() === r.name.toLowerCase()
+                                )
+                                .reduce((sum, t) => sum + t.amount, 0)
+                            ).toFixed(2)}
                           </td>
                         )}
                         {entity !== "tax-type" && entity !== "expenses-head" && (
