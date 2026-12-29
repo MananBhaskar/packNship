@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   title: "Pack & Ship Admin Portal",
   description: "Pack & Ship Admin Portal — POS, Master Data, Reports & Transactions",
   icons: {
-    icon: "/logo-light.webp",
-    apple: "/logo-light.webp",
+    icon: "/logo-dark.webp",
+    apple: "/logo-dark.webp",
   },
 };
 
