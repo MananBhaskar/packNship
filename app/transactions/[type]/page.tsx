@@ -116,8 +116,8 @@ export default function TransactionsPage() {
                     {t.paymentMode}
                   </span>
                 </td>
-                <td className="py-3 pr-4 text-right font-bold text-[#1E2038]">
-                  ${t.amount.toFixed(2)}
+                <td className="py-3 pr-4 text-right font-bold text-red-600">
+                  -${t.amount.toFixed(2)}
                 </td>
                 <td className="py-3 text-right">
                   <div className="inline-flex items-center gap-1">
@@ -164,8 +164,8 @@ export default function TransactionsPage() {
             <span className="text-xs font-semibold text-[#646A82] uppercase">
               Total Amount:{" "}
             </span>
-            <span className="font-display text-lg font-extrabold text-[#312E7D]">
-              ${filtered.reduce((sum, t) => sum + t.amount, 0).toFixed(2)}
+            <span className="font-display text-lg font-extrabold text-red-600">
+              -${filtered.reduce((sum, t) => sum + t.amount, 0).toFixed(2)}
             </span>
           </div>
         </div>

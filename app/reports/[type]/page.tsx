@@ -339,8 +339,8 @@ export default function ReportsPage() {
               </td>
               <td className={cellPy}>{t.type}</td>
               <td className={cellPy}>{t.partyOrHead}</td>
-              <td className={`${cellPy} text-right font-bold text-[#1E2038]`}>
-                ${t.amount.toFixed(2)}
+              <td className={`${cellPy} text-right font-bold text-red-600`}>
+                -${t.amount.toFixed(2)}
               </td>
             </tr>
           ))}
