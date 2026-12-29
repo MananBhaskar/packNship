@@ -214,7 +214,7 @@ export default function AllSalesReportPage() {
           <h2 className="font-display text-base font-bold text-[#1E2038]">Filter Sales</h2>
         </div>
 
-        <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+        <div className="mb-5 grid grid-cols-2 items-end gap-3 sm:grid-cols-4 lg:grid-cols-8">
           <div className="min-w-0">
             <label className="mb-1 block text-[10px] font-bold text-[#646A82] uppercase">
               From Date

@@ -663,7 +663,7 @@ export default function SalesPage() {
           </Link>
         </div>
 
-        <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        <div className="mb-5 grid grid-cols-2 items-end gap-3 sm:grid-cols-4 lg:grid-cols-7">
           <div className="min-w-0">
             <label className="mb-1 block text-[10px] font-bold text-[#646A82] uppercase">
               From Date
