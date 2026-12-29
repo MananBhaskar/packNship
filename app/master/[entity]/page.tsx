@@ -23,6 +23,7 @@ export default function MasterEntityPage() {
 
   const {
     sales,
+    transactions,
     companies,
     setCompanies,
     customers,
@@ -444,7 +445,12 @@ export default function MasterEntityPage() {
                     <th className="pb-3 pr-4">Name</th>
                     {entity === "tax-type" && <th className="pb-3 pr-4">Tax / Rate</th>}
                     <th className="pb-3 pr-4">Details</th>
-                    {entity !== "tax-type" && <th className="pb-3 pr-4">Status</th>}
+                    {entity === "expenses-head" && (
+                      <th className="pb-3 pr-4 text-right">Amount Paid</th>
+                    )}
+                    {entity !== "tax-type" && entity !== "expenses-head" && (
+                      <th className="pb-3 pr-4">Status</th>
+                    )}
                     <th className="pb-3 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -465,7 +471,20 @@ export default function MasterEntityPage() {
                         <td className="py-3 pr-4 text-[#646A82]">
                           {r.details || "—"}
                         </td>
-                        {entity !== "tax-type" && (
+                        {entity === "expenses-head" && (
+                          <td className="py-3 pr-4 whitespace-nowrap text-right font-bold text-red-600">
+                            -$
+                            {transactions
+                              .filter(
+                                (t) =>
+                                  t.type === "Expenses" &&
+                                  t.partyOrHead.toLowerCase() === r.name.toLowerCase()
+                              )
+                              .reduce((sum, t) => sum + t.amount, 0)
+                              .toFixed(2)}
+                          </td>
+                        )}
+                        {entity !== "tax-type" && entity !== "expenses-head" && (
                           <td className="py-3 pr-4">
                             <button
                               type="button"
