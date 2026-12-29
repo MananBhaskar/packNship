@@ -45,6 +45,7 @@ export interface MasterItem {
   rate: number;
   gstPct: number;
   stock: number;
+  status?: "Active" | "Inactive";
 }
 
 export interface MasterCustomer {

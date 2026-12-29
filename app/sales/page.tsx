@@ -347,7 +347,9 @@ export default function SalesPage() {
                       required
                     >
                       <option value="">Select item...</option>
-                      {items.map((it) => (
+                      {items
+                        .filter((it) => it.status !== "Inactive")
+                        .map((it) => (
                         <option key={it.id} value={it.name}>
                           {it.name}
                         </option>
@@ -481,7 +483,9 @@ export default function SalesPage() {
                         required
                       >
                         <option value="">Select item...</option>
-                        {items.map((it) => (
+                        {items
+                        .filter((it) => it.status !== "Inactive")
+                        .map((it) => (
                           <option key={it.id} value={it.name}>
                             {it.name}
                           </option>

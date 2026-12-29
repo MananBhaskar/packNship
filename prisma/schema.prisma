@@ -84,6 +84,7 @@ model Item {
   rate     Float  @default(0)
   gstPct   Float  @default(13)
   stock    Int    @default(100)
+  status   String @default("Active")
 }
 
 model Sale {

@@ -289,6 +289,7 @@ export default function MasterEntityPage() {
                 <th className="pb-3 pr-4 text-right">Rate</th>
                 <th className="pb-3 pr-4 text-right">GST %</th>
                 <th className="pb-3 pr-4 text-right">Stock</th>
+                <th className="pb-3 pr-4">Status</th>
                 <th className="pb-3 text-right">Actions</th>
               </tr>
             </thead>
@@ -304,6 +305,44 @@ export default function MasterEntityPage() {
                     <td className="py-3 pr-4 text-right font-bold">${it.rate.toFixed(2)}</td>
                     <td className="py-3 pr-4 text-right text-[#646A82]">{it.gstPct}%</td>
                     <td className="py-3 pr-4 text-right text-[#646A82]">{it.stock}</td>
+                    <td className="py-3 pr-4">
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={it.status !== "Inactive"}
+                        onClick={() => {
+                          const nextStatus =
+                            it.status === "Inactive" ? "Active" : "Inactive";
+                          setItems((prev) =>
+                            prev.map((x) =>
+                              x.id === it.id ? { ...x, status: nextStatus } : x
+                            )
+                          );
+                          persistMaster("PATCH", { id: it.id, status: nextStatus });
+                        }}
+                        title="Click to toggle Active / Inactive"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E4E7F0] bg-white px-2 py-0.5 text-[11px] font-semibold shadow-2xs transition hover:border-[#312E7D]/40"
+                      >
+                        <span
+                          className={`relative inline-flex h-3.5 w-6 shrink-0 items-center rounded-full transition-colors ${
+                            it.status !== "Inactive" ? "bg-emerald-500" : "bg-red-500"
+                          }`}
+                        >
+                          <span
+                            className={`inline-block h-2.5 w-2.5 transform rounded-full bg-white shadow transition-transform ${
+                              it.status !== "Inactive" ? "translate-x-3" : "translate-x-0.5"
+                            }`}
+                          />
+                        </span>
+                        <span
+                          className={
+                            it.status !== "Inactive" ? "text-emerald-700" : "text-red-600"
+                          }
+                        >
+                          {it.status === "Inactive" ? "Inactive" : "Active"}
+                        </span>
+                      </button>
+                    </td>
                     <td className="py-3 text-right">
                       <div className="inline-flex items-center gap-1">
                         <button
