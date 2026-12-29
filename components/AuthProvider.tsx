@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { AlertCircle, CheckCircle2, X } from "lucide-react";
 import {
   INITIAL_CATEGORIES,
   INITIAL_COMPANIES,
@@ -231,13 +232,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       {children}
       {toast && (
         <div
-          className={`no-print fixed bottom-5 right-5 z-50 rounded-2xl px-4 py-3 text-xs font-bold shadow-xl transition-all ${
+          className={`no-print animate-fade-in-up fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-3 rounded-2xl border bg-white/95 px-4 py-3 text-xs font-semibold text-[#1E2038] shadow-2xl backdrop-blur-md ${
             toast.type === "error"
-              ? "bg-red-600 text-white"
-              : "bg-[#16153F] text-[#FFD21F] ring-1 ring-white/15"
+              ? "border-red-200 border-l-4 border-l-red-500"
+              : "border-[#E4E7F0] border-l-4 border-l-emerald-500"
           }`}
         >
-          {toast.message}
+          {toast.type === "error" ? (
+            <AlertCircle className="h-4 w-4 shrink-0 text-red-500" />
+          ) : (
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+          )}
+          <span className="flex-1">{toast.message}</span>
+          <button
+            type="button"
+            onClick={() => setToast(null)}
+            className="rounded-full p-1 text-[#646A82] hover:bg-[#F4F6FA] hover:text-[#1E2038]"
+            aria-label="Dismiss notification"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
         </div>
       )}
     </AuthContext.Provider>
