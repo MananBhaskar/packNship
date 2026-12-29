@@ -368,26 +368,28 @@ export default function ReportsPage() {
 
       {/* On-Screen Date Filter & Table */}
       <div className="no-print space-y-4 rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#312E7D]">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#312E7D] shrink-0">
             <Search className="h-4 w-4" />
             Filter by Date:
           </div>
-          <input
-            type="date"
-            value={fromDate}
-            onChange={(e) => setFromDate(e.target.value)}
-            title="From Date"
-            className="rounded-xl border border-[#E4E7F0] px-3 py-1.5 text-xs outline-none focus:border-[#312E7D]"
-          />
-          <span className="text-xs text-[#646A82]">to</span>
-          <input
-            type="date"
-            value={toDate}
-            onChange={(e) => setToDate(e.target.value)}
-            title="To Date"
-            className="rounded-xl border border-[#E4E7F0] px-3 py-1.5 text-xs outline-none focus:border-[#312E7D]"
-          />
+          <div className="flex flex-1 items-center gap-2">
+            <input
+              type="date"
+              value={fromDate}
+              onChange={(e) => setFromDate(e.target.value)}
+              title="From Date"
+              className="w-full min-w-0 flex-1 rounded-xl border border-[#E4E7F0] px-2.5 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+            />
+            <span className="shrink-0 text-xs text-[#646A82]">to</span>
+            <input
+              type="date"
+              value={toDate}
+              onChange={(e) => setToDate(e.target.value)}
+              title="To Date"
+              className="w-full min-w-0 flex-1 rounded-xl border border-[#E4E7F0] px-2.5 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+            />
+          </div>
         </div>
 
         <div className="overflow-x-auto">{renderTable(false)}</div>

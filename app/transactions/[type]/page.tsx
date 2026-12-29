@@ -76,23 +76,25 @@ export default function TransactionsPage() {
       </div>
 
       <div className="overflow-x-auto rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs">
-        <div className="mb-4 flex flex-wrap items-center gap-3">
-          <span className="text-xs font-bold text-[#312E7D]">Filter by Date:</span>
-          <input
-            type="date"
-            value={fromDate}
-            onChange={(e) => setFromDate(e.target.value)}
-            title="From Date"
-            className="rounded-xl border border-[#E4E7F0] px-3 py-1.5 text-xs outline-none focus:border-[#312E7D]"
-          />
-          <span className="text-xs text-[#646A82]">to</span>
-          <input
-            type="date"
-            value={toDate}
-            onChange={(e) => setToDate(e.target.value)}
-            title="To Date"
-            className="rounded-xl border border-[#E4E7F0] px-3 py-1.5 text-xs outline-none focus:border-[#312E7D]"
-          />
+        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+          <span className="shrink-0 text-xs font-bold text-[#312E7D]">Filter by Date:</span>
+          <div className="flex flex-1 items-center gap-2">
+            <input
+              type="date"
+              value={fromDate}
+              onChange={(e) => setFromDate(e.target.value)}
+              title="From Date"
+              className="w-full min-w-0 flex-1 rounded-xl border border-[#E4E7F0] px-2.5 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+            />
+            <span className="shrink-0 text-xs text-[#646A82]">to</span>
+            <input
+              type="date"
+              value={toDate}
+              onChange={(e) => setToDate(e.target.value)}
+              title="To Date"
+              className="w-full min-w-0 flex-1 rounded-xl border border-[#E4E7F0] px-2.5 py-1.5 text-xs outline-none focus:border-[#312E7D]"
+            />
+          </div>
         </div>
         <table className="w-full text-left text-sm">
           <thead>
