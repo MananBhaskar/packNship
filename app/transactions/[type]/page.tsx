@@ -150,6 +150,25 @@ export default function TransactionsPage() {
             )}
           </tbody>
         </table>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F4F6FA] px-5 py-3.5 text-sm">
+          <div>
+            <span className="text-xs font-semibold text-[#646A82] uppercase">
+              Total {txType} Count:{" "}
+            </span>
+            <span className="font-display text-base font-extrabold text-[#1E2038]">
+              {filtered.length}
+            </span>
+          </div>
+          <div>
+            <span className="text-xs font-semibold text-[#646A82] uppercase">
+              Total Amount:{" "}
+            </span>
+            <span className="font-display text-lg font-extrabold text-[#312E7D]">
+              ${filtered.reduce((sum, t) => sum + t.amount, 0).toFixed(2)}
+            </span>
+          </div>
+        </div>
       </div>
       {/* Add Voucher Modal */}
       {addOpen && (
