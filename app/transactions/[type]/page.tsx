@@ -75,7 +75,7 @@ export default function TransactionsPage() {
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs">
+      <div className="rounded-[24px] border border-[#E4E7F0] bg-white p-5 shadow-xs">
         <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
           <span className="shrink-0 text-xs font-bold text-[#312E7D]">Filter by Date:</span>
           <div className="flex flex-1 items-center gap-2">
@@ -96,7 +96,8 @@ export default function TransactionsPage() {
             />
           </div>
         </div>
-        <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-[#E4E7F0] text-xs font-bold text-[#646A82] uppercase">
               <th className="pb-3 pr-4">Voucher No</th>
@@ -118,7 +119,7 @@ export default function TransactionsPage() {
                     {t.paymentMode}
                   </span>
                 </td>
-                <td className="py-3 pr-4 text-right font-bold text-red-600">
+                <td className="py-3 pr-4 whitespace-nowrap text-right font-bold text-red-600">
                   -${t.amount.toFixed(2)}
                 </td>
                 <td className="py-3 text-right">
@@ -152,6 +153,7 @@ export default function TransactionsPage() {
             )}
           </tbody>
         </table>
+        </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F4F6FA] px-5 py-3.5 text-sm">
           <div>

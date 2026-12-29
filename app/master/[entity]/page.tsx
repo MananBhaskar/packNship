@@ -420,7 +420,7 @@ export default function MasterEntityPage() {
                           >
                             <span
                               className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
-                                r.status === "Active" ? "bg-[#2287C8]" : "bg-slate-300"
+                                r.status === "Active" ? "bg-emerald-500" : "bg-red-500"
                               }`}
                             >
                               <span
@@ -431,7 +431,7 @@ export default function MasterEntityPage() {
                             </span>
                             <span
                               className={
-                                r.status === "Active" ? "text-[#1E2038]" : "text-[#646A82]"
+                                r.status === "Active" ? "text-emerald-700" : "text-red-600"
                               }
                             >
                               {r.status}
