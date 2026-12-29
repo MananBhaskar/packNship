@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  role      String   @default("Store Admin")
+  createdAt DateTime @default(now())
+}
+
+model StoreProfile {
+  id        String   @id @default("default")
+  storeName String   @default("Pack & Ship Courier Inc")
+  adminName String   @default("Store Administrator")
+  email     String   @default("admin@packnship.ca")
+  phone     String   @default("416-555-0100")
+  address   String   @default("Toronto, ON, Canada")
+  updatedAt DateTime @updatedAt
+}
+
+model Company {
+  id      String  @id @default(cuid())
+  code    String?
+  name    String
+  details String?
+  status  String  @default("Active")
+}
+
+model ExpenseHead {
+  id      String  @id @default(cuid())
+  code    String?
+  name    String
+  details String?
+  status  String  @default("Active")
+}
+
+model ItemCategory {
+  id      String  @id @default(cuid())
+  code    String?
+  name    String
+  details String?
+  status  String  @default("Active")
+}
+
+model Supplier {
+  id      String  @id @default(cuid())
+  code    String?
+  name    String
+  details String?
+  status  String  @default("Active")
+}
+
+model TaxType {
+  id        String  @id @default(cuid())
+  code      String?
+  name      String
+  rateOrPct String?
+  details   String?
+  status    String  @default("Active")
+}
+
+model Customer {
+  id      String @id @default(cuid())
+  name    String
+  mobile  String @default("—")
+  email   String @default("—")
+  city    String @default("Toronto")
+  balance Float  @default(0)
+}
+
+model Item {
+  id       String @id @default(cuid())
+  code     String
+  name     String
+  category String
+  company  String
+  rate     Float  @default(0)
+  gstPct   Float  @default(13)
+  stock    Int    @default(100)
+}
+
+model Sale {
+  id            String         @id @default(cuid())
+  invoiceNo     String         @unique
+  date          String
+  mobile        String         @default("")
+  customerName  String
+  email         String         @default("")
+  paymentMode   String
+  receiver      String         @default("")
+  totalQuantity Int
+  subTotal      Float
+  taxTotal      Float
+  total         Float
+  createdAt     DateTime       @default(now())
+  items         SaleLineItem[]
+}
+
+model SaleLineItem {
+  id             String @id @default(cuid())
+  saleId         String
+  sale           Sale   @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  itemName       String
+  company        String
+  tag            String @default("")
+  trackingNumber String @default("")
+  quantity       Int
+  rate           Float
+  discountPct    Float  @default(0)
+  gstPct         Float  @default(13)
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  voucherNo   String   @unique
+  date        String
+  type        String
+  partyOrHead String
+  paymentMode String
+  amount      Float
+  notes       String   @default("")
+  createdAt   DateTime @default(now())
+}

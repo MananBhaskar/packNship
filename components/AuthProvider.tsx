@@ -45,6 +45,7 @@ interface AuthContextType {
   addTransaction: (tx: TransactionRecord) => void;
   updateTransaction: (tx: TransactionRecord) => void;
   deleteTransaction: (id: string) => void;
+  refreshFromDb: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -63,16 +64,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [taxTypes, setTaxTypes] = useState<MasterSimple[]>(INITIAL_TAX_TYPES);
   const [transactions, setTransactions] = useState<TransactionRecord[]>(INITIAL_TRANSACTIONS);
 
+  const refreshFromDb = async () => {
+    try {
+      const res = await fetch("/api/bootstrap");
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.sales)) setSales(data.sales);
+      if (Array.isArray(data.companies)) setCompanies(data.companies);
+      if (Array.isArray(data.customers)) setCustomers(data.customers);
+      if (Array.isArray(data.items)) setItems(data.items);
+      if (Array.isArray(data.expenseHeads)) setExpenseHeads(data.expenseHeads);
+      if (Array.isArray(data.categories)) setCategories(data.categories);
+      if (Array.isArray(data.suppliers)) setSuppliers(data.suppliers);
+      if (Array.isArray(data.taxTypes)) setTaxTypes(data.taxTypes);
+      if (Array.isArray(data.transactions)) setTransactions(data.transactions);
+    } catch {
+      // Fallback to initial state if offline
+    }
+  };
+
   useEffect(() => {
     const saved = typeof window !== "undefined" ? localStorage.getItem("packnship_user") : null;
     if (saved) setUser(saved);
-    setIsReady(true);
+    refreshFromDb().finally(() => setIsReady(true));
   }, []);
 
   const login = (username: string, password: string) => {
-    if (username.trim().toLowerCase() === "packnship" && password === "packnship") {
+    const u = username.trim().toLowerCase();
+    if (u === "packnship" && password === "packnship") {
       setUser("packnship");
       localStorage.setItem("packnship_user", "packnship");
+      fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: u, password }),
+      }).catch(() => {});
+      refreshFromDb();
       return true;
     }
     return false;
@@ -84,53 +111,53 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const addSale = (sale: SaleRecord) => {
-    setSales((prev) => {
-      const nextSales = [sale, ...prev];
-      const totalShipmentsForCustomer = nextSales
-        .filter((s) => s.customerName.toLowerCase() === sale.customerName.toLowerCase())
-        .reduce((sum, s) => sum + s.totalQuantity, 0);
-
-      if (totalShipmentsForCustomer > 5) {
-        setCustomers((prevCust) => {
-          const exists = prevCust.some(
-            (c) => c.name.toLowerCase() === sale.customerName.toLowerCase()
-          );
-          if (exists) return prevCust;
-          return [
-            {
-              id: Math.random().toString(36).slice(2, 9),
-              name: sale.customerName,
-              mobile: sale.mobile || "—",
-              email: sale.email || "—",
-              city: "—",
-              balance: sale.paymentMode === "Store Account" ? sale.total : 0,
-            },
-            ...prevCust,
-          ];
-        });
-      }
-      return nextSales;
-    });
+    setSales((prev) => [sale, ...prev]);
+    fetch("/api/sales", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(sale),
+    })
+      .then(() => refreshFromDb())
+      .catch(() => {});
   };
 
   const updateSale = (sale: SaleRecord) => {
     setSales((prev) => prev.map((s) => (s.id === sale.id ? sale : s)));
+    fetch(`/api/sales/${sale.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(sale),
+    }).catch(() => {});
   };
 
   const deleteSale = (id: string) => {
     setSales((prev) => prev.filter((s) => s.id !== id));
+    fetch(`/api/sales/${id}`, { method: "DELETE" }).catch(() => {});
   };
 
   const addTransaction = (tx: TransactionRecord) => {
     setTransactions((prev) => [tx, ...prev]);
+    fetch("/api/transactions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(tx),
+    })
+      .then(() => refreshFromDb())
+      .catch(() => {});
   };
 
   const updateTransaction = (tx: TransactionRecord) => {
     setTransactions((prev) => prev.map((t) => (t.id === tx.id ? tx : t)));
+    fetch(`/api/transactions/${tx.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(tx),
+    }).catch(() => {});
   };
 
   const deleteTransaction = (id: string) => {
     setTransactions((prev) => prev.filter((t) => t.id !== id));
+    fetch(`/api/transactions/${id}`, { method: "DELETE" }).catch(() => {});
   };
 
   return (
@@ -162,6 +189,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         addTransaction,
         updateTransaction,
         deleteTransaction,
+        refreshFromDb,
       }}
     >
       {children}
