@@ -276,6 +276,22 @@ export default function MasterEntityPage() {
                     </tr>
                   );
                 })}
+              {customers.filter((c) => c.name.toLowerCase().includes(q) || c.mobile.includes(q))
+                .length === 0 && (
+                <tr>
+                  <td colSpan={7} className="py-8 text-center text-sm text-[#646A82]">
+                    No customers found.
+                  </td>
+                </tr>
+              )}
+              {items.filter((i) => i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q))
+                .length === 0 && (
+                <tr>
+                  <td colSpan={8} className="py-8 text-center text-sm text-[#646A82]">
+                    No items found.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         ) : entity === "items" ? (
@@ -379,6 +395,22 @@ export default function MasterEntityPage() {
                     </td>
                   </tr>
                 ))}
+              {customers.filter((c) => c.name.toLowerCase().includes(q) || c.mobile.includes(q))
+                .length === 0 && (
+                <tr>
+                  <td colSpan={7} className="py-8 text-center text-sm text-[#646A82]">
+                    No customers found.
+                  </td>
+                </tr>
+              )}
+              {items.filter((i) => i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q))
+                .length === 0 && (
+                <tr>
+                  <td colSpan={8} className="py-8 text-center text-sm text-[#646A82]">
+                    No items found.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         ) : (
@@ -512,7 +544,23 @@ export default function MasterEntityPage() {
                         </td>
                       </tr>
                     ))}
-                </tbody>
+                  {customers.filter((c) => c.name.toLowerCase().includes(q) || c.mobile.includes(q))
+                .length === 0 && (
+                <tr>
+                  <td colSpan={7} className="py-8 text-center text-sm text-[#646A82]">
+                    No customers found.
+                  </td>
+                </tr>
+              )}
+              {items.filter((i) => i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q))
+                .length === 0 && (
+                <tr>
+                  <td colSpan={8} className="py-8 text-center text-sm text-[#646A82]">
+                    No items found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
               </table>
             );
           })()

@@ -243,6 +243,13 @@ export default function DashboardPage() {
                     </td>
                   </tr>
                 ))}
+                {filteredSales.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="py-8 text-center text-xs text-[#646A82]">
+                      No sales recorded in this period.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
