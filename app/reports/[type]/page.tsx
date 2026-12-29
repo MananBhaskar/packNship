@@ -142,6 +142,13 @@ export default function ReportsPage() {
                 </td>
               </tr>
             ))}
+            {paymentMap.size === 0 && (
+              <tr>
+                <td colSpan={3} className="py-8 text-center text-sm text-[#646A82]">
+                  No payment records found for this date range.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       );
@@ -167,6 +174,13 @@ export default function ReportsPage() {
                 </td>
               </tr>
             ))}
+            {itemMap.size === 0 && (
+              <tr>
+                <td colSpan={3} className="py-8 text-center text-sm text-[#646A82]">
+                  No item sales found for this date range.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       );
@@ -204,6 +218,13 @@ export default function ReportsPage() {
                 </tr>
               ))
             )}
+              {filteredSales.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-8 text-center text-sm text-[#646A82]">
+                    No sale item details found for this date range.
+                  </td>
+                </tr>
+              )}
           </tbody>
         </table>
       );
@@ -237,6 +258,13 @@ export default function ReportsPage() {
                 <td className={`${cellPy} text-right font-bold`}>${s.total.toFixed(2)}</td>
               </tr>
             ))}
+              {filteredSales.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-8 text-center text-sm text-[#646A82]">
+                    No tax records found for this date range.
+                  </td>
+                </tr>
+              )}
           </tbody>
         </table>
       );
@@ -344,6 +372,13 @@ export default function ReportsPage() {
               </td>
             </tr>
           ))}
+            {filteredSales.length === 0 && filteredTransactions.length === 0 && (
+              <tr>
+                <td colSpan={5} className="py-8 text-center text-sm text-[#646A82]">
+                  No ledger entries found for this date range.
+                </td>
+              </tr>
+            )}
         </tbody>
       </table>
     );
