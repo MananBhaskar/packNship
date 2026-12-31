@@ -822,7 +822,7 @@ export default function SalesPage() {
               </div>
             </div>
 
-            <div className="space-y-4 text-xs text-[#1E2038]">
+            <div className="space-y-4 text-xs text-[#1E2038] print:pt-12">
               <header>
                 <div className="flex items-start justify-between">
                   <div>
