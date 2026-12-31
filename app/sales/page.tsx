@@ -822,51 +822,85 @@ export default function SalesPage() {
               </div>
             </div>
 
-            <div className="space-y-4 text-sm">
-              <div className="flex justify-between">
-                <div>
-                  <div className="font-display text-lg font-extrabold text-[#312E7D]">
-                    PACK &amp; SHIP COURIER INC
+            <div className="space-y-4 text-xs text-[#1E2038]">
+              <header>
+                <div className="flex items-start justify-between">
+                  <div>
+                    <div className="inline-flex flex-col items-center rounded-sm bg-[#FFD21F] px-3 py-2">
+                      <img
+                        src="/logo-light.webp"
+                        alt="Pack & Ship Courier"
+                        className="h-9 w-auto object-contain"
+                      />
+                      <div className="mt-1 font-display text-[10px] font-extrabold tracking-tight text-[#16153F] uppercase leading-none">
+                        Pack &amp; Ship Courier
+                      </div>
+                    </div>
+                    <div className="mt-2 text-[11px] font-bold text-[#16153F]">
+                      Pack &amp; Ship Courier Inc.
+                    </div>
                   </div>
-                  <div className="text-xs text-[#646A82]">Tax Invoice / POS Receipt</div>
+                  <div className="text-right">
+                    <div className="font-display text-2xl font-extrabold tracking-wide text-[#16153F] uppercase">
+                      Tax Invoice
+                    </div>
+                    <div className="mt-8 text-[10px] text-[#646A82]">{printSale.invoiceNo}</div>
+                  </div>
                 </div>
-                <div className="text-right text-xs">
-                  <div className="font-bold">{printSale.invoiceNo}</div>
-                  <div>Date: {printSale.date}</div>
-                  <div>Payment: {printSale.paymentMode}</div>
-                </div>
-              </div>
 
-              <div className="rounded-xl bg-[#F4F6FA] p-3 text-xs">
+                <div className="mt-2 h-[2.5px] w-full bg-[#FFD21F]" />
+
+                <div className="mt-3 grid grid-cols-3 gap-4 text-[10px]">
+                  <div>
+                    <div className="text-[9px] font-bold text-[#646A82] uppercase">Date</div>
+                    <div className="mt-0.5 font-medium">{printSale.date}</div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] font-bold text-[#646A82] uppercase">Payment Mode</div>
+                    <div className="mt-0.5 font-medium">{printSale.paymentMode}</div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] font-bold text-[#646A82] uppercase">Status</div>
+                    <div className="mt-0.5 font-medium">
+                      {printSale.paymentMode === "Store Account" ? "Outstanding" : "Paid"}
+                    </div>
+                  </div>
+                </div>
+              </header>
+
+              <div className="bg-[#F4F6FA] px-4 py-3 text-[11px]">
                 <div>
-                  <span className="font-bold">Customer:</span> {printSale.customerName} (
-                  {printSale.mobile})
+                  <span className="font-bold text-[#16153F]">Customer:</span>{" "}
+                  {printSale.customerName} {printSale.mobile ? `(${printSale.mobile})` : ""}
                 </div>
                 {printSale.receiver && (
-                  <div>
-                    <span className="font-bold">Receiver:</span> {printSale.receiver}
+                  <div className="mt-0.5">
+                    <span className="font-bold text-[#16153F]">Receiver:</span>{" "}
+                    {printSale.receiver}
                   </div>
                 )}
               </div>
 
-              <table className="w-full text-left text-xs">
+              <table className="w-full border-collapse text-left text-[10.5px]">
                 <thead>
-                  <tr className="border-b border-[#E4E7F0] text-[#646A82] uppercase">
-                    <th className="py-2">Item</th>
-                    <th className="py-2">Tracking</th>
-                    <th className="py-2 text-right">Qty</th>
-                    <th className="py-2 text-right">Rate</th>
-                    <th className="py-2 text-right">Amount</th>
+                  <tr className="bg-[#16153F] text-white">
+                    <th className="py-2 px-2.5">Item</th>
+                    <th className="py-2 px-2.5">Tracking</th>
+                    <th className="py-2 px-2.5 text-right">Qty</th>
+                    <th className="py-2 px-2.5 text-right">Rate</th>
+                    <th className="py-2 px-2.5 text-right">Amount</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E4E7F0]">
                   {printSale.items.map((it) => (
                     <tr key={it.id}>
-                      <td className="py-2 font-medium">{it.itemName}</td>
-                      <td className="py-2 font-mono">{it.trackingNumber || "—"}</td>
-                      <td className="py-2 text-right">{it.quantity}</td>
-                      <td className="py-2 text-right">${it.rate.toFixed(2)}</td>
-                      <td className="py-2 text-right">
+                      <td className="py-2 px-2.5 font-medium">{it.itemName}</td>
+                      <td className="py-2 px-2.5 font-mono text-[#646A82]">
+                        {it.trackingNumber || "—"}
+                      </td>
+                      <td className="py-2 px-2.5 text-right">{it.quantity}</td>
+                      <td className="py-2 px-2.5 text-right">${it.rate.toFixed(2)}</td>
+                      <td className="py-2 px-2.5 text-right font-semibold">
                         ${(it.quantity * it.rate * (1 - it.discountPct / 100)).toFixed(2)}
                       </td>
                     </tr>
@@ -874,15 +908,35 @@ export default function SalesPage() {
                 </tbody>
               </table>
 
-              <div className="flex justify-end border-t border-[#E4E7F0] pt-3 text-right text-xs">
-                <div className="space-y-1">
-                  <div>Sub Total: ${printSale.subTotal.toFixed(2)}</div>
-                  <div>Tax (HST/GST): ${printSale.taxTotal.toFixed(2)}</div>
-                  <div className="font-display text-base font-extrabold text-[#312E7D]">
-                    Total: ${printSale.total.toFixed(2)}
-                  </div>
-                </div>
+              <div className="border-t border-[#E4E7F0] pt-3">
+                <table className="w-full text-[11px]">
+                  <tbody className="divide-y divide-[#E4E7F0]">
+                    <tr>
+                      <td className="py-1.5 text-[#646A82]">Sub Total</td>
+                      <td className="py-1.5 text-right font-medium">
+                        ${printSale.subTotal.toFixed(2)}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="py-1.5 text-[#646A82]">GST / HST</td>
+                      <td className="py-1.5 text-right font-medium">
+                        ${printSale.taxTotal.toFixed(2)}
+                      </td>
+                    </tr>
+                    <tr className="font-bold text-[#16153F]">
+                      <td className="py-2 text-sm">Total</td>
+                      <td className="py-2 text-right text-sm">
+                        ${printSale.total.toFixed(2)}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
+
+              <footer className="border-t border-[#E4E7F0] pt-2 flex justify-between text-[9px] text-[#646A82]">
+                <span>PACK &amp; SHIP COURIER INC. / Tax Invoice</span>
+                <span>1</span>
+              </footer>
             </div>
           </div>
         </div>
