@@ -26,7 +26,7 @@ export default function SalesPage() {
 
   // Entry form state
   const [date, setDate] = useState(() =>
-    new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" })
+    new Date().toLocaleDateString("en-CA", { timeZone: "America/Edmonton" })
   );
   const [mobile, setMobile] = useState("");
   const [customerName, setCustomerName] = useState("");
@@ -160,7 +160,7 @@ export default function SalesPage() {
   };
 
   const handleReset = () => {
-    setDate(new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" }));
+    setDate(new Date().toLocaleDateString("en-CA", { timeZone: "America/Edmonton" }));
     setMobile("");
     setCustomerName("");
     setEmail("");

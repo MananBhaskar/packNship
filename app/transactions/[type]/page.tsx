@@ -20,7 +20,7 @@ export default function TransactionsPage() {
   const { transactions, addTransaction, updateTransaction, deleteTransaction } = useApp();
 
   const [date, setDate] = useState(() =>
-    new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" })
+    new Date().toLocaleDateString("en-CA", { timeZone: "America/Edmonton" })
   );
   const [partyOrHead, setPartyOrHead] = useState("");
   const [paymentMode, setPaymentMode] = useState<PaymentMode>("Cash");
