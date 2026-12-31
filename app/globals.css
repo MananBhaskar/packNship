@@ -80,6 +80,52 @@ input[type="date"] {
   animation: flyAcross 5s ease-in-out infinite;
 }
 
+@keyframes orbitPlane1 {
+  0% {
+    transform: translate(0px, 0px) rotate(12deg);
+  }
+  50% {
+    transform: translate(90px, -45px) rotate(24deg);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(12deg);
+  }
+}
+
+@keyframes orbitPlane2 {
+  0% {
+    transform: translate(0px, 0px) rotate(-18deg);
+  }
+  50% {
+    transform: translate(-80px, -35px) rotate(-30deg);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(-18deg);
+  }
+}
+
+@keyframes orbitPlane3 {
+  0% {
+    transform: translate(0px, 0px) rotate(35deg);
+  }
+  50% {
+    transform: translate(65px, 45px) rotate(48deg);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(35deg);
+  }
+}
+
+.animate-plane-1 {
+  animation: orbitPlane1 7s ease-in-out infinite;
+}
+.animate-plane-2 {
+  animation: orbitPlane2 9s ease-in-out infinite;
+}
+.animate-plane-3 {
+  animation: orbitPlane3 8s ease-in-out infinite;
+}
+
 /* Custom scrollbar for tables and sidebar */
 ::-webkit-scrollbar {
   width: 6px;
