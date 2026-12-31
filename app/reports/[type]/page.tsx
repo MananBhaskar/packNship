@@ -451,37 +451,55 @@ export default function ReportsPage() {
 
       {/* Corporate Print-Only Document */}
       <div className="hidden print:block bg-white text-[#1E2038] text-[11px] leading-relaxed">
-        <header className="border-b-2 border-[#16153F] pb-3 mb-4 flex items-start justify-between">
-          <div>
-            <div className="font-display text-xl font-extrabold tracking-tight text-[#16153F] uppercase">
-              Pack &amp; Ship Courier Inc
+        <header className="mb-4">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="inline-flex flex-col items-center rounded-sm bg-[#FFD21F] px-3 py-2">
+                <img
+                  src="/logo-light.webp"
+                  alt="Pack & Ship Courier"
+                  className="h-9 w-auto object-contain"
+                />
+                <div className="mt-1 font-display text-[10px] font-extrabold tracking-tight text-[#16153F] uppercase leading-none">
+                  Pack &amp; Ship Courier
+                </div>
+              </div>
+              <div className="mt-2 text-[11px] font-bold text-[#16153F]">
+                Pack &amp; Ship Courier Inc.
+              </div>
             </div>
-            <div className="text-[10px] text-[#646A82] mt-0.5">
-              Courier, Freight &amp; Packaging Services
+
+            <div className="text-right">
+              <div className="font-display text-2xl font-extrabold tracking-wide text-[#16153F] uppercase">
+                {title}
+              </div>
+              <div className="mt-8 text-[10px] text-[#646A82]">
+                {reportDate.replaceAll("-", "")}
+              </div>
             </div>
           </div>
-          <div className="text-right">
-            <div className="font-display text-base font-extrabold tracking-wide text-[#312E7D] uppercase">
-              {title}
+
+          <div className="mt-2 h-[2.5px] w-full bg-[#FFD21F]" />
+
+          <div className="mt-3 grid grid-cols-3 gap-4 text-[10px]">
+            <div>
+              <div className="text-[9px] font-bold text-[#646A82] uppercase">Report Period</div>
+              <div className="mt-0.5 font-medium text-[#1E2038]">{reportingPeriod}</div>
             </div>
-            <div className="mt-1 space-y-0.5 text-[10px] text-[#646A82]">
-              <div>
-                <span className="font-semibold text-[#1E2038]">Period:</span> {reportingPeriod}
-              </div>
-              <div>
-                <span className="font-semibold text-[#1E2038]">Generated:</span> {reportDate}
-              </div>
-              <div>
-                <span className="font-semibold text-[#1E2038]">Prepared By:</span>{" "}
-                {user || "packnship"}
-              </div>
+            <div>
+              <div className="text-[9px] font-bold text-[#646A82] uppercase">Generated</div>
+              <div className="mt-0.5 font-medium text-[#1E2038]">{reportDate}</div>
+            </div>
+            <div>
+              <div className="text-[9px] font-bold text-[#646A82] uppercase">Prepared By</div>
+              <div className="mt-0.5 font-medium text-[#1E2038]">{user || "packnship"}</div>
             </div>
           </div>
         </header>
 
         <section className="mb-4">{renderTable(true)}</section>
 
-        <div className="mb-4 flex justify-between border-t-2 border-[#16153F] bg-[#F4F6FA] px-3 py-2 text-[10px] font-bold text-[#16153F]">
+        <div className="mb-4 flex justify-between bg-[#F4F6FA] px-3 py-2 text-[10px] font-bold text-[#16153F]">
           <span>
             {summaryFooter.countLabel}: {summaryFooter.count}
           </span>
@@ -491,8 +509,8 @@ export default function ReportsPage() {
         </div>
 
         <footer className="border-t border-[#E4E7F0] pt-2 flex justify-between text-[9px] text-[#646A82]">
-          <span>Pack &amp; Ship Courier Inc — {title}</span>
-          <span>Generated on {reportDate}</span>
+          <span>PACK &amp; SHIP COURIER INC. / {title}</span>
+          <span>1</span>
         </footer>
       </div>
     </div>

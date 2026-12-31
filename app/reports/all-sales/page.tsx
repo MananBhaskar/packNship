@@ -381,234 +381,190 @@ export default function AllSalesReportPage() {
       </section>
 
       {/* ===================================================================== */}
-      {/* CORPORATE PRINT-ONLY SALES RECORD REPORT (A4 Formal Document)         */}
+      {/* CORPORATE PRINT-ONLY SALES REPORT (A4 Formal Document)                */}
       {/* ===================================================================== */}
       <div className="hidden print:block bg-white text-[#1E2038] text-[11px] leading-relaxed">
         {/* 1. Report Header */}
-        <header className="border-b-2 border-[#16153F] pb-4 mb-5 flex items-start justify-between">
-          <div>
-            <div className="font-display text-xl font-extrabold tracking-tight text-[#16153F] uppercase">
-              Pack &amp; Ship Courier Inc
+        <header className="mb-4">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="inline-flex flex-col items-center rounded-sm bg-[#FFD21F] px-3 py-2">
+                <img
+                  src="/logo-light.webp"
+                  alt="Pack & Ship Courier"
+                  className="h-9 w-auto object-contain"
+                />
+                <div className="mt-1 font-display text-[10px] font-extrabold tracking-tight text-[#16153F] uppercase leading-none">
+                  Pack &amp; Ship Courier
+                </div>
+              </div>
+              <div className="mt-2 text-[11px] font-bold text-[#16153F]">
+                Pack &amp; Ship Courier Inc.
+              </div>
             </div>
-            <div className="text-[10px] text-[#646A82] mt-0.5">
-              Courier, Freight &amp; Packaging Services
+
+            <div className="text-right">
+              <div className="font-display text-2xl font-extrabold tracking-wide text-[#16153F] uppercase">
+                Sales Report
+              </div>
+              <div className="mt-8 text-[10px] text-[#646A82]">{reportRef}</div>
             </div>
           </div>
-          <div className="text-right">
-            <div className="font-display text-lg font-extrabold tracking-wide text-[#312E7D] uppercase">
-              Sales Record Report
+
+          <div className="mt-2 h-[2.5px] w-full bg-[#FFD21F]" />
+
+          <div className="mt-3 grid grid-cols-3 gap-4 text-[10px]">
+            <div>
+              <div className="text-[9px] font-bold text-[#646A82] uppercase">Report Period</div>
+              <div className="mt-0.5 font-medium text-[#1E2038]">{reportingPeriod}</div>
             </div>
-            <div className="mt-1 space-y-0.5 text-[10px] text-[#646A82]">
-              <div>
-                <span className="font-semibold text-[#1E2038]">Reference:</span> {reportRef}
-              </div>
-              <div>
-                <span className="font-semibold text-[#1E2038]">Period:</span> {reportingPeriod}
-              </div>
-              <div>
-                <span className="font-semibold text-[#1E2038]">Generated:</span> {reportDate}
-              </div>
-              <div>
-                <span className="font-semibold text-[#1E2038]">Prepared By:</span>{" "}
-                {user || "packnship"}
-              </div>
+            <div>
+              <div className="text-[9px] font-bold text-[#646A82] uppercase">Generated</div>
+              <div className="mt-0.5 font-medium text-[#1E2038]">{reportDate}</div>
+            </div>
+            <div>
+              <div className="text-[9px] font-bold text-[#646A82] uppercase">Prepared By</div>
+              <div className="mt-0.5 font-medium text-[#1E2038]">{user || "packnship"}</div>
             </div>
           </div>
         </header>
 
-        {/* 2. Executive Summary */}
-        <section className="mb-5">
-          <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#E4E7F0] pb-1 mb-2.5">
-            1. Executive Summary
-          </h2>
-          <div className="grid grid-cols-3 gap-3 border border-[#E4E7F0] bg-[#F8F9FC] p-3">
-            <div>
-              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
-                Total Sales Revenue
-              </div>
-              <div className="text-sm font-bold text-[#16153F]">
-                ${summary.netSales.toFixed(2)}
-              </div>
+        {/* 2. Summary Strip */}
+        <section className="mb-5 grid grid-cols-3 gap-4 bg-[#F4F6FA] px-4 py-3.5">
+          <div>
+            <div className="text-[9px] font-bold text-[#646A82] uppercase">Total Sales</div>
+            <div className="mt-1 font-display text-xl font-extrabold text-[#16153F]">
+              ${summary.netSales.toFixed(2)}
             </div>
-            <div>
-              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
-                Total Transactions
-              </div>
-              <div className="text-sm font-bold text-[#16153F]">{summary.count}</div>
+          </div>
+          <div>
+            <div className="text-[9px] font-bold text-[#646A82] uppercase">Received</div>
+            <div className="mt-1 font-display text-xl font-extrabold text-[#16153F]">
+              ${summary.amountReceived.toFixed(2)}
             </div>
-            <div>
-              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
-                Total Products / Parcels Sold
-              </div>
-              <div className="text-sm font-bold text-[#16153F]">{summary.totalQty}</div>
-            </div>
-            <div>
-              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
-                Amount Received
-              </div>
-              <div className="text-sm font-bold text-[#16153F]">
-                ${summary.amountReceived.toFixed(2)}
-              </div>
-            </div>
-            <div>
-              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
-                Outstanding Payments
-              </div>
-              <div className="text-sm font-bold text-[#16153F]">
-                ${summary.outstandingBalance.toFixed(2)}
-              </div>
-            </div>
-            <div>
-              <div className="text-[9px] font-semibold text-[#646A82] uppercase">
-                Discounts / Taxes (GST/HST)
-              </div>
-              <div className="text-sm font-bold text-[#16153F]">
-                ${summary.totalDiscounts.toFixed(2)} / ${summary.totalTax.toFixed(2)}
-              </div>
+          </div>
+          <div>
+            <div className="text-[9px] font-bold text-[#646A82] uppercase">Outstanding</div>
+            <div className="mt-1 font-display text-xl font-extrabold text-[#16153F]">
+              ${summary.outstandingBalance.toFixed(2)}
             </div>
           </div>
         </section>
 
-        {/* 3. Detailed Sales Records */}
+        {/* 3. Sales Transactions Table */}
         <section className="mb-5">
-          <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#E4E7F0] pb-1 mb-2.5">
-            2. Detailed Sales Records
+          <h2 className="font-display text-sm font-bold text-[#16153F]">
+            Sales transactions
           </h2>
-          <table className="print-table w-full border-collapse text-[9.5px]">
+          <p className="mb-2.5 text-[10px] text-[#646A82]">
+            {summary.count} transactions / {summary.totalQty} products and parcels
+          </p>
+
+          <table className="print-table w-full border-collapse text-[10px]">
             <thead>
               <tr className="bg-[#16153F] text-white text-left">
-                <th className="py-1.5 px-2">S.No</th>
-                <th className="py-1.5 px-2">Date</th>
-                <th className="py-1.5 px-2">Invoice No.</th>
-                <th className="py-1.5 px-2">Customer</th>
-                <th className="py-1.5 px-2">Description</th>
-                <th className="py-1.5 px-2 text-right">Qty</th>
-                <th className="py-1.5 px-2 text-right">Tax</th>
-                <th className="py-1.5 px-2 text-right">Total</th>
-                <th className="py-1.5 px-2 text-right">Received</th>
-                <th className="py-1.5 px-2 text-right">Outstanding</th>
-                <th className="py-1.5 px-2">Status</th>
+                <th className="py-2 px-2.5">Date / Invoice</th>
+                <th className="py-2 px-2.5">Customer / Description</th>
+                <th className="py-2 px-2.5 text-right">Qty</th>
+                <th className="py-2 px-2.5 text-right">Tax</th>
+                <th className="py-2 px-2.5 text-right">Total</th>
+                <th className="py-2 px-2.5 text-right">Received</th>
+                <th className="py-2 px-2.5 text-right">Due</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E4E7F0]">
-              {filteredSales.map((s, idx) => {
+              {filteredSales.map((s) => {
                 const isOutstanding = s.paymentMode === "Store Account";
                 const received = isOutstanding ? 0 : s.total;
-                const outstanding = isOutstanding ? s.total : 0;
+                const due = isOutstanding ? s.total : 0;
                 return (
-                  <tr key={s.id} className={idx % 2 === 1 ? "bg-[#F8F9FC]" : "bg-white"}>
-                    <td className="py-1.5 px-2">{idx + 1}</td>
-                    <td className="py-1.5 px-2 whitespace-nowrap">{s.date}</td>
-                    <td className="py-1.5 px-2 whitespace-nowrap font-semibold text-[#16153F]">{s.invoiceNo}</td>
-                    <td className="py-1.5 px-2">{s.customerName}</td>
-                    <td className="py-1.5 px-2">
-                      {s.items.map((i) => i.itemName).join(", ")}
+                  <tr key={s.id}>
+                    <td className="py-2 px-2.5 align-top whitespace-nowrap">
+                      <div className="text-[#1E2038]">{s.date}</div>
+                      <div className="text-[9.5px] text-[#646A82]">{s.invoiceNo}</div>
                     </td>
-                    <td className="py-1.5 px-2 text-right">{s.totalQuantity}</td>
-                    <td className="py-1.5 px-2 text-right">${s.taxTotal.toFixed(2)}</td>
-                    <td className="py-1.5 px-2 text-right font-semibold">
-                      ${s.total.toFixed(2)}
+                    <td className="py-2 px-2.5 align-top">
+                      <div className="font-bold text-[#1E2038]">{s.customerName}</div>
+                      <div className="text-[9.5px] text-[#646A82]">
+                        {s.items.map((i) => i.itemName).join(", ")}
+                      </div>
                     </td>
-                    <td className="py-1.5 px-2 text-right">${received.toFixed(2)}</td>
-                    <td className="py-1.5 px-2 text-right">${outstanding.toFixed(2)}</td>
-                    <td className="py-1.5 px-2 font-semibold">
-                      {isOutstanding ? "Outstanding" : "Paid"}
+                    <td className="py-2 px-2.5 text-right align-top">{s.totalQuantity}</td>
+                    <td className="py-2 px-2.5 text-right align-top">{s.taxTotal.toFixed(2)}</td>
+                    <td className="py-2 px-2.5 text-right align-top font-semibold">
+                      {s.total.toFixed(2)}
                     </td>
+                    <td className="py-2 px-2.5 text-right align-top">{received.toFixed(2)}</td>
+                    <td className="py-2 px-2.5 text-right align-top">{due.toFixed(2)}</td>
                   </tr>
                 );
               })}
               {filteredSales.length === 0 && (
                 <tr>
-                  <td colSpan={11} className="py-4 text-center text-[#646A82]">
+                  <td colSpan={7} className="py-4 text-center text-[#646A82]">
                     No sales records found for the selected criteria.
                   </td>
                 </tr>
               )}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-[#16153F] bg-[#F4F6FA] font-bold text-[#16153F]">
-                <td colSpan={5} className="py-2 px-2">
-                  CONSOLIDATED TOTAL ({summary.count} Transactions)
+              <tr className="bg-[#F4F6FA] font-bold text-[#16153F]">
+                <td colSpan={2} className="py-2 px-2.5">
+                  Total
                 </td>
-                <td className="py-2 px-2 text-right">{summary.totalQty}</td>
-                <td className="py-2 px-2 text-right">${summary.totalTax.toFixed(2)}</td>
-                <td className="py-2 px-2 text-right">${summary.netSales.toFixed(2)}</td>
-                <td className="py-2 px-2 text-right">${summary.amountReceived.toFixed(2)}</td>
-                <td className="py-2 px-2 text-right">
-                  ${summary.outstandingBalance.toFixed(2)}
+                <td className="py-2 px-2.5 text-right">{summary.totalQty}</td>
+                <td className="py-2 px-2.5 text-right">{summary.totalTax.toFixed(2)}</td>
+                <td className="py-2 px-2.5 text-right">{summary.netSales.toFixed(2)}</td>
+                <td className="py-2 px-2.5 text-right">{summary.amountReceived.toFixed(2)}</td>
+                <td className="py-2 px-2.5 text-right">
+                  {summary.outstandingBalance.toFixed(2)}
                 </td>
-                <td className="py-2 px-2" />
               </tr>
             </tfoot>
           </table>
+
+          <p className="mt-2 text-[9px] text-[#646A82]">
+            All amounts in CAD. Zero balance indicates payment received.
+          </p>
         </section>
 
-        {/* 4. Financial Summary & Remarks */}
-        <section className="mb-4 grid grid-cols-2 gap-6 break-inside-avoid">
-          <div>
-            <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#E4E7F0] pb-1 mb-2">
-              3. Financial Summary
-            </h2>
-            <table className="w-full text-[10px]">
-              <tbody className="divide-y divide-[#E4E7F0]">
-                <tr>
-                  <td className="py-1 text-[#646A82]">Gross Sales</td>
-                  <td className="py-1 text-right font-semibold">
-                    ${summary.grossSales.toFixed(2)}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-1 text-[#646A82]">Total Discounts</td>
-                  <td className="py-1 text-right font-semibold">
-                    -${summary.totalDiscounts.toFixed(2)}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-1 text-[#646A82]">Total Tax (GST / HST)</td>
-                  <td className="py-1 text-right font-semibold">
-                    ${summary.totalTax.toFixed(2)}
-                  </td>
-                </tr>
-                <tr className="font-bold text-[#16153F]">
-                  <td className="py-1.5">Net Sales</td>
-                  <td className="py-1.5 text-right">${summary.netSales.toFixed(2)}</td>
-                </tr>
-                <tr>
-                  <td className="py-1 text-[#646A82]">Amount Received</td>
-                  <td className="py-1 text-right font-semibold">
-                    ${summary.amountReceived.toFixed(2)}
-                  </td>
-                </tr>
-                <tr className="font-bold text-[#16153F]">
-                  <td className="py-1.5">Outstanding Balance</td>
-                  <td className="py-1.5 text-right">
-                    ${summary.outstandingBalance.toFixed(2)}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div>
-            <h2 className="font-display text-xs font-bold tracking-wider text-[#16153F] uppercase border-b border-[#E4E7F0] pb-1 mb-2">
-              4. Conclusion &amp; Remarks
-            </h2>
-            <p className="text-[10px] text-[#646A82]">
-              This report summarizes {summary.count} sales transaction(s) totaling $
-              {summary.netSales.toFixed(2)} for the period ({reportingPeriod}).{" "}
-              {summary.outstandingBalance > 0
-                ? `Outstanding Store Account receivables of $${summary.outstandingBalance.toFixed(
-                    2
-                  )} are pending collection.`
-                : "All recorded transactions have been settled in full."}
-            </p>
-          </div>
+        {/* 4. Financial Summary */}
+        <section className="mb-6 break-inside-avoid">
+          <h2 className="font-display text-sm font-bold text-[#16153F] mb-2">
+            Financial summary
+          </h2>
+          <table className="w-full text-[10.5px]">
+            <tbody className="divide-y divide-[#E4E7F0]">
+              <tr>
+                <td className="py-1.5 text-[#646A82]">Gross sales</td>
+                <td className="py-1.5 text-right font-medium text-[#1E2038]">
+                  ${summary.grossSales.toFixed(2)}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-1.5 text-[#646A82]">Discounts</td>
+                <td className="py-1.5 text-right font-medium text-[#1E2038]">
+                  -${summary.totalDiscounts.toFixed(2)}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-1.5 text-[#646A82]">GST / HST</td>
+                <td className="py-1.5 text-right font-medium text-[#1E2038]">
+                  ${summary.totalTax.toFixed(2)}
+                </td>
+              </tr>
+              <tr className="font-bold text-[#16153F]">
+                <td className="py-2">Net sales</td>
+                <td className="py-2 text-right">${summary.netSales.toFixed(2)}</td>
+              </tr>
+            </tbody>
+          </table>
         </section>
 
         {/* 5. Print Footer */}
         <footer className="border-t border-[#E4E7F0] pt-2 flex justify-between text-[9px] text-[#646A82]">
-          <span>Pack &amp; Ship Courier Inc — Official Sales Record Report</span>
-          <span>Generated on {reportDate}</span>
+          <span>PACK &amp; SHIP COURIER INC. / Sales report</span>
+          <span>1</span>
         </footer>
       </div>
 
