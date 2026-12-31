@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Eye, EyeOff, Globe, Lock, Plane, User } from "lucide-react";
 import { useApp } from "@/components/AuthProvider";
+import ShipGlobe from "@/components/ShipGlobe";
 
 export default function LoginPage() {
   const { login } = useApp();
@@ -31,136 +32,7 @@ export default function LoginPage() {
     <div className="grid min-h-dvh grid-cols-1 bg-[#F4F6FA] lg:grid-cols-2">
       {/* Left Brand & Feature Showcase */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0C0B26] via-[#16153F] to-[#312E7D] p-12 text-white lg:flex">
-        {/* Large Animated Blue World Globe + 3 Golden Airplanes with Golden Trails */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-55">
-          <svg
-            viewBox="0 0 600 600"
-            className="h-[115%] w-[115%] max-w-none"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <radialGradient id="globeGrad" cx="45%" cy="40%" r="55%">
-                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
-                <stop offset="55%" stopColor="#2287C8" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#0C0B26" stopOpacity="0.05" />
-              </radialGradient>
-            </defs>
-
-            {/* Main Blue Globe */}
-            <circle
-              cx="300"
-              cy="300"
-              r="240"
-              fill="url(#globeGrad)"
-              stroke="#2287C8"
-              strokeOpacity="0.45"
-              strokeWidth="2"
-            />
-            {/* Latitude & Longitude Lines */}
-            <ellipse
-              cx="300"
-              cy="300"
-              rx="240"
-              ry="85"
-              stroke="#2287C8"
-              strokeOpacity="0.3"
-              strokeWidth="1.2"
-            />
-            <ellipse
-              cx="300"
-              cy="300"
-              rx="240"
-              ry="165"
-              stroke="#2287C8"
-              strokeOpacity="0.25"
-              strokeWidth="1.2"
-            />
-            <ellipse
-              cx="300"
-              cy="300"
-              rx="95"
-              ry="240"
-              stroke="#2287C8"
-              strokeOpacity="0.3"
-              strokeWidth="1.2"
-            />
-            <ellipse
-              cx="300"
-              cy="300"
-              rx="175"
-              ry="240"
-              stroke="#2287C8"
-              strokeOpacity="0.25"
-              strokeWidth="1.2"
-            />
-            <line
-              x1="60"
-              y1="300"
-              x2="540"
-              y2="300"
-              stroke="#2287C8"
-              strokeOpacity="0.25"
-              strokeWidth="1.2"
-            />
-            <line
-              x1="300"
-              y1="60"
-              x2="300"
-              y2="540"
-              stroke="#2287C8"
-              strokeOpacity="0.25"
-              strokeWidth="1.2"
-            />
-
-            {/* Golden Flight Trails */}
-            <path
-              d="M 110 260 Q 250 120 460 200"
-              stroke="#FFD21F"
-              strokeOpacity="0.7"
-              strokeWidth="2"
-              strokeDasharray="6 6"
-            />
-            <path
-              d="M 480 350 Q 310 470 130 370"
-              stroke="#FFD21F"
-              strokeOpacity="0.65"
-              strokeWidth="2"
-              strokeDasharray="6 6"
-            />
-            <path
-              d="M 190 140 Q 360 250 430 430"
-              stroke="#FFD21F"
-              strokeOpacity="0.55"
-              strokeWidth="1.8"
-              strokeDasharray="5 6"
-            />
-
-            {/* Golden Airplane 1 */}
-            <g className="animate-plane-1" transform="translate(210, 175)">
-              <path
-                d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"
-                fill="#FFD21F"
-              />
-            </g>
-
-            {/* Golden Airplane 2 */}
-            <g className="animate-plane-2" transform="translate(360, 395)">
-              <path
-                d="M10 2L12 8L18 10L12 12L10 18L8 12L2 10L8 8L10 2Z"
-                fill="#FFD21F"
-              />
-            </g>
-
-            {/* Golden Airplane 3 */}
-            <g className="animate-plane-3" transform="translate(285, 250)">
-              <path
-                d="M9 1L11 7L17 9L11 11L9 17L7 11L1 9L7 7L9 1Z"
-                fill="#FFD21F"
-              />
-            </g>
-          </svg>
-        </div>
+        <ShipGlobe />
 
         <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2287C8]/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[#FFD21F]/15 blur-3xl" />
