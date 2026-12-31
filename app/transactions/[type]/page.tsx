@@ -19,7 +19,7 @@ export default function TransactionsPage() {
 
   const { transactions, addTransaction, updateTransaction, deleteTransaction } = useApp();
 
-  const [date, setDate] = useState("2026-12-14");
+  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [partyOrHead, setPartyOrHead] = useState("");
   const [paymentMode, setPaymentMode] = useState<PaymentMode>("Cash");
   const [amount, setAmount] = useState("");
