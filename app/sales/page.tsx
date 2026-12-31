@@ -25,7 +25,9 @@ export default function SalesPage() {
   const { sales, addSale, deleteSale, items, companies, customers, taxTypes } = useApp();
 
   // Entry form state
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(() =>
+    new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" })
+  );
   const [mobile, setMobile] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [email, setEmail] = useState("");
@@ -158,7 +160,7 @@ export default function SalesPage() {
   };
 
   const handleReset = () => {
-    setDate(new Date().toISOString().slice(0, 10));
+    setDate(new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" }));
     setMobile("");
     setCustomerName("");
     setEmail("");
